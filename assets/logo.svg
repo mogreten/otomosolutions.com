@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Otomo Solutions">
+  <rect width="200" height="200" fill="#0a2160"/>
+  <g fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round">
+    <path d="M 57.6 154.6 A 66 66 0 1 1 146.7 150.7"/>
+    <path d="M 104.1 150.8 A 47 47 0 1 1 145.4 91.8"/>
+    <path d="M 72.4 108.9 A 28 28 0 1 1 118 125.4"/>
+  </g>
+  <g fill="#0a2160" stroke="#fff" stroke-width="6.5">
+    <circle cx="57.6" cy="154.6" r="9"/>
+    <circle cx="146.7" cy="150.7" r="9"/>
+    <circle cx="104.1" cy="150.8" r="9"/>
+    <circle cx="145.4" cy="91.8" r="9"/>
+    <circle cx="72.4" cy="108.9" r="9"/>
+    <circle cx="118" cy="125.4" r="9"/>
+  </g>
+</svg>
