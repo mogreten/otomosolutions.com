@@ -61,17 +61,18 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-// Contact form — mailto fallback (wire to Formspree/Netlify/your endpoint when ready)
-document.getElementById('contact-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  const form = e.target, note = document.getElementById('form-note');
-  if (!form.checkValidity()) { form.reportValidity(); return; }
-  const data = new FormData(form);
-  const subject = encodeURIComponent(`New project enquiry — ${data.get('interest')}`);
-  const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterested in: ${data.get('interest')}\n\n${data.get('message')}`);
-  window.location.href = `mailto:support@otomosolutions.com?subject=${subject}&body=${body}`;
-  note.textContent = 'Opening your email app… if nothing happens, write to support@otomosolutions.com';
-  note.classList.add('success');
-});
+// Contact form submits to send-mail.php (PHP mail on cPanel) — show result after redirect
+(function () {
+  const note = document.getElementById('form-note');
+  if (!note) return;
+  const params = new URLSearchParams(location.search);
+  if (params.has('sent')) {
+    note.textContent = '✓ Thank you! Your message was sent to support@otomosolutions.com — we reply within one business day.';
+    note.classList.add('success');
+    document.getElementById('contact-form')?.reset();
+  } else if (params.has('error')) {
+    note.textContent = 'Something went wrong sending your message. Please email support@otomosolutions.com directly.';
+  }
+})();
 
 document.getElementById('year').textContent = new Date().getFullYear();

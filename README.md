@@ -17,7 +17,7 @@ Drop the folder on any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pa
 - `assets/logo-original.jpg` — original logo file from the live site (kept as source / og:image)
 
 ## Live links wired in
-- Contact: support@otomosolutions.com (form opens a pre-filled email — point it at Formspree / Netlify Forms / CRM for silent submission)
+- Contact: form posts to `send-mail.php` (PHP `mail()` on cPanel) → support@otomosolutions.com, with honeypot + header-injection protection. For best deliverability, make sure the domain has SPF/DKIM set in cPanel → Email Deliverability.
 - UiPath: [SAP Scripting](https://marketplace.uipath.com/listings/sap-scripting-basic?searchId=323e5896-9f41-4bac-a7a4-9e3990f0a219) · [Otomo Excel Activities](https://marketplace.uipath.com/listings/otomo-excel-activities)
 - monday.com: [GeoBuddy — Location Tools](https://monday.com/marketplace/listing/10000945/geobuddy-location-tools) · [Translate Document](https://monday.com/marketplace/listing/10000965/translate-document)
 - Reviews section uses the 3 real Marketplace reviews (Marcel Heller / SAP, 2× GeoBuddy) — no fabricated testimonials

@@ -5,4 +5,5 @@ deployment:
     - /bin/cp index.html $DEPLOYPATH
     - /bin/cp styles.css $DEPLOYPATH
     - /bin/cp script.js $DEPLOYPATH
+    - /bin/cp send-mail.php $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
