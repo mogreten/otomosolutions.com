@@ -20,3 +20,7 @@ deployment:
     - /bin/cp -R privacy-policy-mondaycom-translate-document $DEPLOYPATH
     - /bin/cp doc.css $DEPLOYPATH
     - /bin/cp favicon.ico $DEPLOYPATH
+    - /bin/cp -R how-to-use-json-export-integration $DEPLOYPATH
+    - /bin/cp -R terms-of-service-json-export $DEPLOYPATH
+    - /bin/cp -R privacy-policy-json-export $DEPLOYPATH
+    - /bin/cp -R support $DEPLOYPATH

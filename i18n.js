@@ -32,7 +32,7 @@
       "Marketplace apps on": "",
       ", custom activities in": "'da Marketplace uygulamaları, ",
       ", modern websites — and": "'te özel aktiviteler, modern web siteleri — ve ",
-      ", the platform where you create your own AI assistants in just 5 minutes. Fixed price. On time. Built for real-world results.": ", kendi AI asistanlarınızı yalnızca 5 dakikada oluşturabileceğiniz platform. Sabit fiyat. Zamanında teslim. Gerçek iş sonuçları için geliştirildi.",
+      ", the platform where you create your own AI assistants in just 5 minutes.": ", kendi AI asistanlarınızı yalnızca 5 dakikada oluşturabileceğiniz platform.",
       "Explore our products": "Ürünlerimizi keşfedin", "Book a free consultation": "Ücretsiz görüşme ayırtın",
       "Fixed-price": "Sabit fiyat", "no hidden fees": "gizli ücret yok",
       "On-time": "Zamanında teslim", "committed delivery": "taahhüt edilen tarihte",
@@ -193,9 +193,11 @@
       "Our Process": "Sürecimiz", "Company": "Şirket", "Contact": "İletişim",
       "Back to top ↑": "Yukarı dön ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Tüm hakları saklıdır.",
       "Empower your automation.": "Otomasyonunuzu güçlendirin.",
+      "Live recipe · monday.com": "Canlı tarif · monday.com", "Delivery board": "Teslimat panosu", "Address": "Adres", "Coordinates": "Koordinatlar", "Distance": "Mesafe", "Travel time": "Seyahat süresi", "Status": "Durum", "Enriched ✓": "Zenginleştirildi ✓", "Processing": "İşleniyor", "Address added": "Adres eklendi", "GeoBuddy enriches it": "GeoBuddy zenginleştirir", "Board ready to use": "Pano hazır", "Invoice robot finished without errors": "Fatura robotu hatasız tamamlandı", "2 min ago": "2 dk önce", "Customer question answered automatically": "Müşteri sorusu otomatik yanıtlandı", "just now": "şimdi", "Distance & travel time": "Mesafe ve seyahat süresi", "calculated ✓": "hesaplandı ✓",
+      "Live example": "Canlı örnek", "Source: your Help Center": "Kaynak: Yardım Merkeziniz", "Trained on:": "Eğitildiği kaynaklar:", "🌐 Your website": "🌐 Web siteniz", "📄 Help Center": "📄 Yardım Merkezi", "❓ FAQ documents": "❓ SSS belgeleri", "Add your content": "İçeriğinizi ekleyin", "AI trains itself": "AI kendini eğitir", "Publish & help customers": "Yayınlayın ve müşterilere yardımcı olun", "No code needed — for detailed integrations, our team is here to help.": "Kod gerekmez — detaylı entegrasyonlarda ekibimiz yardıma hazır.", "Setup finished in": "Kurulum tamamlandı:",
       "Language": "Dil",
       "User Guide": "Kullanım Kılavuzu", "Terms of Service": "Hizmet Şartları", "Privacy Policy": "Gizlilik Politikası",
-      "GeoBuddy:": "GeoBuddy:", "Translate Document:": "Translate Document:"
+      "GeoBuddy:": "GeoBuddy:", "JSON Export:": "JSON Export:", "How to Use": "Nasıl Kullanılır", "Translate Document:": "Translate Document:"
     },
     de: {
       "Otomo Solutions | monday.com Apps, UiPath Activities & AI Assistants": "Otomo Solutions | monday.com Apps, UiPath Activities & KI-Assistenten",
@@ -209,7 +211,7 @@
       "Marketplace apps on": "Marketplace-Apps auf",
       ", custom activities in": ", Custom Activities in",
       ", modern websites — and": ", moderne Websites — und",
-      ", the platform where you create your own AI assistants in just 5 minutes. Fixed price. On time. Built for real-world results.": ", die Plattform, auf der Sie Ihre eigenen KI-Assistenten in nur 5 Minuten erstellen. Festpreis. Pünktliche Lieferung. Gebaut für Ergebnisse in der Praxis.",
+      ", the platform where you create your own AI assistants in just 5 minutes.": ", die Plattform, auf der Sie Ihre eigenen KI-Assistenten in nur 5 Minuten erstellen.",
       "Explore our products": "Unsere Produkte entdecken", "Book a free consultation": "Kostenlose Beratung buchen",
       "Fixed-price": "Festpreis", "no hidden fees": "keine versteckten Kosten",
       "On-time": "Pünktlich", "committed delivery": "verbindliche Liefertermine",
@@ -368,9 +370,11 @@
       "Our Process": "Unser Ablauf", "Company": "Unternehmen", "Contact": "Kontakt",
       "Back to top ↑": "Nach oben ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Alle Rechte vorbehalten.",
       "Empower your automation.": "Stärken Sie Ihre Automatisierung.",
+      "Live recipe · monday.com": "Live-Rezept · monday.com", "Delivery board": "Liefer-Board", "Address": "Adresse", "Coordinates": "Koordinaten", "Distance": "Entfernung", "Travel time": "Fahrzeit", "Status": "Status", "Enriched ✓": "Angereichert ✓", "Processing": "Wird verarbeitet", "Address added": "Adresse hinzugefügt", "GeoBuddy enriches it": "GeoBuddy reichert sie an", "Board ready to use": "Board einsatzbereit", "Invoice robot finished without errors": "Rechnungsroboter fehlerfrei abgeschlossen", "2 min ago": "vor 2 Min.", "Customer question answered automatically": "Kundenfrage automatisch beantwortet", "just now": "gerade eben", "Distance & travel time": "Entfernung & Fahrzeit", "calculated ✓": "berechnet ✓",
+      "Live example": "Live-Beispiel", "Source: your Help Center": "Quelle: Ihr Help Center", "Trained on:": "Trainiert auf:", "🌐 Your website": "🌐 Ihre Website", "📄 Help Center": "📄 Help Center", "❓ FAQ documents": "❓ FAQ-Dokumente", "Add your content": "Inhalte hinzufügen", "AI trains itself": "KI trainiert sich selbst", "Publish & help customers": "Veröffentlichen & Kunden helfen", "No code needed — for detailed integrations, our team is here to help.": "Kein Code nötig — für detaillierte Integrationen hilft unser Team.", "Setup finished in": "Setup fertig in",
       "Language": "Sprache",
       "User Guide": "Benutzerhandbuch", "Terms of Service": "Nutzungsbedingungen", "Privacy Policy": "Datenschutzerklärung",
-      "GeoBuddy:": "GeoBuddy:", "Translate Document:": "Translate Document:"
+      "GeoBuddy:": "GeoBuddy:", "JSON Export:": "JSON Export:", "How to Use": "Anleitung", "Translate Document:": "Translate Document:"
     }
   };
 

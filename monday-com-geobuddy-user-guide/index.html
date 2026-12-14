@@ -13,11 +13,8 @@
 <meta property="og:url" content="https://otomosolutions.com/monday-com-geobuddy-user-guide/">
 <meta property="og:image" content="https://otomosolutions.com/assets/og-image.png">
 <meta name="theme-color" content="#0a2160">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" href="/assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="/assets/favicon-16.png?v=2" sizes="16x16" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -35,101 +32,94 @@
     <p class="doc-back"><a href="/#marketplaces">← Back to Marketplace products</a></p>
     <article class="doc-body">
       <h1>monday.com GeoBuddy User Guide</h1>
-      <p><strong>GeoBuddy — Location Tools</strong> turns your monday.com boards into location-aware workspaces. Convert addresses to coordinates (and back), standardize messy addresses, split them into components, and calculate the distance and travel time between two locations — without leaving your board.</p>
+<h3><strong>🔧 Step 1: Install the App</strong></h3>
+<ol start="1">
+<li>Go to the <strong>monday.com Apps Marketplace</strong>.</li>
+<li>Search for <strong>”GeoBuddy”</strong>.</li>
+<li>Click <strong>Install</strong> and choose the workspace where you want to use the app.</li>
+</ol>
+<hr/>
+<h3><strong>🌍 Step 2: Add the App feature to Your Board</strong></h3>
+<ol start="1">
+<li>Open any board where you want to manage location data.</li>
+<li>Click the <strong>”Integrate&#8221; button</strong> at the top right of the board.</li>
+<li>Choose <strong>Apps</strong> → Select <strong>GeoBuddy</strong>
+<ul>
+<li>Forward &amp; Reverse Geocoding: For <strong>Address</strong> <strong>↔</strong> <strong>Coordinates</strong> conversions or Enhancing Addresses.</li>
+<li>Location Column Conversions: For <strong>Address</strong> <strong>↔</strong> <strong>Location</strong> <strong>↔</strong> <strong>Coordinates</strong> conversions and/or splitting <strong>Location</strong> into <strong>street, post-code, city, country</strong>.</li>
+<li>Distance &amp; Travel Time: Calculate the distance and estimated travel time between two locations.</li>
+</ul>
+</li>
+<li>Fill the recipes sentence by choosing your input &amp; output columns.</li>
+<li>The integration view will now be added to your board.</li>
+</ol>
+<hr/>
+<h3><strong>🧩 Features</strong></h3>
+<ul>
+<li>🔁 <strong>Bi-directional Conversion</strong>: Convert between address text, coordinates, and Location column</li>
+<li>🧪 <strong>Split Address Components</strong>: Extract street, postcode, city, country</li>
+</ul>
 
-      <h3>🔧 Step 1: Install the App</h3>
-      <ol>
-        <li>Go to the <strong>monday.com Apps Marketplace</strong>.</li>
-        <li>Search for <strong>”GeoBuddy”</strong>.</li>
-        <li>Click <strong>Install</strong> and choose the workspace where you want to use the app.</li>
-      </ol>
+<hr/>
+<h2>🚗 Distance &amp; Travel Time</h2>
+<p>Calculate the distance and estimated travel time between two locations (addresses, Location columns, or coordinates) directly on your board — choose your travel mode: <strong>Driving</strong>, <strong>Driving (traffic)</strong>, <strong>Cycling</strong>, or <strong>Walking</strong>. Results are written back as distance (e.g. km) and estimated duration (e.g. <code>2h 15m</code>) — perfect for delivery planning, field-service scheduling, and logistics estimates.</p>
+<figure><img src="/assets/geobuddy/06-distance-travel-time.jpg" alt="GeoBuddy showing distance and estimated travel time for driving, traffic, cycling and walking" loading="lazy"><figcaption>Distance and estimated time, by travel mode.</figcaption></figure>
 
-      <h3>🌍 Step 2: Add the App Feature to Your Board</h3>
-      <ol>
-        <li>Open any board where you want to manage location data.</li>
-        <li>Click the <strong>”Integrate”</strong> button at the top right of the board.</li>
-        <li>Choose <strong>Apps → GeoBuddy</strong> and pick the recipe that matches your job:
-          <ul>
-            <li><strong>Forward &amp; Reverse Geocoding:</strong> for Address ↔ Coordinates conversions or enhancing addresses.</li>
-            <li><strong>Location Column Conversions:</strong> for Address ↔ Location ↔ Coordinates conversions and/or splitting a Location into street, postcode, city, country.</li>
-            <li><strong>Distance &amp; Travel Time:</strong> calculate the distance and estimated travel time between two locations on your board.</li>
-          </ul>
-        </li>
-        <li>Fill the recipe sentence by choosing your input &amp; output columns.</li>
-        <li>The integration will now be added to your board — new or updated values are processed automatically.</li>
-      </ol>
+<h2>📍 Address → Coordinates (Forward Geocoding)</h2>
+<p>Turn any address or place name into precise latitude/longitude coordinates.</p>
+<ul><li>Input: <code>1600 Pennsylvania Avenue, Washington, DC</code> → Output: <code>38.8977, -77.0365</code></li></ul>
+<figure><img src="/assets/geobuddy/01-address-to-coordinates.jpg" alt="GeoBuddy converting an address into coordinates on a monday.com board" loading="lazy"><figcaption>Geocode addresses into coordinates.</figcaption></figure>
 
-      <h2>🧩 What GeoBuddy Can Do</h2>
+<h2>🔄 Coordinates → Address (Reverse Geocoding)</h2>
+<p>Turn coordinates back into a readable address. GeoBuddy understands <strong>15+ coordinate formats</strong>, so you rarely need to reformat anything.</p>
+<ul><li>Input: <code>40.7128, -74.0060</code> → Output: <code>New York, NY 10004, United States</code></li></ul>
+<figure><img src="/assets/geobuddy/02-coordinates-to-address.jpg" alt="GeoBuddy converting coordinates back into an address" loading="lazy"><figcaption>Reverse-geocode coordinates into addresses.</figcaption></figure>
 
-      <h3>📍 Address → Coordinates (Forward Geocoding)</h3>
-      <p>Turn any address or place name into precise latitude/longitude coordinates.</p>
-      <ul><li>Input: <code>1600 Pennsylvania Avenue, Washington, DC</code> → Output: <code>38.8977, -77.0365</code></li></ul>
-      <figure><img src="/assets/geobuddy/01-address-to-coordinates.jpg" alt="GeoBuddy converting an address into coordinates on a monday.com board" loading="lazy"><figcaption>Geocode addresses into coordinates.</figcaption></figure>
+<h2>✨ Enhanced (Standardized) Addresses</h2>
+<p>Clean up short or messy inputs into complete, standardized addresses:</p>
+<ul>
+<li><code>Times Square</code> → <code>Times Square, New York, NY 10036, United States</code></li>
+<li><code>Tour Eiffel, Paris</code> → <code>Tour Eiffel, 75007 Paris, France</code> (works internationally, in multiple languages)</li>
+</ul>
 
-      <h3>🔄 Coordinates → Address (Reverse Geocoding)</h3>
-      <p>Turn coordinates back into a readable address. GeoBuddy understands <strong>15+ coordinate formats</strong>, so you rarely need to reformat anything (see the full list below).</p>
-      <ul><li>Input: <code>40.7128, -74.0060</code> → Output: <code>New York, NY 10004, United States</code></li></ul>
-      <figure><img src="/assets/geobuddy/02-coordinates-to-address.jpg" alt="GeoBuddy converting coordinates back into an address" loading="lazy"><figcaption>Reverse-geocode coordinates into addresses.</figcaption></figure>
+<h2>🧪 Split Address Components</h2>
+<p>Break an address or Location into its parts — <strong>street, postcode, city, country</strong> — each written to its own column, ready for filtering, grouping, and reporting.</p>
+<figure><img src="/assets/geobuddy/04-split-address.jpg" alt="GeoBuddy splitting an address into street, postcode, city and country columns" loading="lazy"><figcaption>Extract street, postcode, city and country.</figcaption></figure>
 
-      <h3>✨ Enhanced (Standardized) Addresses</h3>
-      <p>Clean up short or messy inputs into complete, standardized addresses — ideal before reporting, mapping, or delivery planning.</p>
-      <ul>
-        <li><code>Times Square</code> → <code>Times Square, New York, NY 10036, United States</code></li>
-        <li><code>Tour Eiffel, Paris</code> → <code>Tour Eiffel, 75007 Paris, France</code> (works internationally, in multiple languages)</li>
-      </ul>
+<h2>🧠 Supported Coordinate Formats</h2>
+<p>GeoBuddy's smart parser automatically recognizes coordinates in many shapes — including:</p>
+<ul>
+<li>Decimal degrees with any separator: <code>40.7128, -74.0060</code> · <code>40.7128 -74.0060</code> · <code>40.7128;-74.0060</code> · <code>40.7128/-74.0060</code></li>
+<li>Brackets or parentheses: <code>(40.7128, -74.0060)</code> · <code>[40.7128, -74.0060]</code></li>
+<li>Labels in any order: <code>lat: 40.7128, lng: -74.0060</code> · <code>lng: -74.0060, lat: 40.7128</code></li>
+<li>Directional indicators: <code>40.7128N, 74.0060W</code></li>
+<li>Degrees, minutes, seconds (DMS): <code>40°42'46"N, 74°00'22"W</code></li>
+</ul>
 
-      <h3>🔁 Location Column Conversions</h3>
-      <p>Convert freely between the three location formats on your board: <strong>Address text ↔ monday.com Location column ↔ Coordinates</strong>.</p>
+<h2>✅ Examples</h2>
+<ul>
+<li>✅ <code>123 Main Street, New York</code></li>
+<li>✅ <code>40.7128, -74.0060</code></li>
+<li>✅ <code>lat: 40.7128, lng: -74.0060</code></li>
+<li>✅ <code>(40.7128, -74.0060)</code></li>
+<li>✅ <code>Times Square, NYC</code></li>
+<li>✅ <code>40°42'46"N, 74°00'22"W</code></li>
+<li>✅ <code>Eiffel Tower, Paris</code></li>
+</ul>
 
-      <h3>🧪 Split Address Components</h3>
-      <p>Break an address or Location into its parts — <strong>street, postcode, city, country</strong> — each written to its own column, ready for filtering, grouping, and reporting.</p>
-      <figure><img src="/assets/geobuddy/04-split-address.jpg" alt="GeoBuddy splitting an address into street, postcode, city and country columns" loading="lazy"><figcaption>Extract street, postcode, city and country.</figcaption></figure>
+<h2>💡 Best Practices</h2>
+<ul>
+<li><strong>Addresses:</strong> include city and state/country when you can, and use full street names — results get more precise.</li>
+<li><strong>Coordinates:</strong> decimal degrees are the most accurate; remember negative signs for southern latitudes and western longitudes.</li>
+<li><strong>Data quality:</strong> use Enhanced Address for consistent formatting across a board, and validate a few rows before running a recipe on a large board.</li>
+</ul>
 
-      <h3>🚗 Distance &amp; Travel Time</h3>
-      <p>Calculate the distance and estimated travel time between two locations (addresses, Location columns, or coordinates) directly on your board — the feature our users ask for most. Choose your travel mode:</p>
-      <ul>
-        <li><strong>Driving</strong> — standard road route</li>
-        <li><strong>Driving (traffic)</strong> — takes current traffic into account</li>
-        <li><strong>Cycling</strong> — bike-friendly routing</li>
-        <li><strong>Walking</strong> — pedestrian routing</li>
-      </ul>
-      <p>Results are written back as distance (e.g. km) and estimated duration (e.g. <code>2h 15m</code>) — perfect for delivery planning, field-service scheduling, and logistics estimates.</p>
-      <figure><img src="/assets/geobuddy/06-distance-travel-time.jpg" alt="GeoBuddy showing distance and estimated travel time for driving, traffic, cycling and walking" loading="lazy"><figcaption>Distance and estimated time, by travel mode.</figcaption></figure>
-
-      <h2>🧠 Supported Coordinate Formats</h2>
-      <p>GeoBuddy's smart parser automatically recognizes coordinates in many shapes — including:</p>
-      <ul>
-        <li>Decimal degrees with any separator: <code>40.7128, -74.0060</code> · <code>40.7128 -74.0060</code> · <code>40.7128;-74.0060</code> · <code>40.7128/-74.0060</code></li>
-        <li>Brackets or parentheses: <code>(40.7128, -74.0060)</code> · <code>[40.7128, -74.0060]</code></li>
-        <li>Labels in any order: <code>lat: 40.7128, lng: -74.0060</code> · <code>lng: -74.0060, lat: 40.7128</code></li>
-        <li>Directional indicators: <code>40.7128N, 74.0060W</code></li>
-        <li>Degrees, minutes, seconds (DMS): <code>40°42'46"N, 74°00'22"W</code></li>
-      </ul>
-
-      <h2>✅ Examples</h2>
-      <ul>
-        <li>✅ <code>123 Main Street, New York</code></li>
-        <li>✅ <code>40.7128, -74.0060</code></li>
-        <li>✅ <code>lat: 40.7128, lng: -74.0060</code></li>
-        <li>✅ <code>(40.7128, -74.0060)</code></li>
-        <li>✅ <code>Times Square, NYC</code></li>
-        <li>✅ <code>40°42'46"N, 74°00'22"W</code></li>
-        <li>✅ <code>Eiffel Tower, Paris</code></li>
-      </ul>
-
-      <h2>💡 Best Practices</h2>
-      <ul>
-        <li><strong>Addresses:</strong> include city and state/country when you can, and use full street names — results get more precise.</li>
-        <li><strong>Coordinates:</strong> decimal degrees are the most accurate; remember negative signs for southern latitudes and western longitudes.</li>
-        <li><strong>Data quality:</strong> use Enhanced Address for consistent formatting across a board, and validate a few rows before running a recipe on a large board.</li>
-      </ul>
-
-      <h2>🛡 Good to Know</h2>
-      <ul>
-        <li>If an input can't be recognized or no result is found, GeoBuddy <strong>leaves your original value unchanged</strong> — it never overwrites good data with blanks.</li>
-        <li>Location data is processed in real time over encrypted (HTTPS) connections; GeoBuddy does not permanently store your location data. See our <a href="/privacy-policy-monday-geobuddy/">Privacy Policy</a> and <a href="/terms-of-service-monday-geobuddy/">Terms of Service</a>.</li>
-        <li>Still stuck? Email <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> and we'll help you set up your recipe.</li>
-      </ul>
+<h2>🛡 Good to Know</h2>
+<ul>
+<li>If an input can't be recognized or no result is found, GeoBuddy <strong>leaves your original value unchanged</strong> — it never overwrites good data with blanks.</li>
+<li>Location data is processed in real time over encrypted (HTTPS) connections; GeoBuddy does not permanently store your location data. See our <a href="/privacy-policy-monday-geobuddy/">Privacy Policy</a> and <a href="/terms-of-service-monday-geobuddy/">Terms of Service</a>.</li>
+<li>Still stuck? Email <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> and we'll help you set up your recipe.</li>
+</ul>
 
     </article>
     <aside class="doc-help">
@@ -137,7 +127,8 @@
       <p>Questions about this app? Email us at <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> — we reply within one business day.</p>
       <p class="doc-links"><a href="/monday-com-geobuddy-user-guide/">GeoBuddy User Guide</a> · <a href="/monday-com-translate-document-user-guide/">Translate Document User Guide</a><br>
       <a href="/terms-of-service-monday-geobuddy/">Terms — GeoBuddy</a> · <a href="/privacy-policy-monday-geobuddy/">Privacy — GeoBuddy</a><br>
-      <a href="/terms-of-service-mondaycom-translate-document/">Terms — Translate Document</a> · <a href="/privacy-policy-mondaycom-translate-document/">Privacy — Translate Document</a></p>
+      <a href="/terms-of-service-mondaycom-translate-document/">Terms — Translate Document</a> · <a href="/privacy-policy-mondaycom-translate-document/">Privacy — Translate Document</a>
+      <a href="/how-to-use-json-export-integration/">JSON Export — How to Use</a> · <a href="/terms-of-service-json-export/">Terms</a> · <a href="/privacy-policy-json-export/">Privacy</a></p>
     </aside>
   </div>
 </main>

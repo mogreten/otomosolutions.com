@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Use JSON Export for monday.com | Otomo Solutions</title>
+<meta name="description" content="How to use JSON Export for monday.com by Otomo Solutions: export boards and items as structured JSON, automation setup and webhooks.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://otomosolutions.com/how-to-use-json-export-integration/">
+<meta property="og:title" content="How to Use JSON Export for monday.com | Otomo Solutions">
+<meta property="og:description" content="How to use JSON Export for monday.com by Otomo Solutions: export boards and items as structured JSON, automation setup and webhooks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://otomosolutions.com/how-to-use-json-export-integration/">
+<meta property="og:image" content="https://otomosolutions.com/assets/og-image.png">
+<meta name="theme-color" content="#0a2160">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/doc.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/" aria-label="Otomo Solutions home"><img src="/assets/logo.svg" alt="" width="42" height="42"><span>OTOMO<small>SOLUTIONS</small></span></a>
+  <nav class="links" aria-label="Primary"><a href="/#products">Products</a><a href="/#marketplaces">Marketplaces</a><a href="https://ai.otomosolutions.com" target="_blank" rel="noopener">Otomo AI ↗</a><a href="/#reviews">Reviews</a><a href="/#faq">FAQ</a></nav>
+  <div class="nav-cta"><a class="btn btn-primary" href="/#contact">Start a project <span aria-hidden="true">→</span></a></div>
+</div></header>
+<main class="doc">
+  <div class="wrap doc-wrap">
+    <p class="doc-back"><a href="/#marketplaces">← Back to Marketplace products</a></p>
+    <article class="doc-body">
+      <h1>How to Use JSON Export for monday.com</h1>
+<p>JSON Export helps you export monday.com board and item data into structured JSON files. It is designed for teams that want to create backups, move data into other systems, support integrations, or keep machine-readable exports organized inside monday.com.</p>
+<p>The app provides automation-based exports for both full boards and individual items. Once configured, the app generates a JSON file, stores it in monday.com, and can optionally send the JSON payload to an external webhook URL.</p>
+<h2>What the App Does</h2>
+<p>JSON Export supports two automation actions:</p>
+<ul>
+<li><strong>Export board as JSON</strong></li>
+<li><strong>Export item as JSON</strong></li>
+</ul>
+<p>When an export runs, the app:</p>
+<ul>
+<li>reads the selected monday.com data</li>
+<li>generates a structured JSON file</li>
+<li>creates a new item in a designated exports board</li>
+<li>uploads the JSON file to a selected File column</li>
+<li>optionally sends the JSON payload to an external webhook endpoint</li>
+</ul>
+<p>This makes it easy to keep exports inside monday.com while also supporting custom downstream workflows.</p>
+<h2>Before You Start</h2>
+<p>Before creating a JSON Export workflow, make sure you have:</p>
+<ul>
+<li>installed JSON Export from the monday marketplace</li>
+<li>authorized the app in your monday.com account</li>
+<li>chosen or created a board where exported JSON files will be stored</li>
+<li>added a <strong>File column</strong> to that exports board</li>
+</ul>
+<p>The target File column should already be in place before you create the automation workflow. The app uploads the generated JSON file into the File column you select during automation setup.</p>
+<p>Recommended setup:</p>
+<ul>
+<li>Create one dedicated exports board.</li>
+<li>Add a File column to that board, for example <code>JSON File</code>.</li>
+<li>Use that board and File column as the destination when creating JSON Export automations.</li>
+</ul>
+<h2>Choosing the Right Export Action</h2>
+<p>JSON Export includes two separate features:</p>
+<ul>
+<li><strong>Export board as JSON</strong></li>
+<li><strong>Export item as JSON</strong></li>
+</ul>
+<p>Use <strong>Export board as JSON</strong> when you want to export a full board, multiple items, or perform a larger/bulk export. This is the recommended option for bulk operations because it reads the board data as a board export.</p>
+<p>Use <strong>Export item as JSON</strong> when you want to export one specific item at a time. This action is intended for single-item workflows, for example when an automation runs for one item based on a status change or another item-level trigger.</p>
+<p>If you need to export many items at once, we recommend using <strong>Export board as JSON</strong> instead of running many individual item exports.</p>
+<h2>Installation</h2>
+<ol>
+<li>Install JSON Export from the monday marketplace.</li>
+<li>Authorize the app for your monday.com account.</li>
+<li>Open the board where you want to use the export automation.</li>
+<li>Create or choose an exports board where JSON files will be stored.</li>
+<li>Add a File column to the exports board.</li>
+<li>Create your JSON Export automation and select the exports board and File column.</li>
+</ol>
+<h2>Export a Board as JSON</h2>
+<p>Use the board export action when you want to export an entire board into JSON format.</p>
+<p>Recommended automation sentence:</p>
+<p><code>Export {Board} as JSON into {Exports Board} using {File Column}</code></p>
+<p>You may also optionally configure:</p>
+<ul>
+<li>Webhook URL</li>
+<li>Include Subitems</li>
+<li>Group Filter</li>
+</ul>
+<p>When this automation runs, the app reads the selected board, gathers its data, creates a JSON export, creates a new item in the exports board, and uploads the JSON file to the selected File column.</p>
+<p>If a webhook URL is provided, the app also sends the JSON payload to that external endpoint.</p>
+<p>Use this action for:</p>
+<ul>
+<li>full board exports</li>
+<li>backup-style exports</li>
+<li>moving board data into another system</li>
+<li>larger exports or bulk operations</li>
+<li>exports where multiple items should be included in one JSON file</li>
+</ul>
+<h2>Export an Item as JSON</h2>
+<p>Use the item export action when you want to export a single item into JSON format.</p>
+<p>Recommended automation sentence:</p>
+<p><code>Export {Item} as JSON into {Exports Board} using {File Column}</code></p>
+<p>You may also optionally configure:</p>
+<ul>
+<li>Webhook URL</li>
+<li>Include Subitems</li>
+<li>Include Updates</li>
+</ul>
+<p>When this automation runs, the app reads the selected item, generates a JSON file, creates a new item in the exports board, and uploads the file to the selected File column.</p>
+<p>If a webhook URL is provided, the app also sends the JSON payload to that endpoint.</p>
+<p>Use this action for:</p>
+<ul>
+<li>exporting one item at a time</li>
+<li>item-level automations</li>
+<li>status-change based exports</li>
+<li>sending a single item’s data to another system</li>
+</ul>
+<p>If your goal is to export many items, use <strong>Export board as JSON</strong> instead.</p>
+<h2>Optional Webhook Delivery</h2>
+<p>Webhook delivery is optional.</p>
+<p>If a Webhook URL is entered, the app sends the exported JSON payload to the specified endpoint after creating the JSON file in monday.com.</p>
+<p>If the webhook field is left empty:</p>
+<ul>
+<li>the export still runs normally</li>
+<li>the JSON file is still uploaded to monday.com</li>
+<li>no webhook request is sent</li>
+</ul>
+<p>This allows teams to use the app either as an internal export tool or as part of a broader integration workflow.</p>
+<h2>What Can Be Included in the Export</h2>
+<p>Depending on the action you choose and the options you enable, exported JSON may include:</p>
+<ul>
+<li>board details</li>
+<li>item details</li>
+<li>groups</li>
+<li>columns</li>
+<li>column values</li>
+<li>subitems</li>
+<li>updates</li>
+</ul>
+<p>This gives teams flexibility depending on whether they need a lightweight export or a more complete data snapshot.</p>
+<h2>Best Practices</h2>
+<p>For the best experience, we recommend the following setup:</p>
+<ul>
+<li>create one dedicated exports board</li>
+<li>add a File column before creating the automation workflow</li>
+<li>use clear naming for export automations</li>
+<li>use <strong>Export board as JSON</strong> for bulk or larger exports</li>
+<li>use <strong>Export item as JSON</strong> only for single-item workflows</li>
+<li>use webhook delivery only when you need to send data to another platform</li>
+<li>test with a sample board or item before rolling out to a wider team</li>
+</ul>
+<p>A dedicated exports board makes it much easier to keep generated files organized and accessible.</p>
+<h2>Troubleshooting</h2>
+<p>If an export does not complete as expected, check the following:</p>
+<ul>
+<li>the selected exports board exists and is accessible</li>
+<li>the selected exports board has a valid File column</li>
+<li>the selected File column was already available when the automation was configured</li>
+<li>the selected board or item still exists</li>
+<li>the app has been properly authorized</li>
+<li>the app has access to the relevant board</li>
+<li>the webhook URL is valid if webhook delivery is enabled</li>
+</ul>
+<p>If the webhook field is not needed, it is best left empty.</p>
+<p>If you need to export many items and individual item exports take too long, use <strong>Export board as JSON</strong> instead.</p>
+<h2>Who This App Is For</h2>
+<p>JSON Export is useful for:</p>
+<ul>
+<li>technical teams</li>
+<li>operations teams</li>
+<li>implementation partners</li>
+<li>developers building monday.com integrations</li>
+<li>teams that want structured backups or machine-readable exports</li>
+</ul>
+<p>It is especially helpful when monday.com data needs to be reused outside the platform or stored in a more portable format.</p>
+<h2>Need Help?</h2>
+<p>If you need help setting up JSON Export, configuring automations, or troubleshooting exports, please contact us at:</p>
+<p>Email: support@otomosolutions.com<br>Website: https://otomosolutions.com</p>
+
+    </article>
+    <aside class="doc-help">
+      <h2>Need help?</h2>
+      <p>Questions about this app? Email us at <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> — we reply within one business day.</p>
+      <p class="doc-links"><a href="/monday-com-geobuddy-user-guide/">GeoBuddy User Guide</a> · <a href="/monday-com-translate-document-user-guide/">Translate Document User Guide</a><br>
+      <a href="/terms-of-service-monday-geobuddy/">Terms — GeoBuddy</a> · <a href="/privacy-policy-monday-geobuddy/">Privacy — GeoBuddy</a><br>
+      <a href="/terms-of-service-mondaycom-translate-document/">Terms — Translate Document</a> · <a href="/privacy-policy-mondaycom-translate-document/">Privacy — Translate Document</a></p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap foot-base"><span>© <span id="doc-year">2026</span> Otomo Solutions. All rights reserved.</span><span><a href="/">otomosolutions.com</a> · <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a></span></div></footer>
+<script>document.getElementById('doc-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -9,10 +9,15 @@ RewriteRule ^(.*)$ https://otomosolutions.com/$1 [L,R=301]
 # Directory index
 DirectoryIndex index.html
 
+# Documentation/legal pages that monday.com embeds in an iframe ("How to use" tab)
+SetEnvIf Request_URI "^/(monday-com-geobuddy-user-guide|monday-com-translate-document-user-guide|terms-of-service-monday-geobuddy|terms-of-service-mondaycom-translate-document|privacy-policy-monday-geobuddy|privacy-policy-mondaycom-translate-document|how-to-use-json-export-integration|terms-of-service-json-export|privacy-policy-json-export)(/|$)" DOC_PAGE=1
+
 # Security headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
+  # Keep clickjacking protection everywhere EXCEPT the monday-embeddable doc pages above
+  Header set X-Frame-Options "SAMEORIGIN" env=!DOC_PAGE
+  Header set Content-Security-Policy "frame-ancestors 'self' https://monday.com https://*.monday.com" env=DOC_PAGE
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
