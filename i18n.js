@@ -1,5 +1,6 @@
-// Otomo Solutions — browser-language localisation
-// tr-* → Turkish, de-* (German-speaking countries) → German, everything else → English (source)
+// Otomo Solutions — browser-language localisation (loader)
+// tr-* -> Turkish, de-* -> German, everything else -> English (source).
+// Only the needed language file (i18n-tr.js / i18n-de.js) is downloaded.
 (function () {
   let saved = null;
   try { saved = localStorage.getItem('otomo-lang'); } catch (e) { /* private mode */ }
@@ -16,403 +17,41 @@
     }
   }
   window.OTOMO_LANG = lang;
-  if (lang === 'en') { window.OTOMO_DYNAMIC = {}; return; }
+  window.OTOMO_DYNAMIC = {};
+  if (lang === 'en') return;
   document.documentElement.lang = lang;
 
-  const T = {
-    tr: {
-      "Otomo Solutions | monday.com Apps, UiPath Activities & AI Assistants": "Otomo Solutions | monday.com Uygulamaları, UiPath Aktiviteleri ve AI Asistanları",
-      "Skip to content": "İçeriğe geç",
-      "Products": "Ürünler", "Marketplaces": "Marketplace'ler", "Services": "Hizmetler",
-      "Process": "Süreç", "Reviews": "Yorumlar", "FAQ": "SSS",
-      "Talk to us": "Bize ulaşın", "Start a project": "Proje başlat",
-      "Automation studio · Marketplace products · AI": "Otomasyon stüdyosu · Marketplace ürünleri · AI",
-      "Empower your": "Otomasyonunuzu", "automation.": "güçlendirin.",
-      "Scale without": "Tekrarlayan işlere takılmadan", "the busywork.": "büyüyün.",
-      "Marketplace apps on": "",
-      ", custom activities in": "'da Marketplace uygulamaları, ",
-      ", modern websites — and": "'te özel aktiviteler, modern web siteleri — ve ",
-      ", the platform where you create your own AI assistants in just 5 minutes.": ", kendi AI asistanlarınızı yalnızca 5 dakikada oluşturabileceğiniz platform.",
-      "Explore our products": "Ürünlerimizi keşfedin", "Book a free consultation": "Ücretsiz görüşme ayırtın",
-      "Fixed-price": "Sabit fiyat", "no hidden fees": "gizli ücret yok",
-      "On-time": "Zamanında teslim", "committed delivery": "taahhüt edilen tarihte",
-      "2 marketplaces": "2 marketplace", "monday.com app": "monday.com uygulaması",
-      "Live": "Yayında", "UiPath workflow": "UiPath iş akışı", "Running": "Çalışıyor",
-      "Otomo AI": "Otomo AI", "Answered in 4s": "4 sn içinde yanıtladı",
-      "Automation impact": "Otomasyon etkisi", "This month": "Bu ay",
-      "Hours returned to your team": "Ekibinize geri kazandırılan saatler", "— every single week.": "— her hafta.",
-      "BUILT FOR TEAMS IN": "ŞU EKİPLER İÇİN GELİŞTİRİLDİ",
-      "Operations": "Operasyon", "Finance": "Finans", "Customer Support": "Müşteri Destek",
-      "Sales & CRM": "Satış ve CRM", "HR & People Ops": "İK ve İnsan Operasyonları",
-      "IT & RPA CoEs": "BT ve RPA Mükemmeliyet Merkezleri", "Agencies": "Ajanslar",
-      "Startups & Scale-ups": "Startuplar ve Büyüyen Şirketler",
-      "✦ What we build": "✦ Neler geliştiriyoruz",
-      "Products & services that": "Tekrarlayan işleri ortadan kaldıran", "remove the repetitive.": "ürün ve hizmetler.",
-      "Five ways we help teams move faster — pick one, or let us design the whole system.": "Ekiplerin daha hızlı çalışmasını sağlayan beş yol — birini seçin ya da tüm sistemi birlikte tasarlayalım.",
-      "All": "Tümü", "Marketplace": "Marketplace", "AI": "AI",
-      "monday.com Marketplace Apps": "monday.com Marketplace Uygulamaları",
-      "Polished apps and views that extend monday.com where the native platform stops — installed in minutes, loved daily.": "monday.com'un yerel özelliklerinin yetersiz kaldığı noktaları tamamlayan özenli uygulamalar ve görünümler — dakikalar içinde kurulur, her gün severek kullanılır.",
-      "Board views, widgets & integrations": "Pano görünümleri, bileşenler ve entegrasyonlar",
-      "Automations beyond native recipes": "Yerel tariflerin ötesinde otomasyonlar",
-      "Listed, reviewed & supported on the Marketplace": "Marketplace'te listelenir, incelenir ve desteklenir",
-      "See our live monday.com apps": "Canlı monday.com uygulamalarımızı görün",
-      "UiPath Custom Activities": "UiPath Özel Aktiviteleri",
-      "Reusable custom activity packages that give your robots superpowers — published on UiPath Marketplace, ready to drop into Studio.": "Robotlarınıza süper güçler kazandıran, yeniden kullanılabilir özel aktivite paketleri — UiPath Marketplace'te yayınlanır, Studio'ya doğrudan eklemeye hazırdır.",
-      "Custom activity & library development": "Özel aktivite ve kütüphane geliştirme",
-      "Document, data, API & file automation": "Belge, veri, API ve dosya otomasyonu",
-      "Versioned, documented, production-grade": "Sürümlendirilmiş, belgelenmiş, production kalitesinde",
-      "See our live UiPath listings": "Canlı UiPath listelemelerimizi görün",
-      "AI Platform": "AI Platformu", "Otomo AI Platform": "Otomo AI Platformu",
-      "Create your own AI assistants in just 5 minutes with the Otomo AI platform — trained on your business, ready to help your customers and team 24/7.": "Otomo AI platformu ile kendi AI asistanlarınızı yalnızca 5 dakikada oluşturun — işletmenizle eğitilir, müşterilerinize ve ekibinize 7/24 yardımcı olmaya hazırdır.",
-      "Set up your own assistant in 5 minutes — no code": "Kendi asistanınızı 5 dakikada kurun — kod gerekmez",
-      "Trained on your documents & business knowledge": "Belgeleriniz ve iş bilginizle eğitilir",
-      "For detailed integrations, support from our team": "Detaylı entegrasyonlar için ekibimizden destek alın",
-      "Create your own assistant at ai.otomosolutions.com": "Kendi asistanınızı ai.otomosolutions.com'da oluşturun",
-      "Service": "Hizmet", "Web Design": "Web Tasarım",
-      "Fast, beautiful, conversion-focused websites — designed around your brand and built to be edited, measured and grown.": "Hızlı, estetik ve dönüşüm odaklı web siteleri — markanıza göre tasarlanır; düzenlenebilir, ölçülebilir ve büyütülebilir şekilde geliştirilir.",
-      "Brand-led design, mobile-first": "Marka odaklı tasarım, önce mobil",
-      "SEO & performance baked in": "SEO ve performans en baştan dahil",
-      "CMS your team can actually use": "Ekibinizin gerçekten kullanabileceği CMS",
-      "Design my website": "Web sitemi tasarla", "Modernization": "Modernizasyon",
-      "Legacy sites, spreadsheets and manual processes — rebuilt as fast, secure, automated systems your team enjoys using.": "Eski siteler, elektronik tablolar ve manuel süreçler — ekibinizin keyifle kullanacağı hızlı, güvenli ve otomatik sistemler olarak yeniden inşa edilir.",
-      "Legacy website & app rebuilds": "Eski web sitesi ve uygulama yenilemeleri",
-      "Workflow & RPA modernization": "İş akışı ve RPA modernizasyonu",
-      "Migration without the downtime drama": "Kesinti stresi olmadan geçiş",
-      "Modernize my stack": "Altyapımı modernize et",
-      "Not sure where": "Nereden başlayacağınızdan", "to start?": "emin değil misiniz?",
-      "Tell us the task your team dreads most. We'll tell you honestly if — and how — it can be automated.": "Ekibinizin en çok kaçındığı işi bize söyleyin. Otomatikleştirilip otomatikleştirilemeyeceğini — ve nasıl yapılacağını — dürüstçe söyleyelim.",
-      "Get a free automation audit": "Ücretsiz otomasyon analizi alın",
-      "✦ Marketplace spotlight": "✦ Marketplace vitrini",
-      "Find us where": "Bizi ekibinizin", "your team already works.": "zaten çalıştığı yerde bulun.",
-      "No rip-and-replace. Our products install into the platforms you run today and start saving time the same day — with documentation, support and updates included.": "Baştan sona değişim yok. Ürünlerimiz bugün kullandığınız platformlara kurulur ve aynı gün zaman kazandırmaya başlar — belgelendirme, destek ve güncellemeler dahildir.",
-      "Built on the monday Apps Framework": "monday Apps Framework üzerinde geliştirildi",
-      "Board views, dashboard widgets, item views and integration recipes — scoped, secure and Marketplace-reviewed.": "Pano görünümleri, panel bileşenleri, öğe görünümleri ve entegrasyon tarifleri — yetkilendirilmiş, güvenli ve Marketplace incelemesinden geçmiştir.",
-      "OAuth & scoped permissions": "OAuth ve kapsamlı izinler",
-      "Works on any board, any plan tier we target": "Her panoda ve hedeflediğimiz tüm planlarda çalışır",
-      "Install → configure → value in minutes": "Kur → yapılandır → dakikalar içinde değer üret",
-      "Distance & travel time between locations": "Konumlar arası mesafe ve seyahat süresi",
-      "★★★★★ · View ↗": "★★★★★ · Görüntüle ↗",
-      "Translate documents without leaving monday.com": "monday.com'dan çıkmadan belgeleri çevirin",
-      "View ↗": "Görüntüle ↗",
-      "Built for UiPath Studio & Orchestrator": "UiPath Studio ve Orchestrator için geliştirildi",
-      "Custom activity packages your CoE can trust — strongly-typed, logged, and tested like production code, because it is.": "Mükemmeliyet Merkezinizin güvenebileceği özel aktivite paketleri — güçlü tip güvenliğine sahip, loglanan ve production kodu gibi test edilen; çünkü öyledir.",
-      "NuGet packages, semantic versioning": "NuGet paketleri, anlamsal sürümlendirme",
-      "Studio / StudioX-friendly design": "Studio / StudioX dostu tasarım",
-      "Docs, samples & upgrade path included": "Belgeler, örnekler ve yükseltme yolu dahildir",
-      "Robust activities for SAP automation": "SAP otomasyonu için güçlü aktiviteler",
-      "Excel automation activities for Studio": "Studio için Excel otomasyon aktiviteleri",
-      "Otomo for monday.com": "monday.com için Otomo", "Board automation, supercharged": "Pano otomasyonu, güçlendirilmiş haliyle",
-      "Install": "Kur", "Automated ✓": "Otomatikleştirildi ✓", "Synced ✓": "Senkronize edildi ✓", "AI handled ✓": "AI halletti ✓",
-      "★★★★★ rated by teams": "★★★★★ ekiplerden", "Support included": "Destek dahildir",
-      "My Assistant · Otomo AI": "Asistanım · Otomo AI", "Online · created in 5 minutes": "Çevrimiçi · 5 dakikada oluşturuldu",
-      "What is your refund policy for annual plans?": "Yıllık planlarda iade politikanız nedir?",
-      "Annual plans can be refunded within the first 30 days — no questions asked.": "Yıllık planlar ilk 30 gün içinde soru sorulmadan iade edilebilir.",
-      "(Source: your Help Center, trained in Otomo AI)": "(Kaynak: Yardım Merkeziniz, Otomo AI ile eğitildi)",
-      "Can you draft a reply to a customer asking this?": "Bunu soran bir müşteriye yanıt taslağı hazırlar mısın?",
-      "Of course — here's a friendly draft in your tone, ready to copy and send ✓": "Elbette — üslubunuza uygun, kopyalayıp göndermeye hazır samimi bir taslak ✓",
-      "Ask your assistant anything…": "Asistanınıza istediğinizi sorun…",
-      "✦ Otomo AI Platform": "✦ Otomo AI Platformu",
-      "Your own AI assistant,": "Kendi AI asistanınız,", "live in 5 minutes.": "5 dakikada yayında.",
-      "With the Otomo AI platform, you create your own AI assistants yourself — in just 5 minutes. Train yours on your business, publish it, and let it answer questions around the clock. And if you need something deeper, our team is right beside you.": "Otomo AI platformu ile kendi AI asistanlarınızı kendiniz oluşturursunuz — yalnızca 5 dakikada. Asistanınızı işletmenizle eğitin, yayınlayın ve soruları günün her saati yanıtlasın. Daha kapsamlı bir şeye ihtiyacınız olursa, ekibimiz yanınızdadır.",
-      "Create your own assistant in 5 minutes — no code needed": "Kendi asistanınızı 5 dakikada oluşturun — kod gerekmez",
-      "Trained on your documents & business knowledge": "Belgeleriniz ve iş bilginizle eğitilir",
-      "For more detailed integrations, get support from our team": "Daha detaylı entegrasyonlar için ekibimizden destek alın",
-      "Your data stays yours — privacy first": "Verileriniz sizde kalır — önce gizlilik",
-      "Create your assistant in 5 minutes": "Asistanınızı 5 dakikada oluşturun",
-      "Get support for detailed integrations": "Detaylı entegrasyonlar için destek alın",
-      "✦ Why Otomo": "✦ Neden Otomo",
-      "Driven by values.": "Değerlerle hareket ederiz.", "Measured by results.": "Sonuçlarla ölçülürüz.",
-      "Fixed-price projects": "Sabit fiyatlı projeler",
-      "Transparent pricing, no hidden fees. You know the cost upfront — and so do we.": "Şeffaf fiyatlandırma, gizli ücret yok. Maliyeti en baştan bilirsiniz — biz de biliriz.",
-      "On-time delivery": "Zamanında teslimat",
-      "Timing is crucial. We commit to dates and communicate early if anything moves.": "Zamanlama kritik önemdedir. Tarihlere sadık kalırız ve herhangi bir değişiklik olursa erken haber veririz.",
-      "Efficient execution": "Verimli uygulama",
-      "A streamlined process takes you from idea to implementation without delays or drama.": "Sadeleştirilmiş sürecimiz, sizi gecikme ve sorun olmadan fikirden uygulamaya taşır.",
-      "Integrity & excellence": "Dürüstlük ve mükemmeliyet",
-      "We do the right thing for clients and team — every project handled with professionalism.": "Müşterilerimiz ve ekibimiz için doğru olanı yaparız — her proje profesyonellikle ele alınır.",
-      "Passionate creativity": "Tutkulu yaratıcılık",
-      "Functional is the floor. We push for work that is also beautifully, exceptionally crafted.": "İşlevsellik bizim için tabandır. Aynı zamanda estetik ve özenle işlenmiş çalışmalar için çıtayı yükseltiriz.",
-      "Client-centric, always": "Her zaman müşteri odaklı",
-      "Your vision is our mission — personalised service and solutions aligned to your business.": "Vizyonunuz bizim görevimizdir — işletmenize uygun, kişiselleştirilmiş hizmet ve çözümler sunarız.",
-      "product & service lines": "ürün ve hizmet kolu",
-      "marketplaces published on": "yayın yapılan marketplace",
-      "fixed-price transparency": "sabit fiyat şeffaflığı",
-      "Otomo AI on the clock": "Otomo AI her an görevde",
-      "✦ How we work": "✦ Nasıl çalışırız",
-      "From idea to automation": "Fikirden otomasyona", "in four clear steps.": "dört net adımda.",
-      "Discover": "Keşif",
-      "We map the workflow, the pain and the prize. Free consultation, honest advice — even if the answer is “don't automate that.”": "İş akışını, sorunun kaynağını ve kazanımı haritalarız. Ücretsiz görüşme ve dürüst tavsiye — cevap “bunu otomatikleştirmeyin” olsa bile.",
-      "Free · 30 min": "Ücretsiz · 30 dk",
-      "Design & quote": "Tasarım ve teklif",
-      "A clear scope and a fixed price. What we'll build, when it ships, and what success looks like — in writing.": "Net bir kapsam ve sabit bir fiyat. Ne geliştireceğimiz, ne zaman teslim edileceği ve başarının nasıl görüneceği — yazılı olarak.",
-      "Fixed price · no surprises": "Sabit fiyat · sürpriz yok",
-      "Build & review": "Geliştirme ve gözden geçirme",
-      "Short cycles with demos you can click. You see progress weekly, not a big reveal at the end.": "Tıklanabilir demolarla kısa döngüler. İlerlemeyi haftalık görürsünüz, sonunda büyük bir sürprizle karşılaşmazsınız.",
-      "Weekly demos": "Haftalık demolar",
-      "Launch & support": "Yayın ve destek",
-      "Marketplace listing, rollout, docs and training — plus ongoing support as your team grows.": "Marketplace listelemesi, devreye alma, belgeler ve eğitim — ayrıca ekibiniz büyüdükçe sürekli destek.",
-      "Prefer to start small?": "Küçük başlamayı mı tercih edersiniz?",
-      "Most clients start with one board, one robot or one assistant — then expand once the hours saved show up.": "Çoğu müşterimiz tek bir pano, tek bir robot ya da tek bir asistanla başlar — kazandırılan saatler görünür olunca kapsamı genişletir.",
-      "Start with one workflow": "Tek bir iş akışıyla başlayın",
-      "Read the FAQ": "SSS'yi okuyun",
-      "✦ Marketplace reviews": "✦ Marketplace yorumları",
-      "Loved by the teams": "Kullanan ekiplerin", "who run on it.": "favorisi.",
-      "Real 5-star reviews from our monday.com and UiPath Marketplace listings.": "monday.com ve UiPath Marketplace listelemelerimizden gerçek 5 yıldızlı yorumlar.",
-      "Many (long) needed activities for robust SAP automation. Very easy to use. Great error handling.": "Sağlam SAP otomasyonu için uzun zamandır ihtiyaç duyulan birçok aktivite. Kullanımı çok kolay. Hata yönetimi harika.",
-      "UiPath Marketplace ·": "UiPath Marketplace ·", "monday.com Marketplace ·": "monday.com Marketplace ·",
-      "Does exactly what I need, easy to calculate the distance and travel time between two locations.": "Tam ihtiyacım olanı yapıyor; iki konum arasındaki mesafeyi ve seyahat süresini hesaplamak çok kolay.",
-      "GeoBuddy user": "GeoBuddy kullanıcısı",
-      "“Does reliably what it should. First-class support from the developer team. I can only recommend it.”": "“Gerekeni güvenilir şekilde yapıyor. Geliştirici ekipten birinci sınıf destek. Kesinlikle tavsiye ederim.”",
-      "✦ FAQ": "✦ SSS", "Questions,": "Sorular,", "answered.": "yanıtları.",
-      "How much does a project cost?": "Bir proje ne kadara mal olur?",
-      "Every engagement is quoted fixed-price before we start — no hourly meters, no hidden fees. Small marketplace-style builds start lean; larger modernization and AI rollouts are scoped after a free discovery call.": "Her iş başlamadan önce sabit fiyatla tekliflendirilir — saatlik ücret yok, gizli maliyet yok. Küçük marketplace tipi geliştirmeler yalın başlar; daha büyük modernizasyon ve AI projeleri ücretsiz keşif görüşmesinden sonra kapsamlandırılır.",
-      "Can I just install your monday.com / UiPath products myself?": "monday.com / UiPath ürünlerinizi kendim kurabilir miyim?",
-      "Yes — that's the point of the Marketplace. Install, follow the quick-start, and you're running. Need a tweak or a private variant for your team? That's a small fixed-price project.": "Evet — Marketplace'in amacı zaten bu. Kurun, hızlı başlangıç adımlarını takip edin ve çalışmaya başlayın. Küçük bir özelleştirme ya da ekibinize özel bir sürüm mü gerekiyor? Bu küçük, sabit fiyatlı bir projedir.",
-      "Is our data safe with Otomo AI?": "Verilerimiz Otomo AI ile güvende mi?",
-      "Otomo AI is deployed with scoped permissions, approval steps for sensitive actions, and a full audit trail. Your data trains your assistant — not anyone else's.": "Otomo AI; kapsamlı izinler, hassas işlemler için onay adımları ve tam denetim kaydı ile devreye alınır. Verileriniz yalnızca sizin asistanınızı eğitir — başka kimseninkini değil.",
-      "How long does a typical build take?": "Tipik bir geliştirme ne kadar sürer?",
-      "Marketplace customisations and single-workflow automations typically ship in weeks, not quarters. We commit to a delivery date in the quote and demo progress weekly.": "Marketplace özelleştirmeleri ve tek iş akışlı otomasyonlar genellikle çeyrekler değil, haftalar içinde teslim edilir. Teklifte bir teslim tarihi taahhüt eder ve ilerlemeyi haftalık demo ile gösteririz.",
-      "Do you support what you build?": "Geliştirdiklerinize destek veriyor musunuz?",
-      "Yes. Launch includes documentation and handover, and support plans keep your apps, activities and assistants updated as platforms evolve.": "Evet. Teslim; belgelendirme ve devir sürecini içerir. Destek planları ise uygulamalarınızı, aktivitelerinizi ve asistanlarınızı platformlar geliştikçe güncel tutar.",
-      "✦ Let's work together": "✦ Birlikte çalışalım",
-      "Let's build your": "Bir sonraki projenizi", "next project.": "birlikte hayata geçirelim.",
-      "Every project is a journey — we're here to guide you every step of the way. Tell us what you'd like to automate and we'll reply with honest next steps.": "Her proje bir yolculuktur — her adımda size rehberlik etmek için buradayız. Neyi otomatikleştirmek istediğinizi bize söyleyin; dürüst ve net sonraki adımlarla dönüş yapalım.",
-      "Reply within one business day": "Bir iş günü içinde dönüş",
-      "Free 30-minute discovery call": "Ücretsiz 30 dakikalık keşif görüşmesi",
-      "Your name": "Adınız", "Work email": "İş e-postanız", "I'm interested in": "İlgilendiğim konu",
-      "monday.com Marketplace app": "monday.com Marketplace uygulaması",
-      "UiPath custom activity": "UiPath özel aktivitesi",
-      "Otomo AI platform": "Otomo AI platformu", "Web design": "Web tasarım",
-      "Not sure yet — advise me": "Henüz emin değilim — beni yönlendirin",
-      "What should we automate?": "Neyi otomatikleştirelim?",
-      "Send enquiry": "Talebi gönder",
-      "No spam, ever. Your details only start a conversation.": "Asla spam yok. Bilgileriniz yalnızca bir görüşme başlatmak için kullanılır.",
-      "We help businesses streamline operations with custom automation, smart integrations and ongoing support — built for real-world results.": "İşletmelerin operasyonlarını özel otomasyon, akıllı entegrasyonlar ve sürekli destekle sadeleştirmesine yardımcı oluyoruz — gerçek iş sonuçları için geliştirildi.",
-      "monday.com Apps": "monday.com Uygulamaları", "UiPath Activities": "UiPath Aktiviteleri",
-      "Otomo AI Platform ↗": "Otomo AI Platformu ↗",
-      "Our Process": "Sürecimiz", "Company": "Şirket", "Contact": "İletişim",
-      "Back to top ↑": "Yukarı dön ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Tüm hakları saklıdır.",
-      "Empower your automation.": "Otomasyonunuzu güçlendirin.",
-      "Live recipe · monday.com": "Canlı tarif · monday.com", "Delivery board": "Teslimat panosu", "Address": "Adres", "Coordinates": "Koordinatlar", "Distance": "Mesafe", "Travel time": "Seyahat süresi", "Status": "Durum", "Enriched ✓": "Zenginleştirildi ✓", "Processing": "İşleniyor", "Address added": "Adres eklendi", "GeoBuddy enriches it": "GeoBuddy zenginleştirir", "Board ready to use": "Pano hazır", "Invoice robot finished without errors": "Fatura robotu hatasız tamamlandı", "2 min ago": "2 dk önce", "Customer question answered automatically": "Müşteri sorusu otomatik yanıtlandı", "just now": "şimdi", "Distance & travel time": "Mesafe ve seyahat süresi", "calculated ✓": "hesaplandı ✓",
-      "Live example": "Canlı örnek", "Source: your Help Center": "Kaynak: Yardım Merkeziniz", "Trained on:": "Eğitildiği kaynaklar:", "🌐 Your website": "🌐 Web siteniz", "📄 Help Center": "📄 Yardım Merkezi", "❓ FAQ documents": "❓ SSS belgeleri", "Add your content": "İçeriğinizi ekleyin", "AI trains itself": "AI kendini eğitir", "Publish & help customers": "Yayınlayın ve müşterilere yardımcı olun", "No code needed — for detailed integrations, our team is here to help.": "Kod gerekmez — detaylı entegrasyonlarda ekibimiz yardıma hazır.", "Setup finished in": "Kurulum tamamlandı:",
-      "Language": "Dil",
-      "User Guide": "Kullanım Kılavuzu", "Terms of Service": "Hizmet Şartları", "Privacy Policy": "Gizlilik Politikası",
-      "GeoBuddy:": "GeoBuddy:", "JSON Export:": "JSON Export:", "How to Use": "Nasıl Kullanılır", "Translate Document:": "Translate Document:"
-    },
-    de: {
-      "Otomo Solutions | monday.com Apps, UiPath Activities & AI Assistants": "Otomo Solutions | monday.com Apps, UiPath Activities & KI-Assistenten",
-      "Skip to content": "Zum Inhalt springen",
-      "Products": "Produkte", "Marketplaces": "Marketplaces", "Services": "Leistungen",
-      "Process": "Ablauf", "Reviews": "Bewertungen", "FAQ": "FAQ",
-      "Talk to us": "Kontakt aufnehmen", "Start a project": "Projekt starten",
-      "Automation studio · Marketplace products · AI": "Automatisierungsstudio · Marketplace-Produkte · KI",
-      "Empower your": "Stärken Sie Ihre", "automation.": "Automatisierung.",
-      "Scale without": "Wachsen ohne", "the busywork.": "Routinearbeit.",
-      "Marketplace apps on": "Marketplace-Apps auf",
-      ", custom activities in": ", Custom Activities in",
-      ", modern websites — and": ", moderne Websites — und",
-      ", the platform where you create your own AI assistants in just 5 minutes.": ", die Plattform, auf der Sie Ihre eigenen KI-Assistenten in nur 5 Minuten erstellen.",
-      "Explore our products": "Unsere Produkte entdecken", "Book a free consultation": "Kostenlose Beratung buchen",
-      "Fixed-price": "Festpreis", "no hidden fees": "keine versteckten Kosten",
-      "On-time": "Pünktlich", "committed delivery": "verbindliche Liefertermine",
-      "2 marketplaces": "2 Marketplaces", "monday.com app": "monday.com App",
-      "Live": "Live", "UiPath workflow": "UiPath-Workflow", "Running": "Läuft",
-      "Answered in 4s": "Antwort in 4s",
-      "Automation impact": "Automatisierungseffekt", "This month": "Diesen Monat",
-      "Hours returned to your team": "Ihrem Team zurückgewonnene Stunden", "— every single week.": "— jede Woche.",
-      "BUILT FOR TEAMS IN": "GEBAUT FÜR TEAMS IN",
-      "Operations": "Operations", "Finance": "Finanzen", "Customer Support": "Kundensupport",
-      "Sales & CRM": "Vertrieb & CRM", "HR & People Ops": "HR & People Ops",
-      "IT & RPA CoEs": "IT- & RPA-CoEs", "Agencies": "Agenturen",
-      "Startups & Scale-ups": "Startups & Scale-ups",
-      "✦ What we build": "✦ Was wir entwickeln",
-      "Products & services that": "Produkte und Services, die", "remove the repetitive.": "Routinearbeit überflüssig machen.",
-      "Five ways we help teams move faster — pick one, or let us design the whole system.": "Fünf Wege, wie Teams schneller werden — wählen Sie einen, oder wir entwerfen das ganze System gemeinsam.",
-      "All": "Alle", "Marketplace": "Marketplace", "AI": "KI",
-      "monday.com Marketplace Apps": "monday.com Marketplace-Apps",
-      "Polished apps and views that extend monday.com where the native platform stops — installed in minutes, loved daily.": "Ausgereifte Apps und Ansichten, die monday.com dort erweitern, wo die native Plattform endet — in Minuten installiert, täglich geschätzt.",
-      "Board views, widgets & integrations": "Board-Ansichten, Widgets & Integrationen",
-      "Automations beyond native recipes": "Automatisierungen über native Rezepte hinaus",
-      "Listed, reviewed & supported on the Marketplace": "Im Marketplace gelistet, geprüft & unterstützt",
-      "See our live monday.com apps": "Unsere Live-monday.com-Apps ansehen",
-      "UiPath Custom Activities": "UiPath Custom Activities",
-      "Reusable custom activity packages that give your robots superpowers — published on UiPath Marketplace, ready to drop into Studio.": "Wiederverwendbare Custom-Activity-Pakete, die Ihren Robotern Superkräfte geben — veröffentlicht im UiPath Marketplace, bereit für Studio.",
-      "Custom activity & library development": "Entwicklung von Custom Activities & Libraries",
-      "Document, data, API & file automation": "Dokumenten-, Daten-, API- & Datei-Automatisierung",
-      "Versioned, documented, production-grade": "Versioniert, dokumentiert, produktionsreif",
-      "See our live UiPath listings": "Unsere Live-UiPath-Listings ansehen",
-      "AI Platform": "KI-Plattform", "Otomo AI Platform": "Otomo AI Plattform",
-      "Create your own AI assistants in just 5 minutes with the Otomo AI platform — trained on your business, ready to help your customers and team 24/7.": "Erstellen Sie mit der Otomo AI Plattform Ihre eigenen KI-Assistenten in nur 5 Minuten — trainiert auf Ihr Unternehmen, rund um die Uhr für Ihre Kunden und Ihr Team da.",
-      "Set up your own assistant in 5 minutes — no code": "Eigenen Assistenten in 5 Minuten einrichten — ohne Code",
-      "Trained on your documents & business knowledge": "Trainiert auf Ihre Dokumente & Ihr Unternehmenswissen",
-      "For detailed integrations, support from our team": "Für detaillierte Integrationen: Unterstützung durch unser Team",
-      "Create your own assistant at ai.otomosolutions.com": "Erstellen Sie Ihren Assistenten auf ai.otomosolutions.com",
-      "Service": "Leistung", "Web Design": "Webdesign",
-      "Fast, beautiful, conversion-focused websites — designed around your brand and built to be edited, measured and grown.": "Schnelle, schöne, conversion-fokussierte Websites — rund um Ihre Marke gestaltet und gebaut, um gepflegt, gemessen und weiterentwickelt zu werden.",
-      "Brand-led design, mobile-first": "Markengeführtes Design, Mobile-first",
-      "SEO & performance baked in": "SEO & Performance von Anfang an inklusive",
-      "CMS your team can actually use": "Ein CMS, das Ihr Team wirklich nutzen kann",
-      "Design my website": "Meine Website gestalten lassen", "Modernization": "Modernisierung",
-      "Legacy sites, spreadsheets and manual processes — rebuilt as fast, secure, automated systems your team enjoys using.": "Alte Websites, Tabellen und manuelle Prozesse — neu gebaut als schnelle, sichere, automatisierte Systeme, die Ihr Team gerne nutzt.",
-      "Legacy website & app rebuilds": "Neubau von Legacy-Websites & -Apps",
-      "Workflow & RPA modernization": "Workflow- & RPA-Modernisierung",
-      "Migration without the downtime drama": "Migration ohne Ausfall-Drama",
-      "Modernize my stack": "Meinen Stack modernisieren",
-      "Not sure where": "Nicht sicher, wo Sie", "to start?": "anfangen sollen?",
-      "Tell us the task your team dreads most. We'll tell you honestly if — and how — it can be automated.": "Nennen Sie uns die Aufgabe, die Ihr Team am meisten scheut. Wir sagen Ihnen ehrlich, ob — und wie — sie sich automatisieren lässt.",
-      "Get a free automation audit": "Kostenlose Automatisierungsanalyse erhalten",
-      "✦ Marketplace spotlight": "✦ Marketplace im Fokus",
-      "Find us where": "Finden Sie uns dort,", "your team already works.": "wo Ihr Team bereits arbeitet.",
-      "No rip-and-replace. Our products install into the platforms you run today and start saving time the same day — with documentation, support and updates included.": "Kein Komplettumbau. Unsere Produkte installieren sich in die Plattformen, die Sie heute nutzen, und sparen ab dem ersten Tag Zeit — Dokumentation, Support und Updates inklusive.",
-      "Built on the monday Apps Framework": "Gebaut auf dem monday Apps Framework",
-      "Board views, dashboard widgets, item views and integration recipes — scoped, secure and Marketplace-reviewed.": "Board-Ansichten, Dashboard-Widgets, Item-Ansichten und Integrations-Rezepte — berechtigt, sicher und Marketplace-geprüft.",
-      "OAuth & scoped permissions": "OAuth & berechtigte Zugriffe",
-      "Works on any board, any plan tier we target": "Läuft auf jedem Board, in jedem von uns unterstützten Plan",
-      "Install → configure → value in minutes": "Installieren → konfigurieren → in Minuten Mehrwert",
-      "Distance & travel time between locations": "Entfernung & Fahrzeit zwischen Standorten",
-      "★★★★★ · View ↗": "★★★★★ · Ansehen ↗",
-      "Translate documents without leaving monday.com": "Dokumente übersetzen, ohne monday.com zu verlassen",
-      "View ↗": "Ansehen ↗",
-      "Built for UiPath Studio & Orchestrator": "Gebaut für UiPath Studio & Orchestrator",
-      "Custom activity packages your CoE can trust — strongly-typed, logged, and tested like production code, because it is.": "Custom-Activity-Pakete, denen Ihr CoE vertrauen kann — stark typisiert, protokolliert und getestet wie Produktionscode, weil es welcher ist.",
-      "NuGet packages, semantic versioning": "NuGet-Pakete, semantische Versionierung",
-      "Studio / StudioX-friendly design": "Studio-/StudioX-freundliches Design",
-      "Docs, samples & upgrade path included": "Doku, Beispiele & Upgrade-Pfad inklusive",
-      "Robust activities for SAP automation": "Robuste Activities für SAP-Automatisierung",
-      "Excel automation activities for Studio": "Excel-Automatisierungs-Activities für Studio",
-      "Otomo for monday.com": "Otomo für monday.com", "Board automation, supercharged": "Board-Automatisierung, auf neuem Niveau",
-      "Install": "Installieren", "Automated ✓": "Automatisiert ✓", "Synced ✓": "Synchronisiert ✓", "AI handled ✓": "Von KI erledigt ✓",
-      "★★★★★ rated by teams": "★★★★★ von Teams bewertet", "Support included": "Support inklusive",
-      "My Assistant · Otomo AI": "Mein Assistent · Otomo AI", "Online · created in 5 minutes": "Online · in 5 Minuten erstellt",
-      "What is your refund policy for annual plans?": "Wie ist Ihre Rückerstattungsrichtlinie für Jahrespläne?",
-      "Annual plans can be refunded within the first 30 days — no questions asked.": "Jahrespläne können innerhalb der ersten 30 Tage ohne Rückfragen erstattet werden.",
-      "(Source: your Help Center, trained in Otomo AI)": "(Quelle: Ihr Help Center, in Otomo AI trainiert)",
-      "Can you draft a reply to a customer asking this?": "Kannst du eine Antwort an einen Kunden entwerfen, der danach fragt?",
-      "Of course — here's a friendly draft in your tone, ready to copy and send ✓": "Natürlich — hier ist ein freundlicher Entwurf in Ihrem Ton, bereit zum Kopieren und Senden ✓",
-      "Ask your assistant anything…": "Fragen Sie Ihren Assistenten alles …",
-      "✦ Otomo AI Platform": "✦ Otomo AI Plattform",
-      "Your own AI assistant,": "Ihr eigener KI-Assistent,", "live in 5 minutes.": "in 5 Minuten live.",
-      "With the Otomo AI platform, you create your own AI assistants yourself — in just 5 minutes. Train yours on your business, publish it, and let it answer questions around the clock. And if you need something deeper, our team is right beside you.": "Mit der Otomo AI Plattform erstellen Sie Ihre eigenen KI-Assistenten selbst — in nur 5 Minuten. Trainieren Sie ihn auf Ihr Unternehmen, veröffentlichen Sie ihn und lassen Sie ihn rund um die Uhr Fragen beantworten. Und wenn Sie mehr Tiefe brauchen, ist unser Team an Ihrer Seite.",
-      "Create your own assistant in 5 minutes — no code needed": "Erstellen Sie Ihren Assistenten in 5 Minuten — ganz ohne Code",
-      "For more detailed integrations, get support from our team": "Für detailliertere Integrationen erhalten Sie Unterstützung von unserem Team",
-      "Your data stays yours — privacy first": "Ihre Daten bleiben Ihre — Datenschutz zuerst",
-      "Create your assistant in 5 minutes": "Erstellen Sie Ihren Assistenten in 5 Minuten",
-      "Get support for detailed integrations": "Unterstützung für detaillierte Integrationen",
-      "✦ Why Otomo": "✦ Warum Otomo",
-      "Driven by values.": "Von Werten geleitet.", "Measured by results.": "An Ergebnissen gemessen.",
-      "Fixed-price projects": "Festpreisprojekte",
-      "Transparent pricing, no hidden fees. You know the cost upfront — and so do we.": "Transparente Preise, keine versteckten Kosten. Sie kennen den Preis im Voraus — und wir auch.",
-      "On-time delivery": "Pünktliche Lieferung",
-      "Timing is crucial. We commit to dates and communicate early if anything moves.": "Timing ist entscheidend. Wir verpflichten uns auf Termine und kommunizieren frühzeitig, wenn sich etwas verschiebt.",
-      "Efficient execution": "Effiziente Umsetzung",
-      "A streamlined process takes you from idea to implementation without delays or drama.": "Ein schlanker Prozess bringt Sie ohne Verzögerungen und Drama von der Idee zur Umsetzung.",
-      "Integrity & excellence": "Integrität & Exzellenz",
-      "We do the right thing for clients and team — every project handled with professionalism.": "Wir tun das Richtige für Kunden und Team — jedes Projekt wird mit Professionalität betreut.",
-      "Passionate creativity": "Leidenschaftliche Kreativität",
-      "Functional is the floor. We push for work that is also beautifully, exceptionally crafted.": "Funktional ist die Basis. Wir streben Arbeit an, die zugleich schön und außergewöhnlich gefertigt ist.",
-      "Client-centric, always": "Immer kundenzentriert",
-      "Your vision is our mission — personalised service and solutions aligned to your business.": "Ihre Vision ist unsere Mission — persönlicher Service und Lösungen, die zu Ihrem Unternehmen passen.",
-      "product & service lines": "Produkt- & Servicebereiche",
-      "marketplaces published on": "Marketplaces mit Listings",
-      "fixed-price transparency": "Festpreis-Transparenz",
-      "Otomo AI on the clock": "Otomo AI rund um die Uhr",
-      "✦ How we work": "✦ Wie wir arbeiten",
-      "From idea to automation": "Von der Idee zur Automatisierung", "in four clear steps.": "in vier klaren Schritten.",
-      "Discover": "Analyse",
-      "We map the workflow, the pain and the prize. Free consultation, honest advice — even if the answer is “don't automate that.”": "Wir erfassen Workflow, Schmerzpunkt und Nutzen. Kostenlose Beratung, ehrliche Einschätzung — auch wenn die Antwort lautet: „Das sollten Sie nicht automatisieren.“",
-      "Free · 30 min": "Kostenlos · 30 Min.",
-      "Design & quote": "Konzept & Angebot",
-      "A clear scope and a fixed price. What we'll build, when it ships, and what success looks like — in writing.": "Klarer Umfang und ein Festpreis. Was wir bauen, wann es live geht und wie Erfolg aussieht — schriftlich.",
-      "Fixed price · no surprises": "Festpreis · keine Überraschungen",
-      "Build & review": "Entwicklung & Review",
-      "Short cycles with demos you can click. You see progress weekly, not a big reveal at the end.": "Kurze Zyklen mit klickbaren Demos. Sie sehen den Fortschritt wöchentlich, statt einer großen Enthüllung am Ende.",
-      "Weekly demos": "Wöchentliche Demos",
-      "Launch & support": "Go-live & Support",
-      "Marketplace listing, rollout, docs and training — plus ongoing support as your team grows.": "Marketplace-Listing, Rollout, Doku und Schulung — plus laufender Support, wenn Ihr Team wächst.",
-      "Prefer to start small?": "Lieber klein starten?",
-      "Most clients start with one board, one robot or one assistant — then expand once the hours saved show up.": "Die meisten Kunden starten mit einem Board, einem Roboter oder einem Assistenten — und erweitern, sobald die eingesparten Stunden sichtbar werden.",
-      "Start with one workflow": "Mit einem Workflow starten",
-      "Read the FAQ": "FAQ lesen",
-      "✦ Marketplace reviews": "✦ Marketplace-Bewertungen",
-      "Loved by the teams": "Geliebt von den Teams,", "who run on it.": "die damit arbeiten.",
-      "Real 5-star reviews from our monday.com and UiPath Marketplace listings.": "Echte 5-Sterne-Bewertungen aus unseren monday.com- und UiPath-Marketplace-Listings.",
-      "Many (long) needed activities for robust SAP automation. Very easy to use. Great error handling.": "Viele (lange) benötigte Activities für robuste SAP-Automatisierung. Sehr einfach zu bedienen. Großartiges Error Handling.",
-      "Does exactly what I need, easy to calculate the distance and travel time between two locations.": "Tut genau, was ich brauche; Entfernung und Fahrzeit zwischen zwei Standorten lassen sich einfach berechnen.",
-      "GeoBuddy user": "GeoBuddy-Nutzer",
-      "“Does reliably what it should. First-class support from the developer team. I can only recommend it.”": "„Tut zuverlässig, was es soll. Erstklassiger Support vom Entwicklerteam. Kann ich nur weiterempfehlen.“",
-      "✦ FAQ": "✦ FAQ", "Questions,": "Fragen,", "answered.": "beantwortet.",
-      "How much does a project cost?": "Was kostet ein Projekt?",
-      "Every engagement is quoted fixed-price before we start — no hourly meters, no hidden fees. Small marketplace-style builds start lean; larger modernization and AI rollouts are scoped after a free discovery call.": "Jedes Projekt wird vor dem Start zum Festpreis angeboten — kein Stundenzähler, keine versteckten Kosten. Kleine Marketplace-artige Builds starten schlank; größere Modernisierungen und KI-Rollouts werden nach einem kostenlosen Analysegespräch umrissen.",
-      "Can I just install your monday.com / UiPath products myself?": "Kann ich Ihre monday.com-/UiPath-Produkte einfach selbst installieren?",
-      "Yes — that's the point of the Marketplace. Install, follow the quick-start, and you're running. Need a tweak or a private variant for your team? That's a small fixed-price project.": "Ja — genau dafür gibt es den Marketplace. Installieren, Schnellstart folgen, und es läuft. Eine Anpassung oder private Variante für Ihr Team gefällig? Das ist ein kleines Festpreisprojekt.",
-      "Is our data safe with Otomo AI?": "Sind unsere Daten bei Otomo AI sicher?",
-      "Otomo AI is deployed with scoped permissions, approval steps for sensitive actions, and a full audit trail. Your data trains your assistant — not anyone else's.": "Otomo AI wird mit berechtigten Zugriffen, Freigabeschritten für sensible Aktionen und vollständigem Audit-Trail eingeführt. Ihre Daten trainieren Ihren Assistenten — nicht den eines anderen.",
-      "How long does a typical build take?": "Wie lange dauert eine typische Umsetzung?",
-      "Marketplace customisations and single-workflow automations typically ship in weeks, not quarters. We commit to a delivery date in the quote and demo progress weekly.": "Marketplace-Anpassungen und Einzel-Workflow-Automatisierungen gehen typischerweise in Wochen live, nicht Quartalen. Wir verpflichten uns im Angebot auf einen Liefertermin und zeigen den Fortschritt wöchentlich.",
-      "Do you support what you build?": "Unterstützen Sie auch das, was Sie bauen?",
-      "Yes. Launch includes documentation and handover, and support plans keep your apps, activities and assistants updated as platforms evolve.": "Ja. Zum Go-live gehören Dokumentation und Übergabe, und Supportpläne halten Ihre Apps, Activities und Assistenten aktuell, während sich Plattformen weiterentwickeln.",
-      "✦ Let's work together": "✦ Arbeiten wir zusammen",
-      "Let's build your": "Bauen wir Ihr", "next project.": "nächstes Projekt.",
-      "Every project is a journey — we're here to guide you every step of the way. Tell us what you'd like to automate and we'll reply with honest next steps.": "Jedes Projekt ist eine Reise — wir begleiten Sie auf jedem Schritt. Sagen Sie uns, was Sie automatisieren möchten; wir antworten mit ehrlichen nächsten Schritten.",
-      "Reply within one business day": "Antwort innerhalb eines Werktages",
-      "Free 30-minute discovery call": "Kostenloses 30-minütiges Analysegespräch",
-      "Your name": "Ihr Name", "Work email": "Geschäftliche E-Mail", "I'm interested in": "Ich interessiere mich für",
-      "monday.com Marketplace app": "monday.com Marketplace-App",
-      "UiPath custom activity": "UiPath Custom Activity",
-      "Otomo AI platform": "Otomo AI Plattform", "Web design": "Webdesign",
-      "Not sure yet — advise me": "Noch unsicher — beraten Sie mich",
-      "What should we automate?": "Was sollen wir automatisieren?",
-      "Send enquiry": "Anfrage senden",
-      "No spam, ever. Your details only start a conversation.": "Kein Spam, niemals. Ihre Angaben starten nur ein Gespräch.",
-      "We help businesses streamline operations with custom automation, smart integrations and ongoing support — built for real-world results.": "Wir helfen Unternehmen, Abläufe mit maßgeschneiderter Automatisierung, smarten Integrationen und laufendem Support zu verschlanken — gebaut für Ergebnisse in der Praxis.",
-      "monday.com Apps": "monday.com Apps", "UiPath Activities": "UiPath Activities",
-      "Otomo AI Platform ↗": "Otomo AI Plattform ↗",
-      "Our Process": "Unser Ablauf", "Company": "Unternehmen", "Contact": "Kontakt",
-      "Back to top ↑": "Nach oben ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Alle Rechte vorbehalten.",
-      "Empower your automation.": "Stärken Sie Ihre Automatisierung.",
-      "Live recipe · monday.com": "Live-Rezept · monday.com", "Delivery board": "Liefer-Board", "Address": "Adresse", "Coordinates": "Koordinaten", "Distance": "Entfernung", "Travel time": "Fahrzeit", "Status": "Status", "Enriched ✓": "Angereichert ✓", "Processing": "Wird verarbeitet", "Address added": "Adresse hinzugefügt", "GeoBuddy enriches it": "GeoBuddy reichert sie an", "Board ready to use": "Board einsatzbereit", "Invoice robot finished without errors": "Rechnungsroboter fehlerfrei abgeschlossen", "2 min ago": "vor 2 Min.", "Customer question answered automatically": "Kundenfrage automatisch beantwortet", "just now": "gerade eben", "Distance & travel time": "Entfernung & Fahrzeit", "calculated ✓": "berechnet ✓",
-      "Live example": "Live-Beispiel", "Source: your Help Center": "Quelle: Ihr Help Center", "Trained on:": "Trainiert auf:", "🌐 Your website": "🌐 Ihre Website", "📄 Help Center": "📄 Help Center", "❓ FAQ documents": "❓ FAQ-Dokumente", "Add your content": "Inhalte hinzufügen", "AI trains itself": "KI trainiert sich selbst", "Publish & help customers": "Veröffentlichen & Kunden helfen", "No code needed — for detailed integrations, our team is here to help.": "Kein Code nötig — für detaillierte Integrationen hilft unser Team.", "Setup finished in": "Setup fertig in",
-      "Language": "Sprache",
-      "User Guide": "Benutzerhandbuch", "Terms of Service": "Nutzungsbedingungen", "Privacy Policy": "Datenschutzerklärung",
-      "GeoBuddy:": "GeoBuddy:", "JSON Export:": "JSON Export:", "How to Use": "Anleitung", "Translate Document:": "Translate Document:"
-    }
+  window.__applyI18n = function (data) {
+    if (!data) return;
+    Object.assign(window.OTOMO_DYNAMIC, data.dynamic || {});
+    const dict = data.dict || {};
+    document.title = dict[document.title] || document.title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && data.meta) meta.content = data.meta;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || ['SCRIPT', 'STYLE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const key = node.nodeValue.trim();
+      if (Object.prototype.hasOwnProperty.call(dict, key)) {
+        node.nodeValue = node.nodeValue.replace(key, dict[key]);
+      }
+    });
+    const ph = data.placeholders || {};
+    document.querySelectorAll('[placeholder]').forEach(el => {
+      if (ph[el.placeholder]) el.placeholder = ph[el.placeholder];
+    });
   };
 
-  const DYNAMIC = {
-    tr: { mondayTitle: "monday.com için Otomo", mondaySub: "Pano otomasyonu, güçlendirilmiş haliyle", uipathTitle: "UiPath için Otomo", uipathSub: "Studio için özel aktiviteler", sent: "✓ Teşekkürler! Mesajınız support@otomosolutions.com adresine gönderildi — bir iş günü içinde dönüş yaparız.", error: "Mesajınız gönderilirken bir hata oluştu. Lütfen doğrudan support@otomosolutions.com adresine yazın." },
-    de: { mondayTitle: "Otomo für monday.com", mondaySub: "Board-Automatisierung, auf neuem Niveau", uipathTitle: "Otomo für UiPath", uipathSub: "Custom Activities für Studio", sent: "✓ Vielen Dank! Ihre Nachricht wurde an support@otomosolutions.com gesendet — wir antworten innerhalb eines Werktages.", error: "Beim Senden ist ein Fehler aufgetreten. Bitte schreiben Sie direkt an support@otomosolutions.com." }
-  };
-  window.OTOMO_DYNAMIC = DYNAMIC[lang] || {};
-
-  const dict = T[lang];
-  const PLACEHOLDERS = {
-    tr: { "Jane Cooper": "Ayşe Yılmaz", "jane@company.com": "ayse@firma.com", "e.g. Every Monday we copy data from emails into a board by hand…": "Örn. Her pazartesi e-postalardaki verileri elle bir panoya aktarıyoruz…" },
-    de: { "Jane Cooper": "Max Mustermann", "jane@company.com": "max@firma.de", "e.g. Every Monday we copy data from emails into a board by hand…": "Z. B. Jeden Montag übertragen wir Daten aus E-Mails von Hand in ein Board …" }
-  };
-
-  document.title = dict[document.title] || document.title;
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta && lang === 'tr') meta.content = "Zamanında teslim edilen sabit fiyatlı otomasyon: monday.com Marketplace uygulamaları, UiPath özel aktiviteleri, modern web tasarım ve Otomo AI — kendi AI asistanınızı 5 dakikada oluşturun.";
-  if (meta && lang === 'de') meta.content = "Festpreis-Automatisierung mit pünktlicher Lieferung: monday.com Marketplace-Apps, UiPath Custom Activities, modernes Webdesign & Otomo AI — erstellen Sie Ihren eigenen KI-Assistenten in 5 Minuten.";
-
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      const p = node.parentElement;
-      if (!p || ['SCRIPT', 'STYLE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
-    }
-  });
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(node => {
-    const key = node.nodeValue.trim();
-    if (Object.prototype.hasOwnProperty.call(dict, key)) {
-      node.nodeValue = node.nodeValue.replace(key, dict[key]);
-    }
-  });
-  document.querySelectorAll('[placeholder]').forEach(el => {
-    const map = PLACEHOLDERS[lang] || {};
-    if (map[el.placeholder]) el.placeholder = map[el.placeholder];
-  });
+  const s = document.createElement('script');
+  s.src = 'i18n-' + lang + '.js?v=1';
+  s.async = false;
+  document.head.appendChild(s);
 })();

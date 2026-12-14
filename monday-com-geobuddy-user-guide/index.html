@@ -17,9 +17,10 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/doc.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/doc.css?v=2">
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
@@ -63,17 +64,17 @@
 <hr/>
 <h2>🚗 Distance &amp; Travel Time</h2>
 <p>Calculate the distance and estimated travel time between two locations (addresses, Location columns, or coordinates) directly on your board — choose your travel mode: <strong>Driving</strong>, <strong>Driving (traffic)</strong>, <strong>Cycling</strong>, or <strong>Walking</strong>. Results are written back as distance (e.g. km) and estimated duration (e.g. <code>2h 15m</code>) — perfect for delivery planning, field-service scheduling, and logistics estimates.</p>
-<figure><img src="/assets/geobuddy/06-distance-travel-time.jpg" alt="GeoBuddy showing distance and estimated travel time for driving, traffic, cycling and walking" loading="lazy"><figcaption>Distance and estimated time, by travel mode.</figcaption></figure>
+<figure><img width="1280" height="640" src="/assets/geobuddy/06-distance-travel-time.jpg" alt="GeoBuddy showing distance and estimated travel time for driving, traffic, cycling and walking" loading="lazy"><figcaption>Distance and estimated time, by travel mode.</figcaption></figure>
 
 <h2>📍 Address → Coordinates (Forward Geocoding)</h2>
 <p>Turn any address or place name into precise latitude/longitude coordinates.</p>
 <ul><li>Input: <code>1600 Pennsylvania Avenue, Washington, DC</code> → Output: <code>38.8977, -77.0365</code></li></ul>
-<figure><img src="/assets/geobuddy/01-address-to-coordinates.jpg" alt="GeoBuddy converting an address into coordinates on a monday.com board" loading="lazy"><figcaption>Geocode addresses into coordinates.</figcaption></figure>
+<figure><img width="1280" height="640" src="/assets/geobuddy/01-address-to-coordinates.jpg" alt="GeoBuddy converting an address into coordinates on a monday.com board" loading="lazy"><figcaption>Geocode addresses into coordinates.</figcaption></figure>
 
 <h2>🔄 Coordinates → Address (Reverse Geocoding)</h2>
 <p>Turn coordinates back into a readable address. GeoBuddy understands <strong>15+ coordinate formats</strong>, so you rarely need to reformat anything.</p>
 <ul><li>Input: <code>40.7128, -74.0060</code> → Output: <code>New York, NY 10004, United States</code></li></ul>
-<figure><img src="/assets/geobuddy/02-coordinates-to-address.jpg" alt="GeoBuddy converting coordinates back into an address" loading="lazy"><figcaption>Reverse-geocode coordinates into addresses.</figcaption></figure>
+<figure><img width="1280" height="640" src="/assets/geobuddy/02-coordinates-to-address.jpg" alt="GeoBuddy converting coordinates back into an address" loading="lazy"><figcaption>Reverse-geocode coordinates into addresses.</figcaption></figure>
 
 <h2>✨ Enhanced (Standardized) Addresses</h2>
 <p>Clean up short or messy inputs into complete, standardized addresses:</p>
@@ -84,7 +85,7 @@
 
 <h2>🧪 Split Address Components</h2>
 <p>Break an address or Location into its parts — <strong>street, postcode, city, country</strong> — each written to its own column, ready for filtering, grouping, and reporting.</p>
-<figure><img src="/assets/geobuddy/04-split-address.jpg" alt="GeoBuddy splitting an address into street, postcode, city and country columns" loading="lazy"><figcaption>Extract street, postcode, city and country.</figcaption></figure>
+<figure><img width="1280" height="640" src="/assets/geobuddy/04-split-address.jpg" alt="GeoBuddy splitting an address into street, postcode, city and country columns" loading="lazy"><figcaption>Extract street, postcode, city and country.</figcaption></figure>
 
 <h2>🧠 Supported Coordinate Formats</h2>
 <p>GeoBuddy's smart parser automatically recognizes coordinates in many shapes — including:</p>

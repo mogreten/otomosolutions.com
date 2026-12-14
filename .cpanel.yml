@@ -24,3 +24,5 @@ deployment:
     - /bin/cp -R terms-of-service-json-export $DEPLOYPATH
     - /bin/cp -R privacy-policy-json-export $DEPLOYPATH
     - /bin/cp -R support $DEPLOYPATH
+    - /bin/cp i18n-tr.js $DEPLOYPATH
+    - /bin/cp i18n-de.js $DEPLOYPATH
