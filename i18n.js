@@ -28,7 +28,7 @@
       "Talk to us": "Bize ulaşın", "Start a project": "Proje başlat",
       "Automation studio · Marketplace products · AI": "Otomasyon stüdyosu · Marketplace ürünleri · AI",
       "Empower your": "Otomasyonunuzu", "automation.": "güçlendirin.",
-      "Scale without": "Angarya işler olmadan", "the busywork.": "büyüyün.",
+      "Scale without": "Tekrarlayan işlere takılmadan", "the busywork.": "büyüyün.",
       "Marketplace apps on": "",
       ", custom activities in": "'da Marketplace uygulamaları, ",
       ", modern websites — and": "'te özel aktiviteler, modern web siteleri — ve ",
