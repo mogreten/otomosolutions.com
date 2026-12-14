@@ -19,3 +19,4 @@ deployment:
     - /bin/cp -R privacy-policy-monday-geobuddy $DEPLOYPATH
     - /bin/cp -R privacy-policy-mondaycom-translate-document $DEPLOYPATH
     - /bin/cp doc.css $DEPLOYPATH
+    - /bin/cp favicon.ico $DEPLOYPATH
