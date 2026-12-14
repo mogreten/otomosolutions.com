@@ -1,13 +1,19 @@
 // Otomo Solutions — browser-language localisation
 // tr-* → Turkish, de-* (German-speaking countries) → German, everything else → English (source)
 (function () {
+  let saved = null;
+  try { saved = localStorage.getItem('otomo-lang'); } catch (e) { /* private mode */ }
   const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
   let lang = 'en';
-  for (const l of langs) {
-    const p = String(l).toLowerCase().split('-')[0];
-    if (p === 'tr') { lang = 'tr'; break; }
-    if (p === 'de') { lang = 'de'; break; }
-    if (p === 'en') break;
+  if (['en', 'tr', 'de'].includes(saved)) {
+    lang = saved;
+  } else {
+    for (const l of langs) {
+      const p = String(l).toLowerCase().split('-')[0];
+      if (p === 'tr') { lang = 'tr'; break; }
+      if (p === 'de') { lang = 'de'; break; }
+      if (p === 'en') break;
+    }
   }
   window.OTOMO_LANG = lang;
   if (lang === 'en') { window.OTOMO_DYNAMIC = {}; return; }
@@ -186,7 +192,8 @@
       "Otomo AI Platform ↗": "Otomo AI Platformu ↗",
       "Our Process": "Sürecimiz", "Company": "Şirket", "Contact": "İletişim",
       "Back to top ↑": "Yukarı dön ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Tüm hakları saklıdır.",
-      "Empower your automation.": "Otomasyonunuzu güçlendirin."
+      "Empower your automation.": "Otomasyonunuzu güçlendirin.",
+      "Language": "Dil"
     },
     de: {
       "Otomo Solutions — Automation, Marketplace Apps & Otomo AI": "Otomo Solutions — Automatisierung, Marketplace-Apps & Otomo AI",
@@ -358,7 +365,8 @@
       "Otomo AI Platform ↗": "Otomo AI Plattform ↗",
       "Our Process": "Unser Ablauf", "Company": "Unternehmen", "Contact": "Kontakt",
       "Back to top ↑": "Nach oben ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Alle Rechte vorbehalten.",
-      "Empower your automation.": "Stärken Sie Ihre Automatisierung."
+      "Empower your automation.": "Stärken Sie Ihre Automatisierung.",
+      "Language": "Sprache"
     }
   };
 

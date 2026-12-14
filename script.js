@@ -76,4 +76,19 @@ document.querySelectorAll('.tab').forEach(tab => {
   }
 })();
 
+// Footer language switcher — saved choice overrides browser language
+(function () {
+  const current = window.OTOMO_LANG || 'en';
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    const active = btn.dataset.lang === current;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active);
+    btn.addEventListener('click', () => {
+      if (btn.dataset.lang === current) return;
+      try { localStorage.setItem('otomo-lang', btn.dataset.lang); } catch (e) { /* private mode */ }
+      location.reload();
+    });
+  });
+})();
+
 document.getElementById('year').textContent = new Date().getFullYear();
