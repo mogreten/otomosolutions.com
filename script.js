@@ -42,9 +42,10 @@ document.querySelectorAll('.filter').forEach(btn => {
 });
 
 // Marketplace tabs
+const dyn = window.OTOMO_DYNAMIC || {};
 const mockData = {
-  monday: { url: 'monday.com / marketplace / otomo', pill: 'm', cls: 'p-m', title: 'Otomo for monday.com', sub: 'Board automation, supercharged' },
-  uipath: { url: 'marketplace.uipath.com / otomo', pill: 'Ui', cls: 'p-u', title: 'Otomo for UiPath', sub: 'Custom activities for Studio' }
+  monday: { url: 'monday.com / marketplace / otomo', pill: 'm', cls: 'p-m', title: dyn.mondayTitle || 'Otomo for monday.com', sub: dyn.mondaySub || 'Board automation, supercharged' },
+  uipath: { url: 'marketplace.uipath.com / otomo', pill: 'Ui', cls: 'p-u', title: dyn.uipathTitle || 'Otomo for UiPath', sub: dyn.uipathSub || 'Custom activities for Studio' }
 };
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -67,11 +68,11 @@ document.querySelectorAll('.tab').forEach(tab => {
   if (!note) return;
   const params = new URLSearchParams(location.search);
   if (params.has('sent')) {
-    note.textContent = '✓ Thank you! Your message was sent to support@otomosolutions.com — we reply within one business day.';
+    note.textContent = dyn.sent || '✓ Thank you! Your message was sent to support@otomosolutions.com — we reply within one business day.';
     note.classList.add('success');
     document.getElementById('contact-form')?.reset();
   } else if (params.has('error')) {
-    note.textContent = 'Something went wrong sending your message. Please email support@otomosolutions.com directly.';
+    note.textContent = dyn.error || 'Something went wrong sending your message. Please email support@otomosolutions.com directly.';
   }
 })();
 

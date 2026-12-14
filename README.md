@@ -10,6 +10,9 @@ python3 -m http.server 8000   # → http://localhost:8000
 ## Deploy
 Drop the folder on any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages) or replace the WordPress theme files on current hosting.
 
+## Languages
+Auto-detected from the browser (`i18n.js`): `tr-*` → Turkish, `de-*` → German, everything else → English (source). Covers all copy incl. form placeholders, marketplace tab mock, and form success/error messages. Review quotes stay authentic (the German GeoBuddy review keeps its original text with a translated caption).
+
 ## Structure
 - `index.html` — landing page (hero, products, marketplaces, Otomo AI, values, process, FAQ, contact)
 - `styles.css` / `script.js` — design system & interactions (reveal, counters, filters, tabs, mobile menu)
