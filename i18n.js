@@ -21,7 +21,7 @@
 
   const T = {
     tr: {
-      "Otomo Solutions — Automation, Marketplace Apps & Otomo AI": "Otomo Solutions — Otomasyon, Marketplace Uygulamaları ve Otomo AI",
+      "Otomo Solutions | monday.com Apps, UiPath Activities & AI Assistants": "Otomo Solutions | monday.com Uygulamaları, UiPath Aktiviteleri ve AI Asistanları",
       "Skip to content": "İçeriğe geç",
       "Products": "Ürünler", "Marketplaces": "Marketplace'ler", "Services": "Hizmetler",
       "Process": "Süreç", "Reviews": "Yorumlar", "FAQ": "SSS",
@@ -193,10 +193,12 @@
       "Our Process": "Sürecimiz", "Company": "Şirket", "Contact": "İletişim",
       "Back to top ↑": "Yukarı dön ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Tüm hakları saklıdır.",
       "Empower your automation.": "Otomasyonunuzu güçlendirin.",
-      "Language": "Dil"
+      "Language": "Dil",
+      "User Guide": "Kullanım Kılavuzu", "Terms of Service": "Hizmet Şartları", "Privacy Policy": "Gizlilik Politikası",
+      "GeoBuddy:": "GeoBuddy:", "Translate Document:": "Translate Document:"
     },
     de: {
-      "Otomo Solutions — Automation, Marketplace Apps & Otomo AI": "Otomo Solutions — Automatisierung, Marketplace-Apps & Otomo AI",
+      "Otomo Solutions | monday.com Apps, UiPath Activities & AI Assistants": "Otomo Solutions | monday.com Apps, UiPath Activities & KI-Assistenten",
       "Skip to content": "Zum Inhalt springen",
       "Products": "Produkte", "Marketplaces": "Marketplaces", "Services": "Leistungen",
       "Process": "Ablauf", "Reviews": "Bewertungen", "FAQ": "FAQ",
@@ -366,7 +368,9 @@
       "Our Process": "Unser Ablauf", "Company": "Unternehmen", "Contact": "Kontakt",
       "Back to top ↑": "Nach oben ↑", "Otomo Solutions. All rights reserved.": "Otomo Solutions. Alle Rechte vorbehalten.",
       "Empower your automation.": "Stärken Sie Ihre Automatisierung.",
-      "Language": "Sprache"
+      "Language": "Sprache",
+      "User Guide": "Benutzerhandbuch", "Terms of Service": "Nutzungsbedingungen", "Privacy Policy": "Datenschutzerklärung",
+      "GeoBuddy:": "GeoBuddy:", "Translate Document:": "Translate Document:"
     }
   };
 
@@ -384,8 +388,8 @@
 
   document.title = dict[document.title] || document.title;
   const meta = document.querySelector('meta[name="description"]');
-  if (meta && lang === 'tr') meta.content = "Otomo Solutions; monday.com Marketplace uygulamaları, UiPath Marketplace özel aktiviteleri, modern web siteleri ve modernizasyon geliştirir — ayrıca kendi AI asistanlarınızı yalnızca 5 dakikada oluşturabileceğiniz Otomo AI platformu. Sabit fiyat, zamanında teslim.";
-  if (meta && lang === 'de') meta.content = "Otomo Solutions entwickelt monday.com Marketplace-Apps, UiPath Marketplace Custom Activities, moderne Websites und Modernisierungen — plus Otomo AI, die Plattform, auf der Sie Ihre eigenen KI-Assistenten in nur 5 Minuten erstellen. Festpreis, pünktliche Lieferung.";
+  if (meta && lang === 'tr') meta.content = "Zamanında teslim edilen sabit fiyatlı otomasyon: monday.com Marketplace uygulamaları, UiPath özel aktiviteleri, modern web tasarım ve Otomo AI — kendi AI asistanınızı 5 dakikada oluşturun.";
+  if (meta && lang === 'de') meta.content = "Festpreis-Automatisierung mit pünktlicher Lieferung: monday.com Marketplace-Apps, UiPath Custom Activities, modernes Webdesign & Otomo AI — erstellen Sie Ihren eigenen KI-Assistenten in 5 Minuten.";
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {

@@ -10,6 +10,9 @@ python3 -m http.server 8000   # → http://localhost:8000
 ## Deploy
 Drop the folder on any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages) or replace the WordPress theme files on current hosting.
 
+## SEO
+Optimized title/meta (TR/DE equivalents in `i18n.js`), canonical, robots meta, Open Graph + Twitter large cards (`assets/og-image.png` 1200×630), JSON-LD (Organization, WebSite, WebPage, product ItemList, FAQPage), `robots.txt`, `sitemap.xml`, favicon set + web manifest, and `.htaccess` (HTTPS/non-www canonical redirect, gzip, caching, security headers). After deploy: submit `https://otomosolutions.com/sitemap.xml` in Google Search Console and use URL Inspection → Request Indexing. Note: TR/DE are browser-language rendered, so Google primarily indexes the English source — separate `/tr/` and `/de/` URLs would be the next step for ranking in those languages.
+
 ## Languages
 Auto-detected from the browser (`i18n.js`): `tr-*` → Turkish, `de-*` → German, everything else → English (source). Covers all copy incl. form placeholders, marketplace tab mock, and form success/error messages. Review quotes stay authentic (the German GeoBuddy review keeps its original text with a translated caption).
 

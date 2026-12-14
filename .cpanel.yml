@@ -7,4 +7,15 @@ deployment:
     - /bin/cp script.js $DEPLOYPATH
     - /bin/cp i18n.js $DEPLOYPATH
     - /bin/cp send-mail.php $DEPLOYPATH
+    - /bin/cp robots.txt $DEPLOYPATH
+    - /bin/cp sitemap.xml $DEPLOYPATH
+    - /bin/cp site.webmanifest $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
+    - /bin/cp -R monday-com-geobuddy-user-guide $DEPLOYPATH
+    - /bin/cp -R monday-com-translate-document-user-guide $DEPLOYPATH
+    - /bin/cp -R terms-of-service-monday-geobuddy $DEPLOYPATH
+    - /bin/cp -R terms-of-service-mondaycom-translate-document $DEPLOYPATH
+    - /bin/cp -R privacy-policy-monday-geobuddy $DEPLOYPATH
+    - /bin/cp -R privacy-policy-mondaycom-translate-document $DEPLOYPATH
+    - /bin/cp doc.css $DEPLOYPATH

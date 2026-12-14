@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Translate Document User Guide — monday.com | Otomo Solutions</title>
+<meta name="description" content="User guide for Translate Document for monday.com by Otomo Solutions: install, integration recipe setup and document translation.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://otomosolutions.com/monday-com-translate-document-user-guide/">
+<meta property="og:title" content="Translate Document User Guide — monday.com | Otomo Solutions">
+<meta property="og:description" content="User guide for Translate Document for monday.com by Otomo Solutions: install, integration recipe setup and document translation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://otomosolutions.com/monday-com-translate-document-user-guide/">
+<meta property="og:image" content="https://otomosolutions.com/assets/og-image.png">
+<meta name="theme-color" content="#0a2160">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/doc.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/" aria-label="Otomo Solutions home"><img src="/assets/logo.svg" alt="" width="42" height="42"><span>OTOMO<small>SOLUTIONS</small></span></a>
+  <nav class="links" aria-label="Primary"><a href="/#products">Products</a><a href="/#marketplaces">Marketplaces</a><a href="https://ai.otomosolutions.com" target="_blank" rel="noopener">Otomo AI ↗</a><a href="/#reviews">Reviews</a><a href="/#faq">FAQ</a></nav>
+  <div class="nav-cta"><a class="btn btn-primary" href="/#contact">Start a project <span aria-hidden="true">→</span></a></div>
+</div></header>
+<main class="doc">
+  <div class="wrap doc-wrap">
+    <p class="doc-back"><a href="/#marketplaces">← Back to Marketplace products</a></p>
+    <article class="doc-body">
+      <h1>User Guide</h1>
+<h3>monday.com | Translate Document</h3>
+<h4>Step 1: Install the&nbsp;app</h4>
+<ul>
+<li>Open the monday.com Apps Marketplace.</li>
+<li>Search for “Translate Document”.</li>
+<li>Click Install and choose your workspace.</li>
+</ul>
+<h4>Step 2: Add the integration to a board</h4>
+<ul>
+<li>Open the target board.</li>
+<li>Click Integrate → Apps → Translate Document.</li>
+<li>Select the recipe:</li>
+<li>“When button clicked translate document(s) in source column, from source language to target language and upload to file column”</li>
+<li>Click Add to board.</li>
+</ul>
+<h4>Step&nbsp;3: Configure the recipe and connect the button</h4>
+<ul>
+<li>Add a Button column (e.g., “Translate”).</li>
+<li>In the recipe setup:</li>
+<li>Source File Column: the column with original documents</li>
+<li>Target File Column: where translated files will be uploaded</li>
+<li>Source Language: choose a language or Auto‑detect</li>
+<li>Target Language: choose the output language</li>
+<li>Button: select your “Translate” button column</li>
+<li>Click Done.</li>
+</ul>
+<h4>Step&nbsp;4: Run&nbsp;a&nbsp;translation</h4>
+<ul>
+<li>Attach one or more files to the Source File column on an item.</li>
+<li>Click the Translate button on that item.</li>
+<li>The translated file(s) will appear in the Target File column.</li>
+</ul>
+<h3>Optional: Formality control</h3>
+<ul>
+<li>Use the “Translate with formality” recipe to prefer formal/informal tone where supported (e.g., DE, FR, IT, ES, NL, PL, PT, RU).</li>
+<li>Output filenames are tagged automatically, for example: formal_DE or informal_DE.</li>
+</ul>
+<h3>Supported file&nbsp;formats and&nbsp;size limits&nbsp;(DeepL Pro)</h3>
+<p>We&nbsp;enforce these&nbsp;limits up‑front&nbsp;to avoid&nbsp;failed uploads. Files&nbsp;over the&nbsp;limit are&nbsp;skipped and&nbsp;you’ll&nbsp;receive a&nbsp;bell notification.</p>
+<p>Notes:</p>
+<ul>
+<li>Unsupported in this app: rtf, htm, xml, sdlxliff, and any format not listed above.</li>
+<li>DeepL minimum billing applies to some types (.docx/.doc/.xlsx/.pptx/.pdf): at least 50,000 characters per document are billed by DeepL even for short content.</li>
+</ul>
+<h3>Behavior&nbsp;and limits</h3>
+<ul>
+<li>One document at a time per account (prevents abuse and accidental spikes).</li>
+<li>Global upload pacing: ~1 file per 0.5 seconds to monday.com.</li>
+<li>Duplicate clicks: repeated clicks on the same item are de‑duplicated within ~10 seconds; clicks after that enqueue a new job.</li>
+<li>Bulk actions: if a recipe triggers multiple items, they are queued safely and processed sequentially.</li>
+<li>Character usage and plan limits: usage is tracked and enforced; if you hit your plan limit, remaining items are skipped and you’ll get a notification.</li>
+</ul>
+<h3>Notifications&nbsp;you&nbsp;may see</h3>
+<ul>
+<li>Unsupported file type (lists filenames and supported types)</li>
+<li>File too large for its type (shows actual vs. max)</li>
+<li>DeepL translation error (shows error message from API)</li>
+<li>Usage threshold/reached (75%, 90%, and 100%)</li>
+</ul>
+<h3>Permissions&nbsp;and&nbsp;security</h3>
+<ul>
+<li>Scopes used: notifications:write, boards:read, boards:write, assets:read</li>
+<li>Documents are processed in memory and uploaded back to monday.com; the app does not persist file contents.</li>
+<li>OAuth tokens are stored via monday.com SecureStorage and reused across recipes until uninstall or scope changes.</li>
+<li>We use queueing and rate limiting to ensure stability and protect your account from overuse.</li>
+</ul>
+<h3>Troubleshooting</h3>
+<ul>
+<li>Nothing happens on click: ensure the Button column is linked in the recipe and the item has at least one supported file (and within size limits).</li>
+<li>Prompted to re‑authorize when adding a recipe: after first OAuth approval, we reuse your stored token and short‑circuit the auth step. If you still see prompts, uninstall/reinstall or check region settings.</li>
+<li>File is too large/unsupported: convert to a supported type or reduce size according to the table above.</li>
+<li>Network/timeouts to DeepL: we automatically retry uploads/status/downloads with exponential backoff. Try again if the error persists.</li>
+<li>Text encoding in .txt: we upload UTF‑8 with BOM to avoid garbled characters in some viewers.</li>
+</ul>
+<h3>Support</h3>
+<ul>
+<li>Email: support@otomosolutions.com</li>
+<li>For faster help, include (if possible): board link, item ID, source/target column IDs, recipe name, and sample filenames.</li>
+</ul>
+
+    </article>
+    <aside class="doc-help">
+      <h2>Need help?</h2>
+      <p>Questions about this app? Email us at <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> — we reply within one business day.</p>
+      <p class="doc-links"><a href="/monday-com-geobuddy-user-guide/">GeoBuddy User Guide</a> · <a href="/monday-com-translate-document-user-guide/">Translate Document User Guide</a><br>
+      <a href="/terms-of-service-monday-geobuddy/">Terms — GeoBuddy</a> · <a href="/privacy-policy-monday-geobuddy/">Privacy — GeoBuddy</a><br>
+      <a href="/terms-of-service-mondaycom-translate-document/">Terms — Translate Document</a> · <a href="/privacy-policy-mondaycom-translate-document/">Privacy — Translate Document</a></p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap foot-base"><span>© <span id="doc-year">2026</span> Otomo Solutions. All rights reserved.</span><span><a href="/">otomosolutions.com</a> · <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a></span></div></footer>
+<script>document.getElementById('doc-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

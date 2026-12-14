@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Translate Document (monday.com) | Otomo Solutions</title>
+<meta name="description" content="Privacy Policy for the Translate Document app for monday.com by Otomo Solutions.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://otomosolutions.com/privacy-policy-mondaycom-translate-document/">
+<meta property="og:title" content="Privacy Policy — Translate Document (monday.com) | Otomo Solutions">
+<meta property="og:description" content="Privacy Policy for the Translate Document app for monday.com by Otomo Solutions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://otomosolutions.com/privacy-policy-mondaycom-translate-document/">
+<meta property="og:image" content="https://otomosolutions.com/assets/og-image.png">
+<meta name="theme-color" content="#0a2160">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/doc.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/" aria-label="Otomo Solutions home"><img src="/assets/logo.svg" alt="" width="42" height="42"><span>OTOMO<small>SOLUTIONS</small></span></a>
+  <nav class="links" aria-label="Primary"><a href="/#products">Products</a><a href="/#marketplaces">Marketplaces</a><a href="https://ai.otomosolutions.com" target="_blank" rel="noopener">Otomo AI ↗</a><a href="/#reviews">Reviews</a><a href="/#faq">FAQ</a></nav>
+  <div class="nav-cta"><a class="btn btn-primary" href="/#contact">Start a project <span aria-hidden="true">→</span></a></div>
+</div></header>
+<main class="doc">
+  <div class="wrap doc-wrap">
+    <p class="doc-back"><a href="/#marketplaces">← Back to Marketplace products</a></p>
+    <article class="doc-body">
+      <h1>Privacy Policy</h1>
+<h3><strong>monday.com | Translate Document</strong></h3>
+<p>Effective Date: 04 Oct 2025<br>Last Updated: 24 Oct 2025</p>
+<h2>1. Introduction</h2>
+<p>This Privacy Policy&nbsp;explains how our monday.com integration (“App”) handles information when translating documents via the DeepL API and interacting with monday.com boards. We are committed to privacy, security, and transparency.</p>
+<h2>2. Data We Collect</h2>
+<ul>
+<li>Account identifiers</li>
+<li>userId and accountId: stored only to&nbsp;associate OAuth tokens with the correct monday.com user/account.</li>
+<li>Authentication tokens</li>
+<li>Monday OAuth access tokens: securely stored using&nbsp;monday.com’s SecureStorage.</li>
+<li>Short‑lived tokens: held only in memory during a request.</li>
+<li>monday.com metadata (operational)</li>
+<li>Board, item, and&nbsp;column identifiers; file metadata (id, name, url, file_size, created_at).</li>
+<li>Document&nbsp;contents (transient)</li>
+<li>Files are&nbsp;downloaded from monday.com, sent to DeepL for translation, and uploaded back to monday.com. We do not persist document contents on our servers.</li>
+<li>Usage&nbsp;and&nbsp;billing&nbsp;counters&nbsp;(non‑content)
+<ul>
+<li>Per‑account plan info&nbsp;(planId, monthly&nbsp;character&nbsp;limit, billing&nbsp;anchor).</li>
+<li>Per‑period&nbsp;usage&nbsp;totals&nbsp;(characters&nbsp;used) for&nbsp;enforcement/notifications.</li>
+</ul>
+</li>
+<li>Logs (operational)</li>
+<li>Non-sensitive operational metadata for troubleshooting and performance. Secrets and document contents&nbsp;are not logged.</li>
+</ul>
+<p>We do not intentionally collect special categories of&nbsp;data. If documents contain personal data, it is processed solely to perform the requested translation.</p>
+<h2>3. How We Use Data</h2>
+<ul>
+<li>Authenticate with monday.com&nbsp;and perform API operations.</li>
+<li>Locate, translate, and return files to the&nbsp;designated monday.com item/column.</li>
+<li>Prevent duplicate translations briefly via a short in-memory cache.</li>
+<li>Operate, monitor, secure, and improve the App.</li>
+</ul>
+<h2>4. Legal Bases (if applicable)</h2>
+<ul>
+<li>Performance of a&nbsp;contract (providing the App’s features).</li>
+<li>Legitimate interests (security, reliability, rate limiting).</li>
+<li>Consent where required by law (e.g., app authorization in monday.com).</li>
+</ul>
+<h2>5. Data Sharing and Subprocessors</h2>
+<ul>
+<li>monday.com: We access your board data strictly to perform the actions you configure.</li>
+<li>DeepL: We send document contents to DeepL solely&nbsp;for translation and receive the translated output.</li>
+<li>We do not&nbsp;sell or rent personal data. Sharing is limited to the subprocessors above for the stated purpose.</li>
+</ul>
+<h2>6. Security</h2>
+<ul>
+<li>Secure token storage: OAuth&nbsp;tokens are stored via monday.com’s SecureStorage (encrypted at rest).</li>
+<li>Secrets management: App signing secret and&nbsp;DeepL API key are stored in monday.com’s Secrets Manager.</li>
+<li>Transport security: All communications with monday.com and DeepL occur over HTTPS with Authorization headers.</li>
+<li>Request&nbsp;authentication: Incoming&nbsp;requests&nbsp;are verified using&nbsp;a&nbsp;JWT signed&nbsp;with our&nbsp;monday.com&nbsp;signing&nbsp;secret; queue webhooks are&nbsp;validated with&nbsp;a secret.</li>
+<li>Input&nbsp;sanitization: IDs, filenames, URLs, and language&nbsp;codes are sanitized&nbsp;to&nbsp;reduce injection&nbsp;risks.</li>
+<li>Least&nbsp;privilege&nbsp;and rate limiting: We use&nbsp;only&nbsp;the scopes required&nbsp;and&nbsp;apply rate limiting/queuing to&nbsp;protect stability.</li>
+</ul>
+<h2>7. Data&nbsp;Retention</h2>
+<ul>
+<li>OAuth tokens&nbsp;(and associated&nbsp;userId/accountId): retained&nbsp;only to&nbsp;support the&nbsp;integration; removed upon&nbsp;user&nbsp;revocation/uninstall&nbsp;or on&nbsp;request.</li>
+<li>Document&nbsp;contents: never stored; processed in&nbsp;memory&nbsp;and discarded after&nbsp;translation/upload.</li>
+<li>Operational&nbsp;logs: retained for a limited time&nbsp;for&nbsp;diagnostics, without&nbsp;document content&nbsp;or&nbsp;secrets.</li>
+</ul>
+<h2>8. Your Rights</h2>
+<p>Subject&nbsp;to&nbsp;applicable law, you may have&nbsp;rights&nbsp;to access, correct, delete, or&nbsp;restrict processing&nbsp;of your&nbsp;personal data. You&nbsp;can:</p>
+<ul>
+<li>Revoke&nbsp;the App&nbsp;in monday.com&nbsp;to stop access&nbsp;and&nbsp;invalidate tokens.</li>
+<li>Request token&nbsp;deletion and&nbsp;log&nbsp;deletion&nbsp;(where applicable) using the&nbsp;contact information&nbsp;below.</li>
+</ul>
+<h2>9. International&nbsp;Transfers</h2>
+<p>Data may&nbsp;be processed&nbsp;by monday.com and&nbsp;DeepL&nbsp;in&nbsp;jurisdictions outside&nbsp;your country. We&nbsp;rely on&nbsp;their published&nbsp;safeguards and&nbsp;transfer&nbsp;mechanisms.</p>
+<h2>10. Children’s&nbsp;Privacy</h2>
+<p>The App&nbsp;is&nbsp;not directed&nbsp;to children. We&nbsp;do&nbsp;not knowingly&nbsp;collect personal&nbsp;data from&nbsp;children.</p>
+<h2>11. Changes&nbsp;to This&nbsp;Policy</h2>
+<p>We may&nbsp;update&nbsp;this policy&nbsp;to reflect&nbsp;operational or&nbsp;legal changes. The&nbsp;“Last Updated” date&nbsp;will be&nbsp;revised&nbsp;accordingly.</p>
+<h2>12. Contact</h2>
+<p>If&nbsp;you have&nbsp;questions&nbsp;or requests&nbsp;about this&nbsp;policy&nbsp;or our data&nbsp;handling practices, contact&nbsp;us at:<br><strong>Email:</strong>&nbsp;support@otomosolutions.com</p>
+<h2>13. Data&nbsp;Deletion&nbsp;and Uninstall</h2>
+<ul>
+<li>Revoking or uninstalling&nbsp;the App in&nbsp;monday.com&nbsp;will&nbsp;disable access&nbsp;and invalidate&nbsp;short‑lived&nbsp;tokens.</li>
+<li>You&nbsp;can&nbsp;request deletion&nbsp;of stored&nbsp;OAuth tokens&nbsp;(and&nbsp;associated&nbsp;userId/accountId&nbsp;mapping) at any&nbsp;time using&nbsp;the&nbsp;contact above.</li>
+</ul>
+<h2>14. Scopes and Permissions</h2>
+<p>We&nbsp;request&nbsp;only the scopes&nbsp;needed&nbsp;to read&nbsp;files, translate them, notify&nbsp;the&nbsp;initiator&nbsp;of&nbsp;outcomes, and&nbsp;write&nbsp;results back:</p>
+<p>me:read — Used to validate the user’s access token and ensure the integration is authorized before performing any actions.</p>
+<p>assets:read&nbsp;— List/download&nbsp;file&nbsp;assets linked to file&nbsp;columns.</p>
+<p>notifications:write&nbsp;— Send&nbsp;notifications&nbsp;to the&nbsp;initiating&nbsp;user (unsupported&nbsp;files, errors, usage&nbsp;limits, completion).</p>
+<p>boards:read&nbsp;— Read&nbsp;boards/items/columns and&nbsp;file&nbsp;column metadata.</p>
+<p>boards:write&nbsp;— Attach translated&nbsp;files&nbsp;to&nbsp;target file columns&nbsp;(mutations).</p>
+<p><strong>## References (Third‑Party Policies)</strong><br>&#8211; DeepL Privacy Policy: https://www.deepl.com/privacy<br>&#8211; DeepL Data Security: https://www.deepl.com/pro-data-security</p>
+<p></p>
+
+    </article>
+    <aside class="doc-help">
+      <h2>Need help?</h2>
+      <p>Questions about this app? Email us at <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a> — we reply within one business day.</p>
+      <p class="doc-links"><a href="/monday-com-geobuddy-user-guide/">GeoBuddy User Guide</a> · <a href="/monday-com-translate-document-user-guide/">Translate Document User Guide</a><br>
+      <a href="/terms-of-service-monday-geobuddy/">Terms — GeoBuddy</a> · <a href="/privacy-policy-monday-geobuddy/">Privacy — GeoBuddy</a><br>
+      <a href="/terms-of-service-mondaycom-translate-document/">Terms — Translate Document</a> · <a href="/privacy-policy-mondaycom-translate-document/">Privacy — Translate Document</a></p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap foot-base"><span>© <span id="doc-year">2026</span> Otomo Solutions. All rights reserved.</span><span><a href="/">otomosolutions.com</a> · <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a></span></div></footer>
+<script>document.getElementById('doc-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
