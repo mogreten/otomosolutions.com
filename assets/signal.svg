@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140" fill="none">
+  <defs>
+    <linearGradient id="spectrum">
+      <stop stop-color="#26bfff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#509bff"/>
+      <stop offset=".43" stop-color="#69f5ff"/>
+      <stop offset=".57" stop-color="#779aff"/>
+      <stop offset=".77" stop-color="#af81ff"/>
+      <stop offset="1" stop-color="#7471fa" stop-opacity="0"/>
+    </linearGradient>
+    <g id="strand" stroke="url(#spectrum)" stroke-width="1.1">
+      <path d="M0 70C108 70 112 34 178 49S251 148 325 73 394 26 447 54 531 70 600 70"/>
+      <path d="M0 70C108 70 112 39 178 53S251 139 325 68 394 31 447 56 531 70 600 70"/>
+      <path d="M0 70C108 70 112 44 178 57S251 130 325 63 394 36 447 58 531 70 600 70"/>
+      <path d="M0 70C108 70 112 49 178 61S251 121 325 58 394 41 447 60 531 70 600 70"/>
+      <path d="M0 70C108 70 112 54 178 65S251 112 325 53 394 46 447 62 531 70 600 70"/>
+      <path d="M0 70C108 70 112 59 178 69S251 103 325 48 394 51 447 64 531 70 600 70"/>
+      <path d="M0 70C108 70 112 64 178 73S251 94 325 43 394 56 447 66 531 70 600 70"/>
+      <path d="M0 70C108 70 112 69 178 77S251 85 325 38 394 61 447 68 531 70 600 70"/>
+      <path d="M0 70C108 70 112 74 178 81S251 76 325 33 394 66 447 70 531 70 600 70"/>
+    </g>
+    <g id="signal">
+      <use href="#strand" opacity=".84"/>
+      <use href="#strand" transform="translate(50 140) scale(.85 -1)" opacity=".72"/>
+      <use href="#strand" transform="translate(-14 -25) scale(1.02 1.36)" opacity=".34"/>
+    </g>
+    <filter id="light" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <use href="#signal" filter="url(#light)" opacity=".8"/>
+  <use href="#signal"/>
+</svg>

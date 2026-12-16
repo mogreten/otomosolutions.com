@@ -8,17 +8,17 @@ python3 -m http.server 8000   # → http://localhost:8000
 ```
 
 ## Deploy
-Drop the folder on any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages) or replace the WordPress theme files on current hosting.
+Use the cPanel deployment configuration for production. The static preview does not process contact submissions; `send-mail.php` needs PHP with mail support.
 
 ## SEO
 Optimized title/meta (TR/DE equivalents in `i18n.js`), canonical, robots meta, Open Graph + Twitter large cards (`assets/og-image.png` 1200×630), JSON-LD (Organization, WebSite, WebPage, product ItemList, FAQPage), `robots.txt`, `sitemap.xml`, favicon set + web manifest, and `.htaccess` (HTTPS/non-www canonical redirect, gzip, caching, security headers). After deploy: submit `https://otomosolutions.com/sitemap.xml` in Google Search Console and use URL Inspection → Request Indexing. Note: TR/DE are browser-language rendered, so Google primarily indexes the English source — separate `/tr/` and `/de/` URLs would be the next step for ranking in those languages.
 
 ## Languages
-Auto-detected from the browser (`i18n.js`): `tr-*` → Turkish, `de-*` → German, everything else → English (source). Covers all copy incl. form placeholders, marketplace tab mock, and form success/error messages. Review quotes stay authentic (the German GeoBuddy review keeps its original text with a translated caption).
+`i18n.js` uses the saved footer choice or the browser language: `tr-*` → Turkish, `de-*` → German, everything else → English. English text lives in `index.html`; keep `data-i18n` keys in sync with `i18n-tr.js` and `i18n-de.js`. Only the selected translation is loaded.
 
 ## Structure
-- `index.html` — landing page (hero, products, marketplaces, Otomo AI, values, process, FAQ, contact)
-- `styles.css` / `script.js` — design system & interactions (reveal, counters, filters, tabs, mobile menu)
+- `index.html` — Otomo AI, setup, custom integrations, apps and guides, reviews, FAQ, contact
+- `styles.css` / `script.js` — responsive UI, example conversations, mobile menu and contact form
 - `assets/logo.svg` — logo icon recreated as vector from the original mark (navy + concentric arcs)
 - `assets/logo-original.jpg` — original logo file from the live site (kept as source / og:image)
 
