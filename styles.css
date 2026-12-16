@@ -139,6 +139,7 @@ h3 + p { margin-top: 12px }
 .app p { grid-column: 1 / -1; font-size: .94rem }
 .app .docs { display: flex; gap: 4px 16px; flex-wrap: wrap; grid-column: 2; grid-row: 1; font-size: .875rem; font-weight: 500; color: var(--blue) }
 .reviews figure { display: flex; flex-direction: column; gap: 12px }
+.reviews .stars { color: #b77909; font-size: 1.15rem; line-height: 1.2; letter-spacing: .12em }
 .reviews blockquote { font-size: 1.04rem; color: #273d60 }
 .reviews figcaption, .reviews .translation { color: var(--muted); font-size: .9rem }
 .reviews figcaption { margin-top: auto; padding-top: 12px }
