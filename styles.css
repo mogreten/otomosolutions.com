@@ -38,9 +38,8 @@ button { cursor: pointer; background: none; border: none }
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; background: #06132ff7; color: white; border-bottom: 1px solid #ffffff14 }
 .nav-in, .brand, .links, .nav-cta { display: flex; align-items: center }
 .nav-in { justify-content: space-between; min-height: 74px; gap: 16px }
-.brand { gap: 10px; font: 700 1.04rem/1 Sora, system-ui, sans-serif; letter-spacing: .12em }
-.brand small { display: block; margin-top: 4px; font-size: .58rem; color: var(--sky); letter-spacing: .395em }
-.brand img, .answer img { border-radius: 10px }
+.brand { flex: none; gap: 6px }
+.brand img { display: block; filter: brightness(0) invert(1) }
 .links { gap: clamp(18px, 2.5vw, 38px) }
 .links a { color: #c9d7ed; font-size: .93rem; font-weight: 500; white-space: nowrap; padding-block: 10px }
 .links a:hover { color: white }
@@ -97,7 +96,7 @@ h1 em { display: block; color: #85d5ff; font-style: normal }
 .question, .answer span { width: fit-content; padding: 12px 17px; border-radius: 16px }
 .question { max-width: 88%; margin-left: auto; border-bottom-right-radius: 4px; background: #235bd4 }
 .answer { display: flex; align-items: flex-start; gap: 10px; margin: 16px 16px 0 0 }
-.answer img { border: 1px solid #8daff25c; background: var(--navy) }
+.answer img { border-radius: 9px; border: 1px solid #8daff25c; background: var(--navy) }
 .answer span { background: #ffffff0e; color: #ebf1ff; border: 1px solid #ffffff1c; border-top-left-radius: 4px }
 .choices { display: flex; align-items: stretch; margin-top: 24px; border-top: 1px solid #ffffff21; padding-top: 20px; gap: 6px }
 .choices button { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 42px; font-size: .875rem; font-weight: 500; color: #bdd0ed; border: 1px solid transparent; border-radius: 9px; transition: background .18s }
@@ -204,9 +203,9 @@ footer { color: #c2d2ec }
 }
 @media (max-width: 580px) {
   .nav-in { gap: 6px }
-  .brand { font-size: .91rem; gap: 7px }
-  .brand small { font-size: .5rem }
+  .brand { gap: 4px }
   .brand img { width: 36px; height: 36px }
+  .brand .wordmark { width: 89px; height: auto }
   .nav-cta .btn { font-size: .84rem; padding: 9px 12px }
   .nav-cta .btn svg { display: none }
   .burger { padding: 8px 0 8px 6px }

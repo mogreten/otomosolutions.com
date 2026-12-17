@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#fff">
+  <title>Otomo Solutions</title>
+  <rect width="120" height="120" rx="26" fill="#0a2160"/>
+  <path transform="rotate(45 60 60)" fill-rule="evenodd" d="M60 6a54 54 0 1 0 0 108 54 54 0 1 0 0-108ZM32 81a35 35 0 1 1 56 0C77.6 94.87 62.08 80.37 71.2 71.43a16 16 0 1 0-22.4 0C57.92 80.37 42.4 94.87 32 81Z"/>
+</svg>

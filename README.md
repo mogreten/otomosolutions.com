@@ -19,8 +19,8 @@ Optimized title/meta (TR/DE equivalents in `i18n.js`), canonical, robots meta, O
 ## Structure
 - `index.html` — Otomo AI, setup, custom integrations, apps and guides, reviews, FAQ, contact
 - `styles.css` / `script.js` — responsive UI, example conversations, mobile menu and contact form
-- `assets/logo.svg` — logo icon recreated as vector from the original mark (navy + concentric arcs)
-- `assets/logo-original.jpg` — original logo file from the live site (kept as source / og:image)
+- `assets/logo.svg` and `assets/wordmark.svg` — Akış 45° symbol and outlined Otomo Solutions lettering
+- `assets/favicon.svg` — reversed symbol on navy for browser tabs and the assistant avatar; PNG and ICO fallbacks use the same mark
 
 ## Live links wired in
 - Contact: form posts to `send-mail.php` (PHP `mail()` on cPanel) → support@otomosolutions.com, with honeypot + header-injection protection. For best deliverability, make sure the domain has SPF/DKIM set in cPanel → Email Deliverability.
