@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 82" fill="#101318">
+  <title>Y &amp; F Hair Design Expert</title>
+  <g fill="none" stroke="#101318" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="3.8" d="M38 7C25 31 41 20 48 7Q39 46 29 43C22 40 33 23 54 14M87 3C82 9 69 44 75 46C81 47 82 32 77 25M74 24L90 17"/>
+    <path stroke-width="2.4" d="M69 26C60 22 57 13 64 13C74 14 51 24 55 29Q59 33 69 20"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="60" y="62" font-size="15" letter-spacing=".65" textLength="116" lengthAdjust="spacingAndGlyphs">HAIR DESIGN</text>
+    <text x="60" y="79" font-weight="700" font-size="16" letter-spacing="1.35">EXPERT</text>
+  </g>
+</svg>
