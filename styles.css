@@ -165,6 +165,7 @@ details p { margin-top: 12px; padding-right: 24px }
 .contact button { justify-self: start }
 .contact #error { color: #ffbaba; overflow-wrap: anywhere }
 footer { color: #c2d2ec }
+html:lang(tr) .legal-name { display: none }
 .foot-base { border-top: 1px solid #ffffff21; padding-block: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .88rem; flex-wrap: wrap }
 .foot-base nav, .lang-switch { display: flex; align-items: center; gap: 20px }
 .lang-switch button { padding: 8px 0 }
