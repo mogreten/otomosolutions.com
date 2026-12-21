@@ -1,0 +1,6 @@
+Options -Indexes
+
+# Allow crawlers to read the directive on every demo page and asset.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noimageindex"
+</IfModule>

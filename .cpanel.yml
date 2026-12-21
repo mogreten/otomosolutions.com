@@ -12,6 +12,7 @@ deployment:
     - /bin/cp site.webmanifest $DEPLOYPATH
     - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
+    - /bin/cp -R demo $DEPLOYPATH
     - /bin/cp -R monday-com-geobuddy-user-guide $DEPLOYPATH
     - /bin/cp -R monday-com-translate-document-user-guide $DEPLOYPATH
     - /bin/cp -R terms-of-service-monday-geobuddy $DEPLOYPATH
