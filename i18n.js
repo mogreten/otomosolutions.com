@@ -31,7 +31,7 @@
     buttons.forEach(button => { button.disabled = true; });
     const script = document.createElement('script');
     window.applyOtomoLanguage = copy => languages.set(lang, copy);
-    script.src = `i18n-${lang}.js?v=2`;
+    script.src = `i18n-${lang}.js?v=3`;
     script.onload = script.onerror = () => {
       delete window.applyOtomoLanguage;
       buttons.forEach(button => { button.disabled = false; });

@@ -3,16 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Otomo Solutions | Otomo AI &amp; Custom Integrations</title>
-<meta name="description" content="Create an AI assistant for your business with Otomo AI. Our team also builds custom integrations and automations for UiPath, monday.com and SAP.">
+<title>Otomo Solutions | Otomo AI, Custom Integrations &amp; Web Design</title>
+<meta name="description" content="Create an AI assistant for your business with Otomo AI. We also build custom integrations for UiPath, monday.com and SAP, plus modern websites and redesigns.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Otomo Solutions">
 <meta name="theme-color" content="#06132f">
 <link rel="canonical" href="https://otomosolutions.com/">
+<link rel="alternate" hreflang="en" href="https://otomosolutions.com/">
+<link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/">
+<link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/">
 <meta property="og:site_name" content="Otomo Solutions">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Otomo Solutions | Otomo AI &amp; Custom Integrations">
-<meta property="og:description" content="Create an AI assistant for your business with Otomo AI. Our team also builds custom integrations and automations for UiPath, monday.com and SAP.">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:title" content="Otomo Solutions | Otomo AI, Custom Integrations &amp; Web Design">
+<meta property="og:description" content="Create an AI assistant for your business with Otomo AI. We also build custom integrations for UiPath, monday.com and SAP, plus modern websites and redesigns.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://otomosolutions.com/">
 <meta property="og:image" content="https://otomosolutions.com/assets/og-image.png?v=3">
@@ -20,8 +26,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Otomo Solutions — Otomo AI, an AI assistant for your business">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Otomo Solutions | Otomo AI &amp; Custom Integrations">
-<meta name="twitter:description" content="Create an AI assistant for your business with Otomo AI. Our team also builds custom integrations and automations for UiPath, monday.com and SAP.">
+<meta name="twitter:title" content="Otomo Solutions | Otomo AI, Custom Integrations &amp; Web Design">
+<meta name="twitter:description" content="Create an AI assistant for your business with Otomo AI. We also build custom integrations for UiPath, monday.com and SAP, plus modern websites and redesigns.">
 <meta name="twitter:image" content="https://otomosolutions.com/assets/og-image.png?v=3">
 <meta name="twitter:image:alt" content="Otomo Solutions — Otomo AI, an AI assistant for your business">
 <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48 64x64">
@@ -30,11 +36,9 @@
 <link rel="icon" href="/assets/favicon.svg?v=3" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +49,7 @@
       "name": "Otomo Solutions",
       "url": "https://otomosolutions.com/",
       "logo": "https://otomosolutions.com/assets/icon-512.png?v=3",
-      "description": "Otomo Solutions develops the Otomo AI assistant platform and builds custom integrations for UiPath, monday.com and SAP.",
+      "description": "Otomo Solutions develops the Otomo AI assistant platform, builds custom integrations for UiPath, monday.com and SAP, and designs business websites.",
       "email": "support@otomosolutions.com",
       "contactPoint": {
         "@type": "ContactPoint",
@@ -76,14 +80,14 @@
       "@type": "WebPage",
       "@id": "https://otomosolutions.com/#webpage",
       "url": "https://otomosolutions.com/",
-      "name": "Otomo Solutions | Otomo AI & Custom Integrations",
+      "name": "Otomo Solutions | Otomo AI, Custom Integrations & Web Design",
       "isPartOf": {
         "@id": "https://otomosolutions.com/#website"
       },
       "about": {
         "@id": "https://otomosolutions.com/#org"
       },
-      "description": "Create an AI assistant for your business with Otomo AI. Our team also builds custom integrations and automations for UiPath, monday.com and SAP.",
+      "description": "Create an AI assistant for your business with Otomo AI. We also build custom integrations for UiPath, monday.com and SAP, plus modern websites and redesigns.",
       "inLanguage": "en"
     },
     {
@@ -131,6 +135,18 @@
           "position": 4,
           "item": {
             "@type": "SoftwareApplication",
+            "name": "JSON Export",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "monday.com",
+            "url": "https://otomosolutions.com/how-to-use-json-export-integration/",
+            "description": "Export a monday.com board or single item as a structured JSON file."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
             "name": "SAP Scripting",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "UiPath",
@@ -140,7 +156,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "SoftwareApplication",
             "name": "Otomo Excel Activities",
@@ -192,11 +208,10 @@
   ]
 }
 </script>
-<script defer src="i18n.js?v=6"></script>
-<script defer src="script.js?v=6"></script>
+<script defer src="/script.js?v=7"></script>
 </head>
 <body class="home" id="top">
-<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+<a href="#main" class="skip">Skip to content</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -213,16 +228,27 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top"><img src="/assets/logo.svg?v=3" alt="" width="42" height="42"><img class="wordmark" src="/assets/wordmark.svg?v=3" alt="Otomo Solutions" width="110" height="32"></a>
-    <nav class="links" id="menu">
+    <nav class="links" id="menu" aria-label="Primary">
       <a href="#process">Otomo AI</a>
-      <a href="#services" data-i18n="integrations">Integrations</a>
-      <a href="#products" data-i18n="apps">Apps</a>
-      <a href="#faq" data-i18n="faq">FAQ</a>
+      <a href="#services">Integrations</a>
+      <a href="#web-design">Web design</a>
+      <a href="#products">Apps</a>
+      <a href="#faq">FAQ</a>
+      <div class="mobile-lang" role="group" aria-label="Language">
+        <a href="/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+        <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+      </div>
     </nav>
     <div class="nav-cta">
-      <a class="btn outline" href="#contact"><span data-i18n="contact">Contact us</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="nav-lang" role="group" aria-label="Language">
+        <a href="/" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="/tr/" lang="tr" hreflang="tr">TR</a>
+        <a href="/de/" lang="de" hreflang="de">DE</a>
+      </div>
+      <a class="btn outline" href="#contact"><span>Contact us</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <button type="button" class="burger" aria-expanded="false" aria-controls="menu">
-        <span class="sr" data-i18n="menu">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        <span class="sr">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
       </button>
     </div>
   </div>
@@ -232,37 +258,37 @@
     <div class="wrap hero-in">
       <div class="intro">
         <p class="product-name"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m4-5v2"/></svg>Otomo AI</p>
-        <h1><span data-i18n="title">An AI assistant</span> <em data-i18n="accent">that knows your business.</em></h1>
-        <p class="lede" data-i18n="intro">Create your assistant in 5 minutes. Otomo AI uses your website and documents to answer customer questions and collect appointment requests.</p>
+        <h1><span>An AI assistant</span> <em>that knows your business.</em></h1>
+        <p class="lede">Create your assistant in 5 minutes. Otomo AI uses your website and documents to answer customer questions and collect appointment requests.</p>
         <div class="actions">
-          <a class="btn primary" href="https://ai.otomosolutions.com/" target="_blank" rel="noopener"><span data-i18n="create">Create your assistant</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-          <a class="text-link" href="#process"><span data-i18n="how">How it works</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn primary" href="https://ai.otomosolutions.com/" target="_blank" rel="noopener"><span>Create your assistant</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="text-link" href="#process"><span>How it works</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="demo" role="group" aria-labelledby="demo-heading">
         <div class="demo-head">
           <strong>Otomo AI</strong>
-          <span id="demo-heading" data-i18n="example">Sample conversation</span>
+          <span id="demo-heading">Sample conversation</span>
         </div>
         <img class="signal" src="/assets/signal.svg" width="600" height="140" alt="">
         <div class="dialogues" aria-live="polite" aria-atomic="true">
           <div id="booking">
-            <p class="question" data-i18n="bookingQ">Do you have a slot on Saturday afternoon?</p>
-            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span data-i18n="bookingA">We have openings at 2:30 and 4:00 pm. Which time would you like to request?</span></p>
+            <p class="question">Do you have a slot on Saturday afternoon?</p>
+            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span>We have openings at 2:30 and 4:00 pm. Which time would you like to request?</span></p>
           </div>
           <div id="support" hidden>
-            <p class="question" data-i18n="supportQ">Where can I find my invoice?</p>
-            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span data-i18n="supportA">Open Billing in your account, select the month and choose “Download PDF”.</span></p>
+            <p class="question">Where can I find my invoice?</p>
+            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span>Open Billing in your account, select the month and choose “Download PDF”.</span></p>
           </div>
           <div id="sales" hidden>
-            <p class="question" data-i18n="salesQ">Can you send a quote for a team of 12?</p>
-            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span data-i18n="salesA">Of course. Which service are you interested in, and where should our team send the quote?</span></p>
+            <p class="question">Can you send a quote for a team of 12?</p>
+            <p class="answer"><img src="/assets/favicon.svg?v=3" alt="Otomo AI" width="34" height="34"><span>Of course. Which service are you interested in, and where should our team send the quote?</span></p>
           </div>
         </div>
         <div class="choices" hidden>
-          <button type="button" aria-controls="booking" aria-pressed="true"><svg aria-hidden="true"><use href="#calendar"/></svg><span data-i18n="booking">Bookings</span></button>
-          <button type="button" aria-controls="support" aria-pressed="false"><svg aria-hidden="true"><use href="#chat"/></svg><span data-i18n="support">Support</span></button>
-          <button type="button" aria-controls="sales" aria-pressed="false"><svg aria-hidden="true"><use href="#inbox"/></svg><span data-i18n="sales">Sales</span></button>
+          <button type="button" aria-controls="booking" aria-pressed="true"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Bookings</span></button>
+          <button type="button" aria-controls="support" aria-pressed="false"><svg aria-hidden="true"><use href="#chat"/></svg><span>Support</span></button>
+          <button type="button" aria-controls="sales" aria-pressed="false"><svg aria-hidden="true"><use href="#inbox"/></svg><span>Sales</span></button>
         </div>
       </div>
     </div>
@@ -270,162 +296,180 @@
 
   <section class="section wrap" id="process">
     <p class="kicker">Otomo AI</p>
-    <h2 data-i18n="steps">From your first draft to your website</h2>
+    <h2>From your first draft to your website</h2>
     <ol class="columns steps">
       <li>
         <div class="step"><svg aria-hidden="true"><use href="#sources"/></svg>01</div>
-        <h3 data-i18n="sourceTitle">Add your sources</h3>
-        <p data-i18n="sourceText">Share your website, a price list or a service guide. Choose what your assistant should ask customers.</p>
+        <h3>Add your sources</h3>
+        <p>Share your website, a price list or a service guide. Choose what your assistant should ask customers.</p>
       </li>
       <li>
         <div class="step"><svg aria-hidden="true"><use href="#test"/></svg>02</div>
-        <h3 data-i18n="testTitle">Try real questions</h3>
-        <p data-i18n="testText">Ask the questions your team hears most often. Review the replies and adjust the instructions.</p>
+        <h3>Try real questions</h3>
+        <p>Ask the questions your team hears most often. Review the replies and adjust the instructions.</p>
       </li>
       <li>
         <div class="step"><svg aria-hidden="true"><use href="#web"/></svg>03</div>
-        <h3 data-i18n="publishTitle">Publish when ready</h3>
-        <p data-i18n="publishText">Choose a chat style that fits your site, add the assistant and follow up on incoming requests.</p>
+        <h3>Publish when ready</h3>
+        <p>Choose a chat style that fits your site, add the assistant and follow up on incoming requests.</p>
       </li>
     </ol>
-    <a class="text-link" href="https://ai.otomosolutions.com/" target="_blank" rel="noopener"><span data-i18n="explore">Explore Otomo AI and its plans</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="text-link" href="https://ai.otomosolutions.com/" target="_blank" rel="noopener"><span>Explore Otomo AI and its plans</span><svg aria-hidden="true"><use href="#external"/></svg></a>
   </section>
 
   <section class="section tint" id="services">
     <div class="wrap">
-      <p class="kicker" data-i18n="services">Engineering services</p>
-      <h2 data-i18n="custom">Custom integrations and automation</h2>
-      <p class="description" data-i18n="customText">Our team also builds integrations for the systems you already use. Each project starts with a specific task you want to simplify.</p>
+      <p class="kicker">Engineering services</p>
+      <h2>Custom integrations and automation</h2>
+      <p class="description">Our team also builds integrations for the systems you already use. Each project starts with a specific task you want to simplify.</p>
       <div class="columns services">
         <article>
           <svg aria-hidden="true"><use href="#workflow"/></svg><h3>UiPath</h3>
-          <p data-i18n="uiText">We build reusable activities for your robots, from reading Excel files to processing documents.</p>
-          <a class="text-link" href="#contact" data-topic="UiPath"><span data-i18n="uiLink">Discuss a UiPath project</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>We build reusable activities for your robots, from reading Excel files to processing documents.</p>
+          <a class="text-link" href="#contact" data-topic="UiPath"><span>Discuss a UiPath project</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article>
           <svg aria-hidden="true"><use href="#board"/></svg><h3>monday.com</h3>
-          <p data-i18n="mondayText">We connect boards to your other tools so your team can keep orders, tasks and status updates in sync.</p>
-          <a class="text-link" href="#contact" data-topic="monday.com"><span data-i18n="mondayLink">Discuss a board workflow</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>We connect boards to your other tools so your team can keep orders, tasks and status updates in sync.</p>
+          <a class="text-link" href="#contact" data-topic="monday.com"><span>Discuss a board workflow</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article>
           <svg aria-hidden="true"><use href="#database"/></svg><h3>SAP</h3>
-          <p data-i18n="sapText">We automate recurring SAP tasks such as entering records, checking data and exporting reports.</p>
-          <a class="text-link" href="#contact" data-topic="SAP"><span data-i18n="sapLink">Discuss an SAP process</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>We automate recurring SAP tasks such as entering records, checking data and exporting reports.</p>
+          <a class="text-link" href="#contact" data-topic="SAP"><span>Discuss an SAP process</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
       </div>
-      <div class="web-work">
-        <div><h3 data-i18n="web">Web design and modernization</h3><p data-i18n="webText">We design new websites and update existing applications to work with your current systems.</p></div>
-        <a class="text-link" href="#contact" data-topic="Web"><span data-i18n="webLink">Discuss a web project</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
     </div>
+  </section>
+
+  <section class="section wrap web-work" id="web-design" aria-labelledby="web-heading">
+    <div>
+      <p class="kicker">Web design</p>
+      <h2 id="web-heading">Website design and redesign</h2>
+      <p class="description">We build a new website around your brand or redesign your existing one. On any device, your customers can explore your services, request a quote or book an appointment.</p>
+      <ul class="web-points">
+        <li>Custom, mobile-first design tailored to your brand identity</li>
+        <li>Fast-loading pages with clean technical SEO built in</li>
+        <li>Direct quote, WhatsApp or appointment flows — ready for Otomo AI</li>
+      </ul>
+      <a class="btn primary" href="#contact" data-topic="Web"><span>Request a website quote</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <img src="/assets/web-design.svg" width="520" height="320" alt="" loading="lazy">
   </section>
 
   <section class="section wrap" id="products">
     <div id="marketplaces" class="directory">
       <div>
-        <p class="kicker" data-i18n="library">App library</p>
-        <h2 data-i18n="appsTitle">Ready-to-use tools</h2>
+        <p class="kicker">App library</p>
+        <h2>Ready-to-use tools</h2>
       </div>
       <div class="catalog">
         <h3>monday.com</h3>
         <div class="app">
           <a href="https://monday.com/marketplace/listing/10000945/geobuddy-location-tools" target="_blank" rel="noopener">GeoBuddy <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <p data-i18n="geo">Convert addresses to coordinates and estimate travel times.</p>
-          <p class="docs"><a href="/monday-com-geobuddy-user-guide/" data-i18n="guide">User guide</a><a href="/terms-of-service-monday-geobuddy/" data-i18n="terms">Terms</a><a href="/privacy-policy-monday-geobuddy/" data-i18n="privacy">Privacy</a></p>
+          <p>Convert addresses to coordinates and estimate travel times.</p>
+          <p class="docs"><a href="/monday-com-geobuddy-user-guide/">User guide</a><a href="/terms-of-service-monday-geobuddy/">Terms</a><a href="/privacy-policy-monday-geobuddy/">Privacy</a></p>
         </div>
         <div class="app">
           <a href="https://monday.com/marketplace/listing/10000965/translate-document" target="_blank" rel="noopener">Translate Document <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <p data-i18n="translate">Translate a document directly on your board.</p>
-          <p class="docs"><a href="/monday-com-translate-document-user-guide/" data-i18n="guide">User guide</a><a href="/terms-of-service-mondaycom-translate-document/" data-i18n="terms">Terms</a><a href="/privacy-policy-mondaycom-translate-document/" data-i18n="privacy">Privacy</a></p>
+          <p>Translate a document directly on your board.</p>
+          <p class="docs"><a href="/monday-com-translate-document-user-guide/">User guide</a><a href="/terms-of-service-mondaycom-translate-document/">Terms</a><a href="/privacy-policy-mondaycom-translate-document/">Privacy</a></p>
         </div>
         <div class="app">
           <a href="/how-to-use-json-export-integration/">JSON Export <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <p data-i18n="export">Export a board or a single item as a JSON file.</p>
-          <p class="docs"><a href="/how-to-use-json-export-integration/" data-i18n="guide">User guide</a><a href="/terms-of-service-json-export/" data-i18n="terms">Terms</a><a href="/privacy-policy-json-export/" data-i18n="privacy">Privacy</a></p>
+          <p>Export a board or a single item as a JSON file.</p>
+          <p class="docs"><a href="/how-to-use-json-export-integration/">User guide</a><a href="/terms-of-service-json-export/">Terms</a><a href="/privacy-policy-json-export/">Privacy</a></p>
         </div>
         <h3>UiPath</h3>
         <div class="app">
           <a href="https://marketplace.uipath.com/listings/sap-scripting-basic" target="_blank" rel="noopener">SAP Scripting <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <p data-i18n="scripting">Automate SAP GUI tasks in UiPath Studio.</p>
+          <p>Automate SAP GUI tasks in UiPath Studio.</p>
         </div>
         <div class="app">
           <a href="https://marketplace.uipath.com/listings/otomo-excel-activities" target="_blank" rel="noopener">Otomo Excel Activities <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <p data-i18n="excel">Read and update spreadsheets in UiPath workflows.</p>
+          <p>Read and update spreadsheets in UiPath workflows.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section tint" id="reviews">
     <div class="wrap">
-      <h2 data-i18n="reviewsTitle">What app users say</h2>
+      <h2>What app users say</h2>
       <div class="columns reviews">
         <figure>
           <span class="stars" role="img" aria-label="5/5">★★★★★</span>
-          <blockquote data-i18n="reviewSap">“Many (long) needed activities for robust SAP automation. Very easy to use. Great error handling.”</blockquote>
+          <blockquote>“Many (long) needed activities for robust SAP automation. Very easy to use. Great error handling.”</blockquote>
           <figcaption>Marcel Heller · <a href="https://marketplace.uipath.com/listings/sap-scripting-basic" target="_blank" rel="noopener">SAP Scripting</a></figcaption>
         </figure>
         <figure>
           <span class="stars" role="img" aria-label="5/5">★★★★★</span>
-          <blockquote data-i18n="reviewGeo">“Does exactly what I need, easy to calculate the distance and travel time between two locations.”</blockquote>
+          <blockquote>“Does exactly what I need, easy to calculate the distance and travel time between two locations.”</blockquote>
           <figcaption><a href="https://monday.com/marketplace/listing/10000945/geobuddy-location-tools" target="_blank" rel="noopener">GeoBuddy</a> · monday.com</figcaption>
         </figure>
         <figure>
           <span class="stars" role="img" aria-label="5/5">★★★★★</span>
           <blockquote lang="de">„Tut zuverlässig was es soll. Erstklassiger Support vom Entwicklerteam. Kann ich nur weiterempfehlen.“</blockquote>
-          <p class="translation" data-i18n="reviewTranslation">“It does what it’s supposed to, reliably. Excellent support from the development team. Highly recommended.”</p>
+          <p class="translation">“It does what it’s supposed to, reliably. Excellent support from the development team. Highly recommended.”</p>
           <figcaption><a href="https://monday.com/marketplace/listing/10000945/geobuddy-location-tools" target="_blank" rel="noopener">GeoBuddy</a> · monday.com</figcaption>
         </figure>
       </div>
     </div>
   </section>
   <section class="section wrap directory" id="faq">
-    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <h2>Frequently asked questions</h2>
     <div class="questions">
       <details>
-        <summary data-i18n="q1">Do I need to write code to set up Otomo AI?</summary>
-        <p data-i18n="a1">No. You can create and test an assistant with your own content without writing code. Our team can help with installation or more complex integrations.</p>
+        <summary>Do I need to write code to set up Otomo AI?</summary>
+        <p>No. You can create and test an assistant with your own content without writing code. Our team can help with installation or more complex integrations.</p>
       </details>
       <details>
-        <summary data-i18n="q2">What information can my assistant use?</summary>
-        <p data-i18n="a2">You can add your website and upload documents such as a menu, a price list or a returns policy. Try a few customer questions before publishing.</p>
+        <summary>What information can my assistant use?</summary>
+        <p>You can add your website and upload documents such as a menu, a price list or a returns policy. Try a few customer questions before publishing.</p>
       </details>
       <details>
-        <summary data-i18n="q3">Can I request an integration without using Otomo AI?</summary>
-        <p data-i18n="a3">Yes. We also deliver standalone projects for UiPath, monday.com and SAP. Tell us which systems you use and what you want to automate.</p>
+        <summary>Can I request an integration without using Otomo AI?</summary>
+        <p>Yes. We also deliver standalone projects for UiPath, monday.com and SAP. Tell us which systems you use and what you want to automate.</p>
       </details>
       <details>
-        <summary data-i18n="q4">How do you price custom projects?</summary>
-        <p data-i18n="a4">We start with a free consultation. Once we agree on the scope, we send you a fixed quote and delivery schedule before work begins.</p>
+        <summary>How do you price custom projects?</summary>
+        <p>We start with a free consultation. Once we agree on the scope, we send you a fixed quote and delivery schedule before work begins.</p>
       </details>
     </div>
   </section>
   <section class="section contact" id="contact">
     <div class="wrap directory">
       <div>
-        <p class="kicker" data-i18n="contact">Contact us</p>
-        <h2 data-i18n="contactTitle">What would you like to build?</h2>
-        <p data-i18n="contactText">Tell us about your assistant or the workflow you want to improve. We’ll reply within one business day.</p>
+        <p class="kicker">Contact us</p>
+        <h2>What would you like to build?</h2>
+        <p>Tell us about your assistant, website or workflow you want to improve. We’ll reply within one business day.</p>
         <a class="text-link" href="mailto:support@otomosolutions.com">support@otomosolutions.com</a>
+        <div class="contact-links">
+          <a href="https://ai.otomosolutions.com/" target="_blank" rel="noopener">Otomo AI ↗</a>
+          <a href="https://monday.com/marketplace/listing/10000945/geobuddy-location-tools" target="_blank" rel="noopener">monday.com Marketplace ↗</a>
+          <a href="https://marketplace.uipath.com/listings/sap-scripting-basic" target="_blank" rel="noopener">UiPath Marketplace ↗</a>
+        </div>
       </div>
-      <form id="contact-form" action="send-mail.php" method="post">
+      <form id="contact-form" action="/send-mail.php" method="post">
+        <input type="hidden" name="lang" value="en">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr">
-        <label><span data-i18n="name">Your name</span><input name="name" autocomplete="name" required></label>
-        <label><span data-i18n="email">Work email</span><input name="email" type="email" autocomplete="email" required></label>
-        <label class="full"><span data-i18n="topic">Topic</span>
+        <label><span>Your name</span><input name="name" autocomplete="name" maxlength="120" required></label>
+        <label><span>Work email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="full"><span>Topic</span>
           <select name="interest">
-            <option>Otomo AI</option>
-            <option value="UiPath" data-i18n="uiTopic">UiPath automation</option>
-            <option value="monday.com" data-i18n="mondayTopic">monday.com integration</option>
-            <option value="SAP" data-i18n="sapTopic">SAP integration</option>
-            <option value="Web" data-i18n="web">Web design and modernization</option>
-            <option value="Other" data-i18n="other">Something else</option>
+            <option value="Otomo AI">Otomo AI</option>
+            <option value="UiPath">UiPath automation</option>
+            <option value="monday.com">monday.com integration</option>
+            <option value="SAP">SAP integration</option>
+            <option value="Web">Website design and redesign</option>
+            <option value="Other">Something else</option>
           </select>
         </label>
-        <label class="full"><span data-i18n="message">Your message</span><textarea name="message" rows="4" required></textarea></label>
-        <button class="btn primary" type="submit"><span data-i18n="send">Send message</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <div class="full" role="status">
-          <p id="sent" data-i18n="sent" hidden>Thank you. Your message has been submitted.</p>
-          <p id="error" data-i18n="error" hidden>We couldn’t send your message. Please email support@otomosolutions.com.</p>
+        <label class="full"><span>Your message</span><textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+        <button class="btn primary" type="submit"><span>Send message</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="full form-note">We use your details only to reply to your enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
+        <div class="full" role="status" aria-live="polite">
+          <p id="sent" hidden>Thank you. Your message has been submitted.</p>
+          <p id="error" hidden>We couldn’t send your message. Please email support@otomosolutions.com.</p>
         </div>
       </form>
     </div>
@@ -434,19 +478,19 @@
 <footer>
   <div class="wrap foot-base">
     <span>© <span id="year">2026</span> Otomo Solutions<span class="legal-name"> | Mehmet Ögreten</span></span>
-    <nav>
+    <nav aria-label="Footer">
       <a href="https://ai.otomosolutions.com/" target="_blank" rel="noopener">Otomo AI ↗</a>
-      <a href="/support/" data-i18n="support">Support</a>
-      <a href="#top" data-i18n="top">Back to top ↑</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="#top">Back to top ↑</a>
     </nav>
-    <div class="lang-switch" role="group" aria-labelledby="lang-label" hidden>
-      <span class="sr" id="lang-label" data-i18n="language">Language</span>
-      <button lang="en" data-lang="en">English</button>
-      <button lang="tr" data-lang="tr">Türkçe</button>
-      <button lang="de" data-lang="de">Deutsch</button>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a href="/" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
     </div>
   </div>
 </footer>
-<script src="https://ai.otomosolutions.com/widget.js" data-key="otm_fFTgBSFlTcZojyZ2Nc5EDOHzIPeM-SBuqvqOov6Vchs"></script>
+<script defer src="https://ai.otomosolutions.com/widget.js" data-key="otm_fFTgBSFlTcZojyZ2Nc5EDOHzIPeM-SBuqvqOov6Vchs"></script>
 </body>
 </html>

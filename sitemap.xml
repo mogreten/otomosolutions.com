@@ -1,58 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://otomosolutions.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://otomosolutions.com/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/privacy/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://otomosolutions.com/monday-com-geobuddy-user-guide/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/monday-com-translate-document-user-guide/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/terms-of-service-monday-geobuddy/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/terms-of-service-mondaycom-translate-document/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/privacy-policy-monday-geobuddy/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/privacy-policy-mondaycom-translate-document/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/how-to-use-json-export-integration/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/terms-of-service-json-export/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/privacy-policy-json-export/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://otomosolutions.com/support/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
