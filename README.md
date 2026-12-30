@@ -26,7 +26,21 @@ Use the cPanel deployment configuration (`.cpanel.yml`) for production. The stat
 - `assets/geobuddy/` — WebP user-guide screenshots
 
 ## Live links wired in
-- Contact: form submits via `fetch` (with non-JS redirect fallback) to `send-mail.php` → support@otomosolutions.com, with honeypot, per-IP rate limiting, header-injection protection, and failure logging. For best deliverability, make sure the domain has SPF/DKIM set in cPanel → Email Deliverability.
+- Contact: form submits via `fetch` (with non-JS redirect fallback) to `send-mail.php` → support@otomosolutions.com, using pure-PHP authenticated SMTP (SSL 465 / STARTTLS 587) with credentials stored outside `public_html` at `~/otomo-mail.php` (safe `mail()` fallback if missing), honeypot, per-IP rate limiting, header-injection protection, and failure logging.
+  Example `~/otomo-mail.php` (outside `public_html`, chmod `600`):
+  ```php
+  <?php
+  return [
+      'host' => 'mail.otomosolutions.com',
+      'port' => 465,
+      'encryption' => 'ssl',
+      'username' => 'support@otomosolutions.com',
+      'password' => 'YOUR_EMAIL_PASSWORD',
+      'from' => 'support@otomosolutions.com',
+      'from_name' => 'Otomo Website',
+      'to' => 'support@otomosolutions.com',
+  ];
+  ```
 - UiPath: [SAP Scripting](https://marketplace.uipath.com/listings/sap-scripting-basic) · [Otomo Excel Activities](https://marketplace.uipath.com/listings/otomo-excel-activities)
 - monday.com: [GeoBuddy — Location Tools](https://monday.com/marketplace/listing/10000945/geobuddy-location-tools) · [Translate Document](https://monday.com/marketplace/listing/10000965/translate-document)
 - Reviews section uses the 3 real Marketplace reviews (Marcel Heller / SAP, 2× GeoBuddy) — no fabricated testimonials
