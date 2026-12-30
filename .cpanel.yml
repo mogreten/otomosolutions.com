@@ -31,4 +31,5 @@ deployment:
     - /bin/cp -R how-to-use-json-export-integration $DEPLOYPATH
     - /bin/cp -R terms-of-service-json-export $DEPLOYPATH
     - /bin/cp -R privacy-policy-json-export $DEPLOYPATH
-    - /bin/rm -f $DEPLOYPATH/i18n.js $DEPLOYPATH/i18n-tr.js $DEPLOYPATH/i18n-de.js $DEPLOYPATH/assets/logo-original.jpg $DEPLOYPATH/assets/geobuddy/*.jpg
+    - /bin/rm -rf $DEPLOYPATH/assets/web-concepts
+    - /bin/rm -f $DEPLOYPATH/i18n.js $DEPLOYPATH/i18n-tr.js $DEPLOYPATH/i18n-de.js $DEPLOYPATH/assets/logo-original.jpg $DEPLOYPATH/assets/web-design.svg $DEPLOYPATH/assets/geobuddy/*.jpg

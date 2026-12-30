@@ -26,9 +26,9 @@
 <link rel="icon" href="/assets/favicon.svg?v=3" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest?v=3">
-<link rel="stylesheet" href="/styles.css?v=13">
-<link rel="stylesheet" href="/doc.css?v=4">
-<script defer src="/script.js?v=8"></script>
+<link rel="stylesheet" href="/styles.css?v=14">
+<link rel="stylesheet" href="/doc.css?v=5">
+<script defer src="/script.js?v=9"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
@@ -53,7 +53,7 @@
     <li><a href="#troubleshooting">Troubleshooting</a></li>
   </ul>
 </nav>
-<h4 id="setup">Step 1: Install the&nbsp;app</h4>
+<h4 id="setup">Step 1: Install the app</h4>
 <ul>
 <li>Open the monday.com Apps Marketplace.</li>
 <li>Search for “Translate Document”.</li>
@@ -67,69 +67,69 @@
 <li>“When button clicked translate document(s) in source column, from source language to target language and upload to file column”</li>
 <li>Click Add to board.</li>
 </ul>
-<h4>Step&nbsp;3: Configure the recipe and connect the button</h4>
+<h4>Step 3: Configure the recipe and connect the button</h4>
 <ul>
 <li>Add a Button column (e.g., “Translate”).</li>
 <li>In the recipe setup:</li>
 <li>Source File Column: the column with original documents</li>
-<li>Target File Column: where translated files will be uploaded</li>
+<li>Target File Column: where translated files will be uploaded</li>
 <li>Source Language: choose a language or Auto‑detect</li>
-<li>Target Language: choose the output language</li>
+<li>Target Language: choose the output language</li>
 <li>Button: select your “Translate” button column</li>
 <li>Click Done.</li>
 </ul>
-<h4>Step&nbsp;4: Run&nbsp;a&nbsp;translation</h4>
+<h4>Step 4: Run a translation</h4>
 <ul>
-<li>Attach one or more files to the Source File column on an item.</li>
-<li>Click the Translate button on that item.</li>
-<li>The translated file(s) will appear in the Target File column.</li>
+<li>Attach one or more files to the Source File column on an item.</li>
+<li>Click the Translate button on that item.</li>
+<li>The translated file(s) will appear in the Target File column.</li>
 </ul>
 <h3 id="formality">Optional: Formality control</h3>
 <ul>
-<li>Use the “Translate with formality” recipe to prefer formal/informal tone where supported (e.g., DE, FR, IT, ES, NL, PL, PT, RU).</li>
-<li>Output filenames are tagged automatically, for example: formal_DE or informal_DE.</li>
+<li>Use the “Translate with formality” recipe to prefer formal/informal tone where supported (e.g., DE, FR, IT, ES, NL, PL, PT, RU).</li>
+<li>Output filenames are tagged automatically, for example: formal_DE or informal_DE.</li>
 </ul>
-<h3 id="limits">Supported file&nbsp;formats and&nbsp;size limits&nbsp;(DeepL Pro)</h3>
-<p>We&nbsp;enforce these&nbsp;limits up‑front&nbsp;to avoid&nbsp;failed uploads. Files&nbsp;over the&nbsp;limit are&nbsp;skipped and&nbsp;you’ll&nbsp;receive a&nbsp;bell notification.</p>
+<h3 id="limits">Supported file formats and size limits (DeepL Pro)</h3>
+<p>We enforce these limits up‑front to avoid failed uploads. Files over the limit are skipped and you’ll receive a bell notification.</p>
 <p>Notes:</p>
 <ul>
-<li>Unsupported in this app: rtf, htm, xml, sdlxliff, and any format not listed above.</li>
-<li>DeepL minimum billing applies to some types (.docx/.doc/.xlsx/.pptx/.pdf): at least 50,000 characters per document are billed by DeepL even for short content.</li>
+<li>Unsupported in this app: rtf, htm, xml, sdlxliff, and any format not listed above.</li>
+<li>DeepL minimum billing applies to some types (.docx/.doc/.xlsx/.pptx/.pdf): at least 50,000 characters per document are billed by DeepL even for short content.</li>
 </ul>
-<h3 id="behavior">Behavior&nbsp;and limits</h3>
+<h3 id="behavior">Behavior and limits</h3>
 <ul>
-<li>One document at a time per account (prevents abuse and accidental spikes).</li>
-<li>Global upload pacing: ~1 file per 0.5 seconds to monday.com.</li>
-<li>Duplicate clicks: repeated clicks on the same item are de‑duplicated within ~10 seconds; clicks after that enqueue a new job.</li>
-<li>Bulk actions: if a recipe triggers multiple items, they are queued safely and processed sequentially.</li>
-<li>Character usage and plan limits: usage is tracked and enforced; if you hit your plan limit, remaining items are skipped and you’ll get a notification.</li>
+<li>One document at a time per account (prevents abuse and accidental spikes).</li>
+<li>Global upload pacing: ~1 file per 0.5 seconds to monday.com.</li>
+<li>Duplicate clicks: repeated clicks on the same item are de‑duplicated within ~10 seconds; clicks after that enqueue a new job.</li>
+<li>Bulk actions: if a recipe triggers multiple items, they are queued safely and processed sequentially.</li>
+<li>Character usage and plan limits: usage is tracked and enforced; if you hit your plan limit, remaining items are skipped and you’ll get a notification.</li>
 </ul>
-<h3>Notifications&nbsp;you&nbsp;may see</h3>
+<h3>Notifications you may see</h3>
 <ul>
-<li>Unsupported file type (lists filenames and supported types)</li>
-<li>File too large for its type (shows actual vs. max)</li>
-<li>DeepL translation error (shows error message from API)</li>
-<li>Usage threshold/reached (75%, 90%, and 100%)</li>
+<li>Unsupported file type (lists filenames and supported types)</li>
+<li>File too large for its type (shows actual vs. max)</li>
+<li>DeepL translation error (shows error message from API)</li>
+<li>Usage threshold/reached (75%, 90%, and 100%)</li>
 </ul>
-<h3 id="security">Permissions&nbsp;and&nbsp;security</h3>
+<h3 id="security">Permissions and security</h3>
 <ul>
-<li>Scopes used: notifications:write, boards:read, boards:write, assets:read</li>
-<li>Documents are processed in memory and uploaded back to monday.com; the app does not persist file contents.</li>
-<li>OAuth tokens are stored via monday.com SecureStorage and reused across recipes until uninstall or scope changes.</li>
-<li>We use queueing and rate limiting to ensure stability and protect your account from overuse.</li>
+<li>Scopes used: notifications:write, boards:read, boards:write, assets:read</li>
+<li>Documents are processed in memory and uploaded back to monday.com; the app does not persist file contents.</li>
+<li>OAuth tokens are stored via monday.com SecureStorage and reused across recipes until uninstall or scope changes.</li>
+<li>We use queueing and rate limiting to ensure stability and protect your account from overuse.</li>
 </ul>
 <h3 id="troubleshooting">Troubleshooting</h3>
 <ul>
-<li>Nothing happens on click: ensure the Button column is linked in the recipe and the item has at least one supported file (and within size limits).</li>
-<li>Prompted to re‑authorize when adding a recipe: after first OAuth approval, we reuse your stored token and short‑circuit the auth step. If you still see prompts, uninstall/reinstall or check region settings.</li>
-<li>File is too large/unsupported: convert to a supported type or reduce size according to the table above.</li>
-<li>Network/timeouts to DeepL: we automatically retry uploads/status/downloads with exponential backoff. Try again if the error persists.</li>
-<li>Text encoding in .txt: we upload UTF‑8 with BOM to avoid garbled characters in some viewers.</li>
+<li>Nothing happens on click: ensure the Button column is linked in the recipe and the item has at least one supported file (and within size limits).</li>
+<li>Prompted to re‑authorize when adding a recipe: after first OAuth approval, we reuse your stored token and short‑circuit the auth step. If you still see prompts, uninstall/reinstall or check region settings.</li>
+<li>File is too large/unsupported: convert to a supported type or reduce size according to the table above.</li>
+<li>Network/timeouts to DeepL: we automatically retry uploads/status/downloads with exponential backoff. Try again if the error persists.</li>
+<li>Text encoding in .txt: we upload UTF‑8 with BOM to avoid garbled characters in some viewers.</li>
 </ul>
 <h3>Support</h3>
 <ul>
 <li>Email: support@otomosolutions.com</li>
-<li>For faster help, include (if possible): board link, item ID, source/target column IDs, recipe name, and sample filenames.</li>
+<li>For faster help, include (if possible): board link, item ID, source/target column IDs, recipe name, and sample filenames.</li>
 </ul>
 
     </article>

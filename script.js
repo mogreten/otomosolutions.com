@@ -73,12 +73,24 @@ if (form) {
   }
 
   const params = new URLSearchParams(location.search);
+  const topicParam = params.get('topic');
+  let cleanUrl = false;
+  if (topicParam && form.elements.interest) {
+    const hasOption = Array.from(form.elements.interest.options).some(opt => opt.value === topicParam);
+    if (hasOption) {
+      form.elements.interest.value = topicParam;
+      cleanUrl = true;
+    }
+  }
   const errorParam = params.get('error');
   if (params.get('sent') === '1' && sentEl) {
     sentEl.hidden = false;
-    history.replaceState(null, '', location.pathname + location.hash);
+    cleanUrl = true;
   } else if (errorParam && errorEl) {
     showFormError(errorParam);
+    cleanUrl = true;
+  }
+  if (cleanUrl) {
     history.replaceState(null, '', location.pathname + location.hash);
   }
 
