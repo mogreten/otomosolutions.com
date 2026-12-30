@@ -83,7 +83,13 @@ if (
 }
 
 $timestamps[] = $now;
-@file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
+if (function_exists('file_put_contents')) {
+    try {
+        @file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
+    } catch (\Throwable $e) {
+        // Ignore rate-limit write failures rather than breaking form submission.
+    }
+}
 
 $rawSubject = 'New project enquiry — ' . ($interest !== '' ? $interest : 'Website');
 $subject = '=?UTF-8?B?' . base64_encode($rawSubject) . '?=';
@@ -99,14 +105,27 @@ $headers = [
     'From: Otomo Website <support@otomosolutions.com>',
     'Reply-To: ' . $email,
     'Content-Type: text/plain; charset=UTF-8',
-    'X-Mailer: PHP/' . phpversion(),
 ];
 
-$sent = @mail($to, $subject, $body, implode("\r\n", $headers));
-if (!$sent) {
-    $lastError = error_get_last();
-    $detail = is_array($lastError) ? ($lastError['message'] ?? 'unknown') : 'mail() returned false';
-    error_log('otomo send-mail.php failed (lang=' . $lang . ', topic=' . $interest . '): ' . $detail);
+$sent = false;
+$failureDetail = '';
+
+if (!function_exists('mail')) {
+    $failureDetail = 'mail() function is disabled on host';
+} else {
+    try {
+        $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
+        if (!$sent) {
+            $lastError = function_exists('error_get_last') ? error_get_last() : null;
+            $failureDetail = is_array($lastError) ? ($lastError['message'] ?? 'mail() returned false') : 'mail() returned false';
+        }
+    } catch (\Throwable $e) {
+        $failureDetail = $e->getMessage();
+    }
+}
+
+if (!$sent && function_exists('error_log')) {
+    @error_log('otomo send-mail.php failed (lang=' . $lang . ', topic=' . $interest . '): ' . $failureDetail);
 }
 
 $respond($sent, $sent ? 200 : 500, $sent ? '' : 'mail');
