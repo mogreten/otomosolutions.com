@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Atelier Noa — Saç &amp; Stil Stüdyosu Web Tasarım Örneği — Otomo Solutions</title>
+  <link rel="icon" href="noa.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="bodonimoda-normal-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="noa.css">
+  <script defer src="noa.js"></script>
+</head>
+<body id="bas">
+  <svg class="icons" aria-hidden="true">
+    <symbol id="ok" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="takvim" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+  </svg>
+  <header>
+    <a href="#bas" aria-label="Atelier Noa ana sayfa"><img src="noa.svg" width="112" height="41" alt="Atelier Noa Hair Studio"></a>
+    <nav id="nav">
+      <a href="#stiller">Stil Galerisi</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#salon">Stüdyomuz</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button class="pill" data-book>Randevu Al <svg class="up"><use href="#ok"/></svg></button>
+    <button class="toggle" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+  <main>
+    <section class="hero" id="stiller">
+      <div class="intro">
+        <div class="copy">
+          <p class="label">Örnek Tasarım · Stüdyo</p>
+          <h1>Saçınız,<br><em>imzanız.</em></h1>
+          <p>Yüz hatlarınıza, saçınızın dokusuna ve günlük hayatınıza uygun zamansız bir stil tasarlayalım.</p>
+          <div class="actions">
+            <button class="pill" data-book><svg><use href="#takvim"/></svg>Randevu Al</button>
+            <a class="link" href="#hizmetler">Hizmetleri Keşfet <svg class="down"><use href="#ok"/></svg></a>
+          </div>
+        </div>
+        <a class="rating" href="#hizmetler">
+          <strong>5,0</strong><span aria-label="5 yıldız">★★★★★</span>Örnek Stüdyo Tasarımı
+        </a>
+      </div>
+      <div class="gallery" aria-label="Stil önerileri">
+        <figure><img src="style-3.webp" alt="Doğal bukleli editoryal saç stili" fetchpriority="high"><figcaption>Doğal doku</figcaption></figure>
+        <figure hidden><img src="style-2.webp" alt="Katlı ve akışkan saç kesimi" fetchpriority="low"><figcaption>Katlı kesim</figcaption></figure>
+        <figure hidden><img src="studio.webp" alt="Işıltılı sarı saç tonları" fetchpriority="low"><figcaption>Işıltılı tonlar</figcaption></figure>
+        <div class="controls">
+          <span aria-live="polite">01 / 03</span>
+          <button aria-label="Önceki stil"><svg class="back"><use href="#ok"/></svg></button>
+          <button aria-label="Sonraki stil"><svg class="ok"><use href="#ok"/></svg></button>
+        </div>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+          <text><textPath href="#ring" textLength="281">ATELIER NOA HAIR STUDIO ✦ DEMO ✦ </textPath></text>
+          <g transform="rotate(-36 60 60)" stroke="currentColor" stroke-width="1.5">
+            <circle cx="49" cy="76" r="6"/><circle cx="71" cy="76" r="6"/>
+            <path d="M52 71 75 37Q74 45 60 60M68 71 45 37Q46 45 60 60M43 76q0 7-6 6"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="services" id="hizmetler">
+      <p class="label">Hizmetler</p>
+      <h2>Size <em>özel.</em></h2>
+      <div class="cards">
+        <button data-book="Kesim ve şekillendirme"><img src="style-2.webp" loading="lazy" alt=""><span>Kesim &amp; Şekillendirme <svg class="up"><use href="#ok"/></svg></span>Katlı kesim, kâkül, fön ve doğal dalga</button>
+        <button data-book="Renklendirme ve bakım"><img src="studio.webp" loading="lazy" alt=""><span>Renk &amp; Bakım <svg class="up"><use href="#ok"/></svg></span>Balyaj, doğal tonlama ve onarıcı bakım</button>
+        <button data-book="Özel gün ve stil"><img src="style-3.webp" loading="lazy" alt=""><span>Özel Gün &amp; Stil <svg class="up"><use href="#ok"/></svg></span>Editoryal topuz ve davet hazırlığı</button>
+      </div>
+    </section>
+    <section id="salon" class="studio">
+      <img src="style-1.webp" loading="lazy" alt="Atelier Noa saç ve bakım detayı">
+      <div>
+        <p class="label">Stüdyomuz</p>
+        <h2>Sakin bir<br><em>deneyim.</em></h2>
+        <p>İlk sorumuz hep aynı: Saçınızı en çok nasıl kullanıyorsunuz? Aynada gördüğünüz formu günlük hayatınızda da zahmetsizce koruyacağınız bir stil planlıyoruz.</p>
+        <div id="iletisim">
+          <p>Örnek Sokak No: 14<br>Nişantaşı / İstanbul (Demo)</p>
+          <p>Her gün 09.00 – 20.00<br><a href="#iletisim">+90 212 000 00 00</a></p>
+        </div>
+        <div class="actions">
+          <button class="pill" data-book>Randevu Al <svg class="up"><use href="#ok"/></svg></button>
+          <a class="link" href="/tr/?topic=Web#contact">Benzer bir site isteyin <svg class="up"><use href="#ok"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© Atelier Noa (Örnek Demo · Otomo Solutions) <a href="/tr/#web-design">Otomo Solutions’a dön ↑</a></footer>
+  <dialog aria-labelledby="title">
+    <button class="close" aria-label="Kapat">×</button>
+    <p class="label">Atelier Noa · Demo</p>
+    <h2 id="title">Randevu <em>talebi</em></h2>
+    <form>
+      <label>Hizmet<select required><option value="">Seçiniz</option><option>Kesim ve şekillendirme</option><option>Renklendirme ve bakım</option><option>Özel gün ve stil</option><option>Stil danışmak istiyorum</option></select></label>
+      <label>Tercih ettiğiniz gün<input type="date" required></label>
+      <label>Saat aralığı<select><option>09.00 – 12.00</option><option>12.00 – 16.00</option><option>16.00 – 20.00</option></select></label>
+      <button class="pill">Örnek Talebi Dene <svg class="up"><use href="#ok"/></svg></button>
+      <small id="book-note">Bu sayfa Otomo Solutions tarafından hazırlanmış etkileşimli bir tasarım örneğidir.</small>
+    </form>
+  </dialog>
+</body>
+</html>
