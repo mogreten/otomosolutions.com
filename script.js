@@ -59,12 +59,26 @@ if (form) {
     });
   });
 
+  const defaultErrorText = errorEl ? errorEl.textContent : '';
+  function showFormError(code) {
+    if (!errorEl) return;
+    if (code === 'rate' && errorEl.dataset.errorRate) {
+      errorEl.textContent = errorEl.dataset.errorRate;
+    } else if (code === 'invalid' && errorEl.dataset.errorInvalid) {
+      errorEl.textContent = errorEl.dataset.errorInvalid;
+    } else {
+      errorEl.textContent = defaultErrorText;
+    }
+    errorEl.hidden = false;
+  }
+
   const params = new URLSearchParams(location.search);
+  const errorParam = params.get('error');
   if (params.get('sent') === '1' && sentEl) {
     sentEl.hidden = false;
     history.replaceState(null, '', location.pathname + location.hash);
-  } else if (params.get('error') === '1' && errorEl) {
-    errorEl.hidden = false;
+  } else if (errorParam && errorEl) {
+    showFormError(errorParam);
     history.replaceState(null, '', location.pathname + location.hash);
   }
 
@@ -86,11 +100,12 @@ if (form) {
       if (response.ok && data.ok) {
         form.reset();
         if (sentEl) sentEl.hidden = false;
-      } else if (errorEl) {
-        errorEl.hidden = false;
+      } else {
+        const code = data.code || (response.status === 429 ? 'rate' : response.status === 400 ? 'invalid' : 'mail');
+        showFormError(code);
       }
     } catch {
-      if (errorEl) errorEl.hidden = false;
+      showFormError('mail');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

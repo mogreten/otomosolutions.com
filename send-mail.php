@@ -15,14 +15,19 @@ if (!isset($basePaths[$lang])) {
 }
 $basePath = $basePaths[$lang];
 
-$respond = static function (bool $ok, int $status = 200) use ($isAjax, $basePath): void {
+$respond = static function (bool $ok, int $status = 200, string $code = '') use ($isAjax, $basePath): void {
     if ($isAjax) {
         http_response_code($status);
         header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(['ok' => $ok]);
+        $payload = ['ok' => $ok];
+        if (!$ok && $code !== '') {
+            $payload['code'] = $code;
+        }
+        echo json_encode($payload);
         exit;
     }
-    header('Location: ' . $basePath . '?' . ($ok ? 'sent=1' : 'error=1') . '#contact', true, 303);
+    $query = $ok ? 'sent=1' : ('error=' . ($code !== '' ? $code : '1'));
+    header('Location: ' . $basePath . '?' . $query . '#contact', true, 303);
     exit;
 };
 
@@ -54,7 +59,7 @@ if (is_file($rateFile)) {
     }
 }
 if (count($timestamps) >= $maxRequests) {
-    $respond(false, 429);
+    $respond(false, 429, 'rate');
 }
 
 $name     = trim(strip_tags((string)($_POST['name'] ?? '')));
@@ -74,7 +79,7 @@ if (
     || $len($name) > 120 || $len((string)$email) > 254
     || $len($interest) > 80 || $len($message) > 5000
 ) {
-    $respond(false, 400);
+    $respond(false, 400, 'invalid');
 }
 
 $timestamps[] = $now;
@@ -98,5 +103,10 @@ $headers = [
 ];
 
 $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
+if (!$sent) {
+    $lastError = error_get_last();
+    $detail = is_array($lastError) ? ($lastError['message'] ?? 'unknown') : 'mail() returned false';
+    error_log('otomo send-mail.php failed (lang=' . $lang . ', topic=' . $interest . '): ' . $detail);
+}
 
-$respond($sent, $sent ? 200 : 500);
+$respond($sent, $sent ? 200 : 500, $sent ? '' : 'mail');
