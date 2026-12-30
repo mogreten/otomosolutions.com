@@ -14,7 +14,6 @@ deployment:
     - /bin/cp favicon.ico $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R demo $DEPLOYPATH
-    - /bin/cp -R examples $DEPLOYPATH
     - /bin/cp -R tr $DEPLOYPATH
     - /bin/cp -R de $DEPLOYPATH
     - /bin/cp -R privacy $DEPLOYPATH
@@ -32,5 +31,5 @@ deployment:
     - /bin/cp -R how-to-use-json-export-integration $DEPLOYPATH
     - /bin/cp -R terms-of-service-json-export $DEPLOYPATH
     - /bin/cp -R privacy-policy-json-export $DEPLOYPATH
-    - /bin/rm -rf $DEPLOYPATH/assets/web-concepts
+    - /bin/rm -rf $DEPLOYPATH/assets/web-concepts $DEPLOYPATH/assets/examples $DEPLOYPATH/examples
     - /bin/rm -f $DEPLOYPATH/i18n.js $DEPLOYPATH/i18n-tr.js $DEPLOYPATH/i18n-de.js $DEPLOYPATH/assets/logo-original.jpg $DEPLOYPATH/assets/web-design.svg $DEPLOYPATH/assets/geobuddy/*.jpg

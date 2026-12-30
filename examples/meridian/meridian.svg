@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 44" fill="none">
-  <circle cx="22" cy="22" r="16" stroke="#087a4b" stroke-width="2.4"/>
-  <ellipse cx="22" cy="22" rx="7.5" ry="16" stroke="#087a4b" stroke-width="1.8"/>
-  <path d="M6 22h32M9.5 13h25M9.5 31h25" stroke="#c9ab69" stroke-width="1.5"/>
-  <text x="50" y="24" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="1.2" fill="#202b2c">MERIDIAN</text>
-  <text x="51" y="36" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="2.4" fill="#087a4b">PATENT &amp; MARKA</text>
-</svg>
