@@ -164,8 +164,14 @@ h3 + p { margin-top: 12px }
 .service-actions .service-more:hover { color: var(--blue); text-decoration: underline }
 .ai-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px }
 .ai-note { font-size: .9rem; color: var(--muted) }
-.web-work { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 6%; border-bottom: 1px solid var(--line) }
-.web-work img { width: 100%; height: auto; max-width: 520px; justify-self: center }
+.web-work { display: grid; grid-template-columns: 1fr; gap: 36px; border-bottom: 1px solid var(--line) }
+.web-top { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 6% }
+.web-top img { width: 100%; height: auto; max-width: 520px; justify-self: center }
+.web-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.web-showcase figure { display: flex; flex-direction: column; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden }
+.web-showcase img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover }
+.web-showcase figcaption { padding: 0 16px 14px; font-size: .88rem; color: var(--muted) }
+.web-showcase figcaption strong { display: block; color: var(--ink); font-size: .95rem; font-weight: 600; margin-bottom: 2px }
 .web-points { list-style: none; display: grid; gap: 10px; margin-top: 22px; color: #273d60; font-size: .96rem; font-weight: 500 }
 .web-points li { display: flex; align-items: flex-start; gap: 10px }
 .web-points li::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--blue); margin-top: .58em; flex: none }
@@ -256,7 +262,9 @@ footer { color: #c2d2ec }
   .services article { padding: 24px }
   .services p { margin-bottom: 18px }
   .step { margin-bottom: 12px }
-  .web-work { grid-template-columns: 1fr; gap: 32px }
+  .web-work { grid-template-columns: 1fr; gap: 28px }
+  .web-top { grid-template-columns: 1fr; gap: 28px }
+  .web-showcase { grid-template-columns: 1fr; gap: 16px }
   .reviews figcaption { padding-top: 0 }
   .app .docs { grid-column: 2; grid-row: 1; margin-top: 0 }
   .foot-base { flex-direction: column; align-items: flex-start }

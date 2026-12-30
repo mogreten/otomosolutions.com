@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -27,43 +27,187 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/uipath-automation/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/uipath-automation/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/uipath-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/uipath-automation/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/uipath-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/uipath-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/uipath-automation/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/monday-com-integrations/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/monday-com-integrations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/monday-com-integrations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/monday-com-integrations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/monday-com-integrations/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/sap-automation/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/sap-automation/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/sap-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/sap-automation/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/sap-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/sap-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/sap-automation/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/web-design/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/web-design/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/web-design/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/web-design/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/web-design/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/web-design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/web-design/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/privacy/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/privacy/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/privacy/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/privacy/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://otomosolutions.com/support/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/support/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/tr/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/support/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://otomosolutions.com/de/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://otomosolutions.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://otomosolutions.com/tr/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://otomosolutions.com/de/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://otomosolutions.com/support/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
