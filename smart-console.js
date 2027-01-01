@@ -1057,7 +1057,7 @@
         state.streaming = false;
         emit();
       }
-    }, 18000);
+    }, 30000);
 
     bridge.active = {
       id: req.id,
