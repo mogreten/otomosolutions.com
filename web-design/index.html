@@ -35,8 +35,8 @@
 <link rel="manifest" href="/site.webmanifest?v=3">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=17">
-<link rel="stylesheet" href="/doc.css?v=7">
+<link rel="stylesheet" href="/styles.css?v=18">
+<link rel="stylesheet" href="/doc.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,6 +69,11 @@
     <div class="mobile-lang" role="group" aria-label="Language"><a href="/web-design/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/web-design/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/web-design/" lang="de" hreflang="de">Deutsch</a></div>
   </nav>
   <div class="nav-cta">
+    <button type="button" class="nav-ask" data-smart-open aria-label="Search or ask Otomo AI">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Ask / Search</span>
+      <kbd>⌘K</kbd>
+    </button>
     <div class="nav-lang" role="group" aria-label="Language"><a href="/web-design/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/tr/web-design/" lang="tr" hreflang="tr">TR</a><a href="/de/web-design/" lang="de" hreflang="de">DE</a></div>
     <a class="btn outline" href="/#contact">Contact us</a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
@@ -78,27 +83,50 @@
   <div class="wrap doc-wrap">
     <p class="doc-back"><a href="/#web-design">← Back to web design</a></p>
     <article class="doc-body">
-      <p class="service-kicker">Web Design &amp; Redesign</p>
-      <h1>Websites built to turn visitors into enquiries</h1>
-      <p class="doc-lede">Whether you are launching a new brand site or refreshing an outdated one, we craft fast, mobile-first websites with clear structure, SEO foundations, and simple quote or appointment flows.</p>
+      <p class="service-kicker">Smart Web · Website Design &amp; Redesign</p>
+      <h1>Smart Web: websites built to converse, guide, and convert</h1>
+      <p class="doc-lede">Whether you are launching a new site or modernizing an outdated one, we build fast, SEO-ready websites with a native AI search &amp; conversation console — turning every visit into an interactive experience without a clunky chat bubble.</p>
+
+      <div class="smart-compare">
+        <div class="compare-col">
+          <span class="compare-tag">Classic website</span>
+          <h3>Passive digital brochure</h3>
+          <ul>
+            <li>Visitors hunt through menus hoping to find answers</li>
+            <li>Corner chat bubbles get ignored or block mobile content</li>
+            <li>Static forms leave prospects waiting for basic replies</li>
+            <li>Limited visibility into what visitors actually asked for</li>
+          </ul>
+        </div>
+        <div class="compare-col is-smart">
+          <span class="compare-tag">Otomo Smart Web</span>
+          <h3>AI-native interactive site</h3>
+          <ul>
+            <li>Built-in Smart Console combines instant search + AI Q&amp;A</li>
+            <li>Clean bottom command dock &amp; ⌘K shortcut — no floating bubble</li>
+            <li>Answers 24/7 in the visitor’s language and triggers actions</li>
+            <li>Captures qualified quote/booking leads directly from the console</li>
+          </ul>
+        </div>
+      </div>
 
       <h2>What is included</h2>
       <div class="service-grid">
         <div class="service-card">
+          <h3>Native Smart Console</h3>
+          <p>A design-integrated AI &amp; search console powered by Otomo AI, adapted to your brand palette, tone, and pages.</p>
+        </div>
+        <div class="service-card">
           <h3>Custom Brand Design</h3>
-          <p>Responsive layouts tailored to your visual identity, photography, and tone — never bloated generic templates.</p>
+          <p>Responsive layouts tailored to your visual identity, photography, and copy — never bloated generic templates.</p>
         </div>
         <div class="service-card">
           <h3>Speed &amp; Technical SEO</h3>
-          <p>Self-hosted fonts, optimized WebP assets, semantic HTML, structured data (JSON-LD), and clean Open Graph previews.</p>
+          <p>Self-hosted fonts, optimized WebP assets, semantic HTML, JSON-LD structured data, and clean navigation for search engines.</p>
         </div>
         <div class="service-card">
-          <h3>Conversion Flows</h3>
-          <p>Quote forms, WhatsApp handoff, or appointment requests built to work smoothly on both mobile and desktop.</p>
-        </div>
-        <div class="service-card">
-          <h3>Otomo AI Ready</h3>
-          <p>Optional integration with Otomo AI so your new site can answer customer questions 24/7 using your own content.</p>
+          <h3>Actionable Conversion Flows</h3>
+          <p>Direct quote forms, WhatsApp handoff, or appointment requests connected smoothly to both the site and the console.</p>
         </div>
       </div>
 
@@ -110,7 +138,8 @@
       </ol>
 
       <div class="doc-cta">
-        <a class="btn primary" href="/?topic=Web#contact">Request a website quote →</a>
+        <a class="btn primary" href="/?topic=Web#contact">Request a Smart Web quote →</a>
+        <button type="button" class="btn soft" data-smart-prompt="What is Smart Web and how is it different from a classic website?">Try the Smart Console</button>
         <a href="https://ai.otomosolutions.com/" target="_blank" rel="noopener">Explore Otomo AI ↗</a>
       </div>
     </article>
@@ -122,5 +151,6 @@
   </div>
 </main>
 <footer><div class="wrap foot-base"><span>© <span id="doc-year">2026</span> Otomo Solutions | Mehmet Öğreten</span><span><a href="/">otomosolutions.com</a> · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:support@otomosolutions.com">support@otomosolutions.com</a></span><div class="lang-switch" role="group" aria-label="Language"><a href="/web-design/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/web-design/" lang="tr" hreflang="tr">Türkçe</a><a href="/de/web-design/" lang="de" hreflang="de">Deutsch</a></div></div></footer>
+<script defer src="/smart-console.js?v=2" data-otomo-key="otm_fFTgBSFlTcZojyZ2Nc5EDOHzIPeM-SBuqvqOov6Vchs" data-otomo-origin="https://ai.otomosolutions.com"></script>
 </body>
 </html>
