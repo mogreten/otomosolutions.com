@@ -4,151 +4,448 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noimageindex">
-  <title>BSE Global Patent | Marka, Patent ve Tasarım Tescili</title>
-  <link rel="icon" href="amblem.png">
+  <title>BSE Global Patent | Marka, Patent ve Tasarım Tescili — Smart Web</title>
+  <meta name="description" content="BSE Global Patent — İstanbul Merkez ve Ankara Şube ile yurtiçi ve 130+ ülkede marka tescili, patent, faydalı model, tasarım tescili ve canlı yapay zekâ danışmanlığı.">
+  <link rel="icon" href="amblem.png" type="image/png">
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="bse.css">
-  <script src="bse.js" defer></script>
+  <link rel="preload" href="manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/demos/fonts.css">
+  <link rel="stylesheet" href="/demos/demo-console.css">
+  <link rel="stylesheet" href="bse.css?v=2">
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-    <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2.5c1.4 2.6 3.4 4.6 6 6L16 14l5 2v4c0 .9-.8 1.7-1.7 1.6C10.2 20.6 3.4 13.8 2.4 4.7 2.3 3.8 3.1 3 4 3Z"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-    <symbol id="message" viewBox="0 0 24 24"><path d="M3.8 17a10 10 0 1 1 3.4 3.8L2 22z"/><path d="M8 12h.2m3.8 0h.2m3.8 0h.2"/></symbol>
-  </svg>
-  <header>
-    <div class="wrap bar">
-      <a href="#anasayfa" class="brand"><img src="bse.png" width="350" height="118" alt="BSE Global – Marka, Patent, Tasarım"></a>
-      <button class="hamburger" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
-      <nav id="nav" aria-label="Ana menü">
-        <a href="#anasayfa" aria-current="location">Ana Sayfa</a>
-        <div class="dropdown">
-          <button aria-controls="links" aria-expanded="false">Hizmetlerimiz <svg><use href="#chevron"/></svg></button>
-          <div id="links" hidden>
-            <a href="#hizmetler">Tüm hizmetler <svg><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#sss">Sık Sorulanlar</a>
-        <a href="#iletisim">İletişim</a>
-      </nav>
-      <button class="cta" data-request>Teklif Al <svg><use href="#arrow"/></svg></button>
+
+<header class="bse-header" id="ust">
+  <div class="bse-topbar">
+    <div class="wrap topbar-in">
+      <span><strong>İstanbul Merkez (Kartal)</strong> · <strong>Ankara Şube (Çankaya)</strong> · 130+ Ülke Tescil Ağı</span>
+      <div class="topbar-right">
+        <a href="tel:+902167665479">7/24 Destek: <strong>0216 766 54 79</strong></a>
+        <a href="mailto:info@bse-global.com">info@bse-global.com</a>
+      </div>
     </div>
-  </header>
-  <main>
-    <section id="anasayfa" class="hero">
-      <div class="wrap hero-inner">
-        <div class="intro">
-          <p class="eyebrow">Fikri ve Sınai Mülkiyet</p>
-          <h1>Fikirlerinize<br><span>küresel koruma.</span></h1>
-          <p>Markanızı, buluşunuzu ve tasarımınızı Türkiye’de ve dünyada korumak için araştırmadan tescile her adımda yanınızdayız.</p>
-          <div class="actions">
-            <button class="cta" data-request>Danışmanlık Alın <svg><use href="#arrow"/></svg></button>
-            <a href="tel:+902167665479" class="call"><span><svg><use href="#phone"/></svg></span>0216 766 54 79</a>
+  </div>
+
+  <div class="wrap nav-bar">
+    <a href="#anasayfa" class="bse-brand" aria-label="BSE Global Patent Ana Sayfa">
+      <img src="bse.png" width="182" height="61" alt="BSE Global — Marka, Patent, Tasarım">
+    </a>
+
+    <nav class="bse-nav" id="bse-nav" aria-label="Ana menü">
+      <a href="#sihirbaz">Koruma Sihirbazı</a>
+      <a href="#hizmetler">Hizmetlerimiz</a>
+      <a href="#hakkimizda">Kurumsal</a>
+      <a href="#sss">Sık Sorulanlar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-ai-pill" data-open-console="">
+        <span class="ai-pulse"></span>Sevilay AI’ya Sor
+      </button>
+      <button type="button" class="btn-emerald" data-open-booking="Marka Tescili">Ücretsiz Ön Araştırma</button>
+      <button type="button" class="bse-burger" id="bse-burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="bse-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: Executive Global IP Stage (Zero Cluttered Chat Box) -->
+  <section class="hero" id="anasayfa">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Fikri ve Sınai Mülkiyet Danışmanlığı</p>
+        <h1>Fikirlerinize <em>küresel</em> koruma.</h1>
+        <p class="hero-lede">
+          Markanızı, teknik buluşunuzu ve endüstriyel tasarımınızı <strong>TÜRKPATENT</strong> nezdinde ve <strong>WIPO Madrid, EUIPO, PCT</strong> sistemleriyle dünya genelinde güvence altına alıyoruz. Araştırmadan tescile, bülten takibinden yenilemeye tüm süreç tek uzman ekipte.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#sihirbaz" class="btn-emerald btn-lg">Ücretsiz Koruma Planı Oluştur ↓</a>
+          <button type="button" class="btn-navy-outline btn-lg" data-open-console="Markam için ücretsiz ön araştırma ve tescil süreci nasıl ilerliyor?">
+            Sevilay AI Danışmana Sor <kbd>⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>10 Alan</strong>
+            <span>Marka · Patent · Tasarım · ISO</span>
+          </div>
+          <div class="metric-item">
+            <strong>5 Küresel Sistem</strong>
+            <span>WIPO · EUIPO · PCT · OAPI · Avrasya</span>
+          </div>
+          <div class="metric-item">
+            <strong>85+ Marka</strong>
+            <span>Aktif kurumsal referans portföyü</span>
           </div>
         </div>
-        <div class="art" aria-hidden="true">
-          <div class="track"></div><div class="track"></div>
-          <img src="world.webp" width="1672" height="1397" fetchpriority="high" alt="">
-          <span class="mark registered">®</span>
-          <span class="mark copyright">©</span>
-          <span class="mark trademark">TM</span>
-        </div>
       </div>
-    </section>
-    <section id="hizmetler" class="wrap services" aria-label="Hizmetlerimiz">
-      <div class="primary">
-        <button class="service">
-          <svg viewBox="0 0 48 48"><path d="M24 3c5 4 10 6 17 7v12c0 11-8 19-17 23C15 41 7 33 7 22V10c7-1 12-3 17-7z"/><circle cx="24" cy="23" r="10"/><path d="M21 28V18h4a3 3 0 0 1 0 6h-4m4 0 3 4"/></svg>
-          <strong>Marka Tescili</strong>
-          <span>İsminizi, logonuzu ve ayırt edici işaretlerinizi koruyun.</span>
-          <svg><use href="#arrow"/></svg>
-        </button>
-        <button class="service">
-          <svg viewBox="0 0 48 48"><path d="M17 35c0-7-7-8-7-17a14 14 0 1 1 28 0c0 9-7 10-7 17ZM18 40h12m-10 4h8M24 35V22m-5-4 5 5 5-5M3 16h2m38 0h2M6 5l2 2m32 0 2-2"/></svg>
-          <strong>Patent &amp; Faydalı Model</strong>
-          <span>Teknik buluşlarınız için uygun koruma yolunu belirleyin.</span>
-          <svg><use href="#arrow"/></svg>
-        </button>
-        <button class="service">
-          <svg viewBox="0 0 48 48"><path d="m24 3 18 10v21L24 45 6 34V13zM6 13l18 11 18-11M24 24v21M15 8l18 11v10m-18 0V19L33 8" /></svg>
-          <strong>Tasarım Tescili</strong>
-          <span>Ürünlerinize özgünlük katan çizgileri ve biçimleri koruyun.</span>
-          <svg><use href="#arrow"/></svg>
-        </button>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="globe-aura"></div>
+        <div class="globe-ring ring-a"></div>
+        <div class="globe-ring ring-b"></div>
+        <img class="globe-img" src="world.webp" width="1672" height="1397" fetchpriority="high" alt="">
+        <span class="ip-badge b-reg"><strong>®</strong> Tescilli Marka</span>
+        <span class="ip-badge b-pct"><strong>PCT</strong> 150+ Ülke Patent</span>
+        <span class="ip-badge b-des"><strong>©</strong> Tasarım &amp; Telif</span>
       </div>
-      <div class="more" id="more" hidden></div>
-      <button id="expand" aria-controls="more" aria-expanded="false"><span>Tüm hizmetler</span><svg><use href="#chevron"/></svg></button>
-    </section>
-    <section id="hakkimizda" class="about wrap">
-      <img src="mimari.webp" width="1560" height="1040" loading="lazy" alt="Modern ofis kulelerinin cam cepheleri">
-      <div>
-        <p class="eyebrow">BSE Global Patent</p>
-        <h2>İstanbul’dan dünyaya.</h2>
-        <p>Yurt içinde ve yurt dışında marka, patent ve tasarım süreçlerinizi yönetiyoruz. Önce işinizi ve büyümek istediğiniz pazarları dinliyor, ardından hangi ülkelerde hangi haklara ihtiyaç duyduğunuzu birlikte belirliyoruz.</p>
-        <p>Başvurunuzu hazırlıyor, resmî yazışmaları takip ediyor ve önemli tarihleri size bildiriyoruz.</p>
-        <a href="#iletisim" class="text-link">Bizimle iletişime geçin <svg><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- TRUST BAR: Real Reference Brands from bseglobalpatent.com/referanslar -->
+  <section class="refs-strip" aria-label="Referanslarımız">
+    <div class="wrap refs-in">
+      <span class="refs-label">Güvenilir İş Ortaklarımızdan Seçmeler</span>
+      <div class="refs-list">
+        <span>Arel Çanta</span>
+        <span>Efor EMYS</span>
+        <span>Net İletişim</span>
+        <span>F10 Motors</span>
+        <span>Avcı Labs</span>
+        <span>Ayen Software</span>
+        <span>Medical Swiss</span>
+        <span>TraderEvolution</span>
+        <span>SmartİYS</span>
+        <span>Banwood</span>
+        <span>Privia</span>
+        <span>+75 Kurumsal Marka</span>
       </div>
-    </section>
-    <section id="sss" class="faq wrap">
-      <div>
-        <p class="eyebrow">Sık sorulanlar</p>
-        <h2>Tescil öncesi<br>merak edilenler.</h2>
-      </div>
-      <div>
-        <details open>
-          <summary>Marka, patent ve tasarım arasındaki fark nedir?<svg><use href="#plus"/></svg></summary>
-          <p>Marka, ürün veya hizmetlerinizi başkalarınınkinden ayıran işaretleri; patent, teknik bir soruna çözüm getiren buluşları; tasarım ise ürünün görünümünü korur. Aynı ürün için birden fazla koruma türü uygun olabilir.</p>
-        </details>
-        <details>
-          <summary>Türkiye’deki tescilim yurt dışında da geçerli mi?<svg><use href="#plus"/></svg></summary>
-          <p>Hayır. Türkiye’de yapılan ulusal tescil, Türkiye’de koruma sağlar. Diğer ülkeler için doğrudan başvuru veya uluslararası ve bölgesel başvuru sistemleri değerlendirilebilir.</p>
-        </details>
-        <details>
-          <summary>Marka başvurusu için neler gerekiyor?<svg><use href="#plus"/></svg></summary>
-          <p>Ön değerlendirme için marka adınızı veya logonuzu, sunduğunuz ürün ve hizmetleri ve hedef ülkeleri belirtmeniz yeterli. Başvuru sahibine ve kapsama göre gerekli belgeleri ardından netleştiriyoruz.</p>
-        </details>
-        <details>
-          <summary>Tescil maliyeti nasıl hesaplanır?<svg><use href="#plus"/></svg></summary>
-          <p>Başvuru türü, ülke sayısı ve markalarda ürün veya hizmet sınıfları resmî harçları etkiler. Danışmanlık, çeviri ve yerel temsil ihtiyaçları da toplam maliyete yansır.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-  <footer id="iletisim">
+    </div>
+  </section>
+
+  <!-- SIGNATURE INTERACTIVE TOOL #1: Live IP Protection & Scope Wizard -->
+  <section class="sec sec-tint" id="sihirbaz">
     <div class="wrap">
-      <div class="contact">
-        <div><p class="eyebrow">İletişim</p><h2>İlk adımı birlikte atalım.</h2></div>
-        <button class="cta" data-request>Teklif Al <svg><use href="#arrow"/></svg></button>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">İnteraktif Fikri Mülkiyet Sihirbazı</p>
+          <h2>Hangi koruma türüne ihtiyacınız var?</h2>
+        </div>
+        <p class="sec-note">Korumak istediğiniz değeri, hedef coğrafyayı ve kapsamı seçin; önerilen başvuru yolunu, koruma süresini ve yol haritasını anında görün.</p>
       </div>
-      <div class="info">
-        <div><strong>Telefon</strong><a href="tel:+902167665479">0216 766 54 79</a></div>
-        <div><strong>E-posta</strong><a href="mailto:info@bse-global.com">info@bse-global.com</a></div>
-        <div><strong>İstanbul Ofisi</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=YEK+Tower+Orta+Mahallesi+Kartal+Istanbul" target="_blank" rel="noopener">YEK Tower, Orta Mah. Vezir Köprü Cad. Alpaslan Sok.<br>No: 8, Kat: 12, Daire: 94, Kartal / İstanbul <svg><use href="#arrow"/></svg></a></div>
+
+      <div class="wizard-shell">
+        <div class="wiz-inputs">
+          <div>
+            <p class="wiz-step">01 · Korumak İstediğiniz Değer</p>
+            <div class="wiz-pills" id="wiz-types" role="group" aria-label="Koruma türü">
+              <button type="button" class="wiz-pill is-active" data-wtype="marka">Marka Adı / Logo</button>
+              <button type="button" class="wiz-pill" data-wtype="patent">Teknik Buluş (Patent)</button>
+              <button type="button" class="wiz-pill" data-wtype="faydali">Faydalı Model</button>
+              <button type="button" class="wiz-pill" data-wtype="tasarim">Endüstriyel Tasarım</button>
+              <button type="button" class="wiz-pill" data-wtype="kurumsal">Telif · Barkod · ISO · Gümrük</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="wiz-step">02 · Hedef Koruma Coğrafyası</p>
+            <div class="wiz-grid-2" id="wiz-regions" role="group" aria-label="Koruma coğrafyası">
+              <button type="button" class="wiz-card is-active" data-wregion="tr">
+                <strong>Yalnızca Türkiye</strong>
+                <span>TÜRKPATENT Ulusal Tescil</span>
+              </button>
+              <button type="button" class="wiz-card" data-wregion="eu">
+                <strong>Avrupa Birliği</strong>
+                <span>EUIPO / Avrupa Bölgesel</span>
+              </button>
+              <button type="button" class="wiz-card" data-wregion="global">
+                <strong>Çoklu Ülke (Küresel)</strong>
+                <span>WIPO Madrid / PCT Sistemi</span>
+              </button>
+              <button type="button" class="wiz-card" data-wregion="both">
+                <strong>Türkiye + Yurt Dışı</strong>
+                <span>Önce Ulusal + Uluslararası Genişleme</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiz-row-2">
+            <div>
+              <p class="wiz-step" id="wiz-scope-label">03 · Nice Mal / Hizmet Sınıf Sayısı</p>
+              <div class="wiz-pills" id="wiz-scopes" role="group" aria-label="Kapsam seçimi">
+                <button type="button" class="wiz-pill is-active" data-wscope="1">1 Sınıf</button>
+                <button type="button" class="wiz-pill" data-wscope="2">2–3 Sınıf</button>
+                <button type="button" class="wiz-pill" data-wscope="4">4+ Sınıf</button>
+              </div>
+            </div>
+            <div>
+              <label class="wiz-field" for="wiz-brand-input">
+                <span class="wiz-step">04 · Marka / Proje Adı (İsteğe Bağlı)</span>
+                <input id="wiz-brand-input" type="text" maxlength="60" placeholder="Örn. NovaTech, Arel, ...">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="wiz-output" aria-live="polite">
+          <div>
+            <span class="wiz-badge" id="wiz-badge">ÖNERİLEN BAŞVURU YOLU</span>
+            <h3 id="wiz-title">TÜRKPATENT Ulusal Marka Tescili</h3>
+            <p class="wiz-summary" id="wiz-summary"></p>
+          </div>
+
+          <div class="wiz-specs">
+            <div class="wiz-spec">
+              <span>Koruma Süresi</span>
+              <strong id="wiz-term">10 Yıl (Sınırsız Yenileme)</strong>
+            </div>
+            <div class="wiz-spec">
+              <span>Ortalama Süreç</span>
+              <strong id="wiz-time">Ön Araştırma 24 Saat · Tescil 6–8 Ay</strong>
+            </div>
+            <div class="wiz-spec">
+              <span>Maliyet Faktörleri</span>
+              <strong id="wiz-cost">1 Sınıf Resmî Harç + Vekillik</strong>
+            </div>
+          </div>
+
+          <div class="wiz-road">
+            <p class="wiz-road-title">BSE Global 4 Adımlı Takip Süreci</p>
+            <ol id="wiz-steps-list"></ol>
+          </div>
+
+          <div class="wiz-actions">
+            <button type="button" class="btn-emerald" id="wiz-ask-ai">Sevilay AI’ya Bu Planı Sor →</button>
+            <button type="button" class="btn-gold-outline" id="wiz-book">Ücretsiz Ön Araştırma &amp; Teklif İste</button>
+          </div>
+          <p class="wiz-note">Ön değerlendirme gizli tutulur; tescil edilmemiş gizli teknik buluş detaylarını sohbet ekranında paylaşmayınız.</p>
+        </aside>
       </div>
-      <div class="end"><span>© BSE Global Patent</span><a href="#anasayfa">Başa dön ↑</a></div>
     </div>
-  </footer>
-  <dialog aria-labelledby="topic">
-    <button id="close" aria-label="Kapat"><svg><use href="#plus"/></svg></button>
-    <p class="eyebrow">BSE Global Patent</p>
-    <h2 id="topic">Teklif talebi</h2>
-    <form>
-      <label>İlgilendiğiniz hizmet
-        <select name="service"><option value="">Henüz karar vermedim</option></select>
-      </label>
-      <p id="description" aria-live="polite"></p>
-      <label>Koruma bölgesi
-        <select name="area"><option>Türkiye</option><option>Yurt dışı</option><option>Türkiye ve yurt dışı</option><option>Henüz belirlemedim</option></select>
-      </label>
-      <div class="channels">
-        <button class="cta" value="whatsapp"><svg><use href="#message"/></svg>WhatsApp</button>
-        <button class="cta" value="email">E-posta <svg><use href="#arrow"/></svg></button>
+  </section>
+
+  <!-- SIGNATURE INTERACTIVE TOOL #2: All 10 Real BSE Services Interactive Directory -->
+  <section class="sec" id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">10 Uzmanlık Alanı</p>
+          <h2>Tüm fikri ve sınai mülkiyet hizmetlerimiz.</h2>
+        </div>
+        <div class="svc-filters" role="group" aria-label="Hizmet kategorisi">
+          <button type="button" class="svc-filter is-active" data-scat="all">Tümü (10)</button>
+          <button type="button" class="svc-filter" data-scat="core">Sınai Mülkiyet</button>
+          <button type="button" class="svc-filter" data-scat="global">Uluslararası &amp; Koruma</button>
+          <button type="button" class="svc-filter" data-scat="corp">Kurumsal &amp; Belgelendirme</button>
+        </div>
       </div>
-      <small>Seçtiğiniz uygulamada bir mesaj taslağı açılır. Mesajı siz gönderirsiniz. Gizli buluş bilgilerinizi paylaşmayın.</small>
-    </form>
-  </dialog>
+
+      <div class="svc-layout">
+        <div class="svc-grid" id="svc-grid"></div>
+
+        <aside class="svc-detail" id="svc-detail" aria-live="polite">
+          <span class="svc-det-num" id="det-num">01 / MARKA HİZMETLERİ</span>
+          <h3 id="det-title">Marka Tescili &amp; Bülten Takibi</h3>
+          <p id="det-desc"></p>
+          <ul class="svc-det-list" id="det-bullets"></ul>
+          <div class="svc-det-meta" id="det-meta"></div>
+          <div class="svc-det-actions">
+            <button type="button" class="btn-emerald" id="det-book">Bu Hizmet İçin Teklif Al →</button>
+            <button type="button" class="btn-line-dark" id="det-ask">Sevilay AI’ya Sor ↗</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Boxless Emerald-Underline Smart Query Strip inside Services -->
+      <div class="inline-query">
+        <div class="iq-label">
+          Sevilay · Canlı Mevzuat &amp; Süreç Sorgusu
+          <span>Marka sınıfı, Madrid Protokolü, PCT veya TOBB barkod belgelerini sorun</span>
+        </div>
+        <div data-demo-bar></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE & ABOUT: Authentic BSE Global Story + Architectural Towers -->
+  <section class="sec sec-navy" id="hakkimizda">
+    <div class="wrap about-grid">
+      <div class="about-visual">
+        <img src="mimari.webp" width="1560" height="1040" loading="lazy" alt="BSE Global Patent kurumsal mimari">
+        <div class="about-tag">
+          <strong>İstanbul Merkez &amp; Ankara Şube</strong>
+          <span>Ulusal ve uluslararası süreçlerde tek elden vekillik</span>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="eyebrow eyebrow-gold">BSE Global Patent Hakkında</p>
+        <h2>İstanbul’dan ve Ankara’dan tüm dünyaya.</h2>
+        <p>
+          BSE Global Patent olarak yurtiçi ve yurtdışı marka tescil hizmetleri, patent ve faydalı model başvuruları, endüstriyel tasarım tescili, coğrafi işaretler ve telif hakları alanlarında uzman ve deneyimli kadromuzla danışmanlık veriyoruz.
+        </p>
+        <p>
+          Önce işinizi ve büyümek istediğiniz pazarları dinliyor; hangi ülkelerde hangi haklara ihtiyacınız olduğunu birlikte planlıyoruz. Başvurunuzu hazırlıyor, resmî yazışmaları takip ediyor ve kritik yenileme tarihlerini aksatmadan size bildiriyoruz.
+        </p>
+
+        <div class="global-systems">
+          <div class="gs-pill"><strong>WIPO Madrid</strong><span>130+ Ülke Tek Başvuru</span></div>
+          <div class="gs-pill"><strong>EUIPO</strong><span>27 AB Ülkesi Tek Tescil</span></div>
+          <div class="gs-pill"><strong>PCT</strong><span>Uluslararası Patent</span></div>
+          <div class="gs-pill"><strong>OAPI &amp; Avrasya</strong><span>Bölgesel Marka Ağı</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL IP FAQ (Replaces Broken Template FAQ on Old Site) -->
+  <section class="sec" id="sss">
+    <div class="wrap faq-grid">
+      <div class="faq-lead">
+        <p class="eyebrow">Sık Sorulan Sorular</p>
+        <h2>Tescil öncesi en çok merak edilenler.</h2>
+        <p>Aradığınız özel sorunun yanıtı burada yoksa, canlı yapay zekâ danışmanımız <strong>Sevilay</strong> 7/24 anında yanıtlar.</p>
+        <button type="button" class="btn-line-dark" data-open-console="Marka, patent ve tasarım tescili arasındaki farklar ve süreler nelerdir?">
+          Sevilay’a Özel Soru Sor ↗
+        </button>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Marka, patent, faydalı model ve tasarım arasındaki fark nedir?</summary>
+          <p><strong>Marka</strong> işletmenizin adını, logosunu ve ayırt edici işaretlerini (10 yıl, sınırsız yenileme); <strong>patent</strong> dünya çapında yeni ve buluş basamağı taşıyan teknik buluşları (20 yıl); <strong>faydalı model</strong> daha hızlı ve ekonomik koruma gereken teknik yenilikleri (10 yıl); <strong>endüstriyel tasarım</strong> ise ürünün estetik dış görünümünü (5’er yıllık dönemlerle 25 yıla kadar) korur.</p>
+        </details>
+        <details>
+          <summary>Ticaret Odası veya vergi levhası kaydım markamı korumaz mı?</summary>
+          <p>Hayır. Ticaret unvanı veya vergi dairesi kaydı marka tescili yerine geçmez. Türkiye’de markanız üzerinde münhasır hak elde etmenin tek hukuki yolu <strong>TÜRKPATENT nezdinde marka tescili</strong> yaptırmaktır.</p>
+        </details>
+        <details>
+          <summary>Türkiye’deki tescilim yurt dışında da geçerli olur mu?</summary>
+          <p>Hayır. Fikri ve sınai mülkiyet hakları ülkeseldir; yalnızca tescil alındığı ülkede koruma sağlar. İhracat veya yurt dışı büyüme hedefiniz varsa <strong>WIPO Madrid Protokolü, EUIPO (Avrupa Birliği), Avrasya, OAPI</strong> veya <strong>PCT</strong> sistemleriyle hedef ülkelerde koruma sağlanır.</p>
+        </details>
+        <details>
+          <summary>Tescil maliyetleri nasıl hesaplanır?</summary>
+          <p>Toplam maliyet; başvuru türüne, markalarda seçilen <strong>Nice mal/hizmet sınıf sayısına</strong> (1–45 arası), hedef ülke sayısına, güncel resmî kurum harçlarına ve gerekli çeviri/yerel vekillik kapsamına göre netleşir. Ön değerlendirme sonrası kalem kalem yazılı teklif paylaşıyoruz.</p>
+        </details>
+        <details>
+          <summary>TOBB barkod tescili için hangi belgeler gerekiyor?</summary>
+          <p>Eksiksiz başvuru formu, noter onaylı taahhütname, Ticaret Sicil Gazetesi nüshası, faaliyet belgesi, gelir belgesi ve TOBB katılım ücret dekontu yeterlidir. Tüm dosya hazırlık ve başvuru takibini ekibimiz yürütür.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & DUAL OFFICE + REAL WORKING QUOTE FORM -->
+  <section class="sec sec-tint" id="iletisim">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">İletişim &amp; Ofislerimiz</p>
+        <h2>İlk adımı uzman ekibimizle birlikte atın.</h2>
+        <p class="contact-sub">Ücretsiz ön araştırma, tescil stratejisi veya uluslararası başvuru teklifi için formu doldurabilir, doğrudan arayabilir veya WhatsApp’tan yazabilirsiniz.</p>
+
+        <div class="direct-lines">
+          <a class="direct-card" href="tel:+902167665479">
+            <span>Çağrı Merkezi (7/24)</span>
+            <strong>0216 766 54 79</strong>
+          </a>
+          <a class="direct-card" href="tel:+905435436222">
+            <span>Mobil Hat</span>
+            <strong>0543 543 6 222</strong>
+          </a>
+          <a class="direct-card" href="https://wa.me/905435636222" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp Destek</span>
+            <strong>+90 543 563 62 22 ↗</strong>
+          </a>
+          <a class="direct-card" href="mailto:info@bse-global.com">
+            <span>E-posta</span>
+            <strong>info@bse-global.com</strong>
+          </a>
+        </div>
+
+        <div class="offices">
+          <article class="office-box">
+            <span>İstanbul Merkez Ofis</span>
+            <h3>Kartal · YEK Tower</h3>
+            <p>Orta Mahalle, Vezir Köprü Caddesi, Alpaslan Sokak No: 8, Kat: 12, Daire: 94, Kartal / İstanbul</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=YEK+Tower+Orta+Mahallesi+Kartal+Istanbul" target="_blank" rel="noopener noreferrer">Haritada Görüntüle ↗</a>
+          </article>
+          <article class="office-box">
+            <span>Ankara Şube</span>
+            <h3>Çankaya · Ankara</h3>
+            <p>Şemsettin Günaltay Cad. 463. Sok. 1/7, Çankaya / Ankara</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Semsettin+Gunaltay+Caddesi+463+Sokak+Cankaya+Ankara" target="_blank" rel="noopener noreferrer">Haritada Görüntüle ↗</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Ücretsiz Ön Araştırma &amp; Teklif Formu</h3>
+        <p>Bilgilerinizi girin; talebinizi tek tıkla WhatsApp veya e-posta taslağı olarak BSE Global Patent uzmanlarına iletin.</p>
+
+        <form id="bse-contact-form" class="bse-form">
+          <label>
+            <span>İlgilendiğiniz Hizmet</span>
+            <select name="service" id="cf-service">
+              <option value="Marka Tescili & Ön Araştırma">Marka Tescili &amp; Ön Araştırma</option>
+              <option value="Uluslararası Marka (WIPO Madrid / EUIPO)">Uluslararası Marka (WIPO Madrid / EUIPO)</option>
+              <option value="Patent & Faydalı Model (Ulusal / PCT)">Patent &amp; Faydalı Model (Ulusal / PCT)</option>
+              <option value="Endüstriyel Tasarım Tescili">Endüstriyel Tasarım Tescili</option>
+              <option value="Telif Hakları">Telif Hakları</option>
+              <option value="Barkod Tescili (TOBB)">Barkod Tescili (TOBB)</option>
+              <option value="ISO Kalite Belgelendirme">ISO Kalite Belgelendirme</option>
+              <option value="Coğrafi İşaretler">Coğrafi İşaretler</option>
+              <option value="Alan Adı (Domain) Tescili">Alan Adı (Domain) Tescili</option>
+              <option value="Gümrük Marka Kaydı">Gümrük Marka Kaydı</option>
+              <option value="Logo Tasarımı">Logo Tasarımı</option>
+            </select>
+          </label>
+          <div class="form-row-2">
+            <label>
+              <span>Adınız Soyadınız</span>
+              <input type="text" name="name" required placeholder="Örn. Ahmet Yılmaz">
+            </label>
+            <label>
+              <span>Telefon / WhatsApp</span>
+              <input type="tel" name="phone" required placeholder="05XX XXX XX XX">
+            </label>
+          </div>
+          <label>
+            <span>Hedef Koruma Bölgesi</span>
+            <select name="region" id="cf-region">
+              <option value="Türkiye (TÜRKPATENT)">Türkiye (TÜRKPATENT)</option>
+              <option value="Avrupa Birliği (EUIPO / EPO)">Avrupa Birliği (EUIPO / EPO)</option>
+              <option value="Çoklu Ülke (WIPO Madrid / PCT)">Çoklu Ülke (WIPO Madrid / PCT)</option>
+              <option value="Türkiye ve Yurt Dışı">Türkiye ve Yurt Dışı</option>
+            </select>
+          </label>
+          <label>
+            <span>Marka Adı / Kısa Notunuz</span>
+            <textarea name="note" rows="3" placeholder="Örn. Yazılım ve danışmanlık alanında 2 sınıfta marka ön araştırması yaptırmak istiyorum."></textarea>
+          </label>
+          <div class="form-submit-row">
+            <button type="submit" value="whatsapp" class="btn-emerald">WhatsApp ile Gönder →</button>
+            <button type="submit" value="email" class="btn-line-dark">E-posta ile Gönder</button>
+          </div>
+          <p class="form-ok" id="cf-ok" hidden></p>
+          <small class="form-privacy">Gizli tutulur. Tescil başvurusu yapılmamış teknik buluş detaylarınızı formda paylaşmayınız.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bse-footer">
+  <div class="wrap foot-in">
+    <div class="foot-left">
+      <img src="amblem.png" width="32" height="32" alt="">
+      <span><strong>BSE Global Patent</strong> · Marka, Patent ve Tasarım Tescili</span>
+    </div>
+    <div class="foot-links">
+      <a href="#sihirbaz">Koruma Sihirbazı</a>
+      <a href="#hizmetler">10 Hizmet</a>
+      <a href="#hakkimizda">Kurumsal</a>
+      <a href="#sss">SSS</a>
+      <a href="#anasayfa">Başa Dön ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script defer src="bse.js?v=2"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

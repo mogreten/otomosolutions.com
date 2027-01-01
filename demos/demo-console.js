@@ -106,21 +106,21 @@
   left.className = 'otomo-demo-left';
   const back = document.createElement('a');
   back.className = 'otomo-demo-back';
-  back.href = '/demos/';
-  back.textContent = '← 8 Sektör Demosu';
+  back.href = cfg.ribbonBackHref || '/demos/';
+  back.textContent = cfg.ribbonBackLabel || '← 8 Sektör Demosu';
   const pill = document.createElement('span');
   pill.className = 'otomo-demo-pill';
   const pDot = document.createElement('i');
-  pill.append(pDot, document.createTextNode(`Otomo Smart Web Canlı Demo · ${cfg.sector}`));
+  pill.append(pDot, document.createTextNode(cfg.ribbonBadge || `Otomo Smart Web Canlı Demo · ${cfg.sector}`));
   left.append(back, pill);
 
   const right = document.createElement('div');
   right.className = 'otomo-demo-right';
   const cta = document.createElement('a');
   cta.className = 'otomo-demo-cta';
-  const prefillMsg = `${cfg.brand} (${cfg.sector}) demosundaki gibi bir Smart Web yaptırmak istiyoruz.`;
-  cta.href = `/tr/?topic=Web&prefill=${encodeURIComponent(prefillMsg)}#contact`;
-  cta.textContent = 'Benim sitem de böyle olsun →';
+  const prefillMsg = cfg.ribbonPrefill || `${cfg.brand} (${cfg.sector}) demosundaki gibi bir Smart Web yaptırmak istiyoruz.`;
+  cta.href = cfg.ribbonCtaHref || `/tr/?topic=Web&prefill=${encodeURIComponent(prefillMsg)}#contact`;
+  cta.textContent = cfg.ribbonCta || 'Benim sitem de böyle olsun →';
   right.appendChild(cta);
   bar.append(left, right);
   document.body.prepend(bar);
@@ -235,10 +235,35 @@
     dOk.hidden = false;
     dOk.textContent = '';
     const st = document.createElement('strong');
-    st.textContent = 'Talebiniz alındı!';
+    st.textContent = 'Talebiniz hazırlandı!';
     const p = document.createElement('p');
-    p.textContent = `Teşekkürler ${nameInput.value.trim()}. “${svcSelect.value}” talebiniz ${cfg.brand} ekibine iletildi — en kısa sürede ${phoneInput.value.trim()} üzerinden dönüş yapılacak.`;
+    p.textContent = `Teşekkürler ${nameInput.value.trim()}. “${svcSelect.value}” talebiniz ${cfg.brand} için özetlendi — en kısa sürede ${phoneInput.value.trim()} üzerinden dönüş yapılacaktır.`;
     dOk.append(st, p);
+    if (cfg.whatsapp || cfg.email) {
+      const shareText = `Merhaba ${cfg.brand},\n\nHizmet: ${svcSelect.value}\nAd Soyad: ${nameInput.value.trim()}\nTelefon: ${phoneInput.value.trim()}${noteInput.value.trim() ? `\nDetay: ${noteInput.value.trim()}` : ''}`;
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.flexWrap = 'wrap';
+      row.style.gap = '8px';
+      row.style.marginTop = '12px';
+      if (cfg.whatsapp) {
+        const wa = document.createElement('a');
+        wa.href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(shareText)}`;
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.textContent = 'WhatsApp ile Doğrudan Gönder →';
+        wa.style.cssText = 'display:inline-flex;align-items:center;padding:9px 13px;border-radius:8px;background:#08b074;color:#fff;font-weight:600;font-size:12.5px;text-decoration:none';
+        row.appendChild(wa);
+      }
+      if (cfg.email) {
+        const em = document.createElement('a');
+        em.href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${svcSelect.value} — Talep`)}&body=${encodeURIComponent(shareText)}`;
+        em.textContent = 'E-posta ile Gönder';
+        em.style.cssText = 'display:inline-flex;align-items:center;padding:9px 13px;border-radius:8px;border:1px solid #0f172a;color:#0f172a;font-weight:600;font-size:12.5px;text-decoration:none';
+        row.appendChild(em);
+      }
+      dOk.appendChild(row);
+    }
   });
 
   // 3. Search & Smart Conversational KB Engine
