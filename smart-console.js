@@ -115,7 +115,7 @@
           desc: 'Modern websites & redesigns with a built-in AI search and conversation console.',
           tag: 'Service',
           href: IS_HOME ? '#web-design' : `${BASE}#web-design`,
-          keywords: 'smart web website design redesign modern site ai console akilli',
+          keywords: 'smart web website design redesign modern site ai console seo digital marketing google ads advertising',
         },
         {
           title: 'Smart Web — Full Scope & Comparison',
@@ -325,7 +325,7 @@
           desc: 'Dahili yapay zekâ arama ve sohbet konsoluyla yeni nesil web sitesi ve yenileme.',
           tag: 'Hizmet',
           href: IS_HOME ? '#web-design' : `${BASE}#web-design`,
-          keywords: 'akilli web sitesi smart web tasarim yenileme modern site konsol ai',
+          keywords: 'akilli web sitesi smart web tasarim yenileme modern site konsol ai seo dijital pazarlama reklam google ads sosyal medya',
         },
         {
           title: 'Smart Web — Kapsam ve Karşılaştırma',
@@ -535,7 +535,7 @@
           desc: 'Moderne Websites & Relaunch mit integrierter KI-Such- und Gesprächskonsole.',
           tag: 'Leistung',
           href: IS_HOME ? '#web-design' : `${BASE}#web-design`,
-          keywords: 'smart web webdesign relaunch website konsole ki modern',
+          keywords: 'smart web webdesign relaunch website konsole ki modern seo digitales marketing werbung google ads',
         },
         {
           title: 'Smart Web — Umfang & Vergleich',

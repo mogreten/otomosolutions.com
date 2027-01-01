@@ -56,6 +56,9 @@ if (form) {
   document.querySelectorAll('[data-topic]').forEach(link => {
     link.addEventListener('click', () => {
       if (form.elements.interest) form.elements.interest.value = link.dataset.topic;
+      if (link.dataset.prefill && form.elements.message) {
+        form.elements.message.value = link.dataset.prefill;
+      }
     });
   });
 
@@ -74,6 +77,7 @@ if (form) {
 
   const params = new URLSearchParams(location.search);
   const topicParam = params.get('topic');
+  const prefillParam = params.get('prefill');
   let cleanUrl = false;
   if (topicParam && form.elements.interest) {
     const hasOption = Array.from(form.elements.interest.options).some(opt => opt.value === topicParam);
@@ -81,6 +85,10 @@ if (form) {
       form.elements.interest.value = topicParam;
       cleanUrl = true;
     }
+  }
+  if (prefillParam && form.elements.message) {
+    form.elements.message.value = prefillParam.slice(0, 600);
+    cleanUrl = true;
   }
   const errorParam = params.get('error');
   if (params.get('sent') === '1' && sentEl) {
