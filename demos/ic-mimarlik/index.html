@@ -3,514 +3,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vela Studio — Mimarlık &amp; İç Mekân · Otomo Smart Web Demo</title>
-<meta name="description" content="Etiler ve Bodrum merkezli mimarlık ve iç mekân stüdyosu. İnteraktif malzeme paleti arşivi, anahtar teslim şantiye süreci ve dahili proje asistanı.">
+<title>Vela Studio — Mimarlık &amp; İç Mimarlık · Otomo Smart Web Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Vela Studio: konut, ofis, villa ve galeri projeleri. Proje arşivi, gerçek malzeme paleti ve m² bazlı bütçe tahmincisi.">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="/demos/fonts.css">
 <link rel="stylesheet" href="/demos/demo-console.css">
-<style>
-  :root {
-    --concrete: #F2F1EE;
-    --plaster: #E8E5DF;
-    --ink: #141414;
-    --muted: #62605B;
-    --walnut: #8B5E3C;
-    --line: #141414;
-    --hair: rgba(20, 20, 20, 0.16);
-
-    /* Shared Smart Console Theme (Modal + Dock + Zero-Radius Drafting Bar) */
-    --dc-bg: #141414;
-    --dc-surface: #0D0D0D;
-    --dc-border: rgba(242, 241, 238, 0.16);
-    --dc-text: #F2F1EE;
-    --dc-muted: #A5A29B;
-    --dc-accent: #8B5E3C;
-    --dc-accent-ink: #FFFFFF;
-    --dc-chip-bg: rgba(242, 241, 238, 0.08);
-    --dc-user-bg: #8B5E3C;
-    --dc-user-ink: #FFFFFF;
-    --dc-ai-bg: rgba(242, 241, 238, 0.06);
-    --dc-dock-bg: rgba(20, 20, 20, 0.95);
-    --dc-dock-border: rgba(139, 94, 60, 0.52);
-    --dc-dock-text: #F2F1EE;
-    --dc-dock-radius: 0px;
-    --dc-dock-go-radius: 0px;
-
-    /* Sharp Architectural Drafting Bar (0px radius, raw concrete look) */
-    --dc-bar-bg: transparent;
-    --dc-bar-border: transparent;
-    --dc-bar-text: #141414;
-    --dc-bar-muted: #66635D;
-    --dc-bar-radius: 0px;
-    --dc-bar-btn-radius: 0px;
-    --dc-bar-shadow: none;
-    --dc-bar-chip-bg: transparent;
-    --dc-bar-chip-border: rgba(20, 20, 20, 0.28);
-    --dc-bar-chip-text: #141414;
-    --dc-bar-align: flex-start;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth }
-  body { background: var(--concrete); color: var(--ink); font: 15.5px/1.66 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
-  a { color: inherit; text-decoration: none }
-  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 52px) }
-
-  /* Minimalist Gallery Header */
-  .arch-nav {
-    border-bottom: 1px solid var(--hair);
-    background: var(--concrete);
-  }
-  .arch-nav-in {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 70px;
-    gap: 16px;
-  }
-  .studio-mark {
-    font: 600 1.05rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .26em;
-    text-transform: uppercase;
-  }
-  .studio-meta {
-    font: 500 .74rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .nav-right { display: flex; align-items: center; gap: 24px }
-  .nav-right a {
-    font: 500 .78rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .nav-right a:hover { color: var(--ink) }
-  .btn-sharp {
-    padding: 11px 20px;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--concrete);
-    font: 600 .76rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background .16s, border-color .16s;
-  }
-  .btn-sharp:hover { background: var(--walnut); border-color: var(--walnut) }
-
-  /* Monumental Exhibition Poster Hero */
-  .poster-hero { padding: clamp(44px, 6.5vw, 88px) 0 0 }
-  .poster-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
-    align-items: end;
-    gap: clamp(24px, 4vw, 56px);
-    padding-bottom: clamp(32px, 4.5vw, 54px);
-  }
-  .index-tag {
-    font: 500 .74rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--walnut);
-    margin-bottom: 18px;
-  }
-  h1 {
-    font: 500 clamp(2.65rem, 6.8vw, 6.1rem)/1.12 'Jost', Inter, sans-serif;
-    letter-spacing: -.025em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .poster-side {
-    display: grid;
-    gap: 16px;
-    padding-bottom: 6px;
-    border-left: 1px solid var(--hair);
-    padding-left: clamp(18px, 2.6vw, 32px);
-  }
-  .poster-side p { font-size: .95rem; color: var(--muted) }
-  .poster-coords {
-    font: 600 .72rem/1.4 'Jost', Inter, sans-serif;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-
-  /* Full-Width Architectural Drafting Command Bar */
-  .drafting-strip {
-    border-top: 1.5px solid var(--ink);
-    border-bottom: 1.5px solid var(--ink);
-    padding: 18px 0 20px;
-    background: var(--plaster);
-  }
-  .drafting-grid {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    align-items: start;
-    gap: 20px;
-  }
-  .drafting-label {
-    padding-top: 12px;
-    font: 600 .72rem/1.35 'Jost', Inter, sans-serif;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .drafting-label span { display: block; color: var(--walnut); margin-top: 4px }
-  .drafting-strip .dc-bar-form {
-    padding: 4px 0 10px;
-    border-bottom: 1px solid var(--ink);
-    backdrop-filter: none;
-  }
-  .drafting-strip .dc-bar-btn {
-    padding: 11px 20px;
-    background: var(--ink);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    font: 600 .74rem/1 'Jost', Inter, sans-serif;
-  }
-  .drafting-strip .dc-bar-btn:hover { background: var(--walnut) }
-  .drafting-strip .dc-bar-chip {
-    border-radius: 0px;
-    font: 500 .76rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .04em;
-  }
-
-  /* Interactive Exhibition & Material Palette Dossier */
-  .exhibition-sec { padding: clamp(64px, 7.5vw, 108px) 0 }
-  .exh-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
-    gap: clamp(28px, 4.5vw, 60px);
-    align-items: start;
-  }
-  .gallery-stage { display: grid; gap: 18px }
-  .photo-plate {
-    position: relative;
-    background: #141414;
-    overflow: hidden;
-  }
-  .photo-plate img {
-    width: 100%;
-    aspect-ratio: 16 / 10.6;
-    object-fit: cover;
-    display: block;
-    transition: transform .5s ease, filter .35s ease;
-  }
-  .plate-scale {
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    padding: 7px 12px;
-    background: rgba(20, 20, 20, 0.84);
-    color: #F2F1EE;
-    font: 500 .72rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-  }
-
-  /* Live Material Swatch Strip */
-  .swatch-box {
-    border-top: 1px solid var(--ink);
-    padding-top: 16px;
-  }
-  .swatch-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    font: 600 .72rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .swatch-head strong { color: var(--ink) }
-  .swatch-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .swatch-card { display: grid; gap: 8px }
-  .swatch-chip {
-    height: 54px;
-    border: 1px solid rgba(20, 20, 20, 0.16);
-    transition: background .35s ease;
-  }
-  .swatch-card strong { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.25 }
-  .swatch-card span { font-size: .72rem; color: var(--muted); line-height: 1.2 }
-
-  /* Right: Clickable Architectural Index + Active Sheet */
-  .index-col { display: grid; gap: 28px }
-  .index-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 12px;
-  }
-  .index-head h2 {
-    font: 500 1.45rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-  .index-head span { font: 500 .74rem/1 'Jost', Inter, sans-serif; letter-spacing: .18em; color: var(--muted) }
-
-  .proj-list { display: grid }
-  .proj-row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 12px;
-    padding: 18px 10px;
-    border: none;
-    border-bottom: 1px solid var(--hair);
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--ink);
-    transition: background .16s, padding-left .16s;
-  }
-  .proj-row:hover { background: var(--plaster) }
-  .proj-row.is-active {
-    background: var(--ink);
-    color: var(--concrete);
-    padding-left: 16px;
-  }
-  .proj-no { font: 500 .8rem/1 'Jost', Inter, sans-serif; letter-spacing: .14em; color: var(--walnut) }
-  .proj-row.is-active .proj-no { color: #D4A986 }
-  .proj-name { font: 500 1.06rem/1.25 'Jost', Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase }
-  .proj-meta { font-size: .78rem; color: var(--muted); white-space: nowrap }
-  .proj-row.is-active .proj-meta { color: #B9B6AF }
-
-  .proj-sheet {
-    padding: 24px;
-    background: var(--plaster);
-    border-left: 3px solid var(--walnut);
-    display: grid;
-    gap: 14px;
-  }
-  .proj-sheet-kicker {
-    font: 600 .72rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--walnut);
-  }
-  .proj-sheet h3 {
-    font: 500 1.48rem/1.15 'Jost', Inter, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: .03em;
-  }
-  .proj-sheet p { font-size: .92rem; color: var(--muted) }
-  .sheet-specs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--hair);
-  }
-  .sheet-specs span { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
-  .sheet-specs strong { display: block; margin-top: 3px; font-size: .88rem; color: var(--ink) }
-
-  /* 4-Phase Architectural Drafting Timeline */
-  .phase-sec {
-    padding: clamp(64px, 7.5vw, 104px) 0;
-    border-top: 1.5px solid var(--ink);
-    background: #FFFFFF;
-  }
-  .phase-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin-top: 38px;
-    border-top: 1px solid var(--hair);
-    border-left: 1px solid var(--hair);
-  }
-  .phase-cell {
-    padding: 28px 24px;
-    border-right: 1px solid var(--hair);
-    border-bottom: 1px solid var(--hair);
-    display: grid;
-    gap: 12px;
-    align-content: start;
-  }
-  .phase-num {
-    font: 600 .76rem/1 'Jost', Inter, sans-serif;
-    letter-spacing: .22em;
-    color: var(--walnut);
-  }
-  .phase-cell h3 {
-    font: 500 1.24rem/1.2 'Jost', Inter, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-  }
-  .phase-cell p { font-size: .9rem; color: var(--muted) }
-
-  footer {
-    background: var(--ink);
-    color: #A8A59E;
-    padding: 46px 0 88px;
-  }
-  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .84rem }
-  .foot-mark { font: 600 .98rem/1 'Jost', Inter, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #F2F1EE }
-
-  @media (max-width: 980px) {
-    .studio-meta, .nav-right a { display: none }
-    .poster-top { grid-template-columns: 1fr }
-    .poster-side { border-left: none; padding-left: 0; border-top: 1px solid var(--hair); padding-top: 16px }
-    .drafting-grid { grid-template-columns: 1fr; gap: 8px }
-    .exh-grid { grid-template-columns: 1fr }
-    .swatch-row { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-    .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  }
-  @media (max-width: 580px) {
-    .phase-grid { grid-template-columns: 1fr }
-    .sheet-specs { grid-template-columns: 1fr }
-  }
-</style>
+<link rel="stylesheet" href="/demos/ic-mimarlik/style.css?v=3">
 </head>
 <body>
 
-<header class="arch-nav">
-  <div class="wrap arch-nav-in">
-    <a class="studio-mark" href="#">Vela Studio</a>
-    <span class="studio-meta">Etiler · Bodrum · Zürih</span>
-    <div class="nav-right">
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="Vela Studio ana sayfa">Vela<i>/</i>Studio</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menü</button>
+    <nav class="nav-links" id="nav-links" aria-label="Ana menü">
       <a href="#projeler">Arşiv</a>
-      <a href="#surec">Disiplin</a>
-      <button type="button" class="btn-sharp" data-open-booking="Proje Keşif Görüşmesi">Keşif Talebi</button>
-    </div>
+      <a href="#butce">Bütçe</a>
+      <a href="#surec">Süreç</a>
+      <a href="#studyo">Stüdyo</a>
+      <a href="#iletisim">İletişim</a>
+      <button type="button" class="btn" data-open-booking="Proje Keşif Görüşmesi">Keşif Talebi</button>
+    </nav>
   </div>
 </header>
 
-<section class="poster-hero">
+<main>
+<section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <div class="poster-top">
-      <div>
-        <p class="index-tag">Mimarlık &amp; Anahtar Teslim İç Mekân · Est. 2016</p>
-        <h1>Işık, taş ve sessiz mekânlar.</h1>
-      </div>
-      <div class="poster-side">
-        <p>Konut, kurumsal ofis ve galeri projelerinde 3D konseptten sabit bütçeli anahtar teslim şantiye uygulamasına kadar tek ekip sorumluluğu.</p>
-        <span class="poster-coords">41°04'N 29°02'E · İSTANBUL</span>
+    <div class="hero-meta">
+      <span>Vela Studio — Mimarlık &amp; İç Mimarlık</span>
+      <span>Pafta 00 / Giriş</span>
+      <span>41°04′N 29°02′E · Etiler, İstanbul</span>
+    </div>
+    <h1 id="h1" aria-label="Işık, taş ve sessiz mekânlar.">
+      <span class="row" aria-hidden="true"><span>Işık, taş ve</span></span>
+      <span class="row" aria-hidden="true"><span>sessiz <em>mekânlar.</em></span></span>
+    </h1>
+    <div class="hero-row">
+      <p>2016'dan beri konut, ofis, villa ve galeri projelerinde 3D konseptten sabit bütçeli anahtar teslim şantiyeye kadar tek ekip, tek sorumluluk. Az malzeme, doğru ışık, ölçülü detay.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn" data-open-booking="Proje Keşif Görüşmesi">Ücretsiz keşif görüşmesi →</button>
+        <a class="btn ghost" href="#butce">Bütçeni hesapla</a>
       </div>
     </div>
   </div>
-
-  <div class="drafting-strip">
-    <div class="wrap drafting-grid">
-      <div class="drafting-label">
-        Proje &amp; Süreç İndeksi
-        <span>Soru Sor / Ara</span>
+  <figure class="hero-fig">
+    <div class="hero-fig-wrap">
+      <img src="/demos/assets/ic-mimarlik.jpg" width="1600" height="900" alt="Traverten ada tezgâh, ahşap çıtalı dolaplar ve kireç sıvalı duvara düşen gün ışığı — Vela Studio Tarabya konutu">
+    </div>
+    <div class="wrap tb-wrap">
+      <div class="titleblock">
+        <div><span>Proje</span><strong>Tarabya Konut</strong></div>
+        <div><span>Ölçek</span><strong>1:50</strong></div>
+        <div><span>Pafta</span><strong>VS-01</strong></div>
       </div>
+    </div>
+  </figure>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b><span data-count="86">86</span></b><span>teslim edilen proje<br>konut · ofis · villa · galeri</span></div>
+      <div class="stat rv" style="--d:.08s"><b><span data-count="9">9</span></b><span>yıllık stüdyo deneyimi<br>İstanbul &amp; Bodrum</span></div>
+      <div class="stat rv" style="--d:.16s"><b>%<span data-count="96">96</span></b><span>sözleşme bütçesi içinde<br>teslim edilen şantiye</span></div>
+      <div class="stat rv" style="--d:.24s"><b><span data-count="14">14</span></b><span>hafta: ortalama anahtar<br>teslim konut süresi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projeler" aria-labelledby="t-arsiv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="tag">01 — Proje Arşivi</p>
+        <h2 class="big" id="t-arsiv">Seçilmiş<br>işler</h2>
+      </div>
+      <p class="rv" style="--d:.1s">Bir proje seçin; görselleri, pafta bilgilerini ve o projede kullandığımız gerçek malzemeleri inceleyin.</p>
+    </div>
+
+    <div class="ptabs rv" role="tablist" aria-label="Proje arşivi">
+      <button type="button" class="ptab" role="tab" id="tab-tarabya" aria-selected="true" aria-controls="archive-panel" data-project="tarabya"><span class="no">01</span><span class="nm">Tarabya Traverten Konut</span><span class="mt">310 m² · Konut · 14 hafta</span></button>
+      <button type="button" class="ptab" role="tab" id="tab-levent" aria-selected="false" aria-controls="archive-panel" data-project="levent" tabindex="-1"><span class="no">02</span><span class="nm">Levent Yatırım Ofisi</span><span class="mt">540 m² · Ofis · 11 hafta</span></button>
+      <button type="button" class="ptab" role="tab" id="tab-bodrum" aria-selected="false" aria-controls="archive-panel" data-project="bodrum" tabindex="-1"><span class="no">03</span><span class="nm">Bodrum Kireçtaşı Villa</span><span class="mt">420 m² · Villa · 18 hafta</span></button>
+      <button type="button" class="ptab" role="tab" id="tab-galeri" aria-selected="false" aria-controls="archive-panel" data-project="galeri" tabindex="-1"><span class="no">04</span><span class="nm">Nişantaşı Sanat Galerisi</span><span class="mt">260 m² · Ticari · 9 hafta</span></button>
+    </div>
+
+    <div class="arch-grid" id="archive-panel" role="tabpanel" aria-live="polite">
+      <div class="rv">
+        <div class="stage" id="stage">
+          <img class="on" id="img-a" src="/demos/assets/ic-mimarlik.jpg" width="1600" height="900" alt="Tarabya Traverten Konut iç mekân">
+          <img id="img-b" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+          <div class="stage-cap" id="stage-cap">Ölçek 1:50 · Tarabya</div>
+          <div class="stage-nav">
+            <button type="button" id="g-prev" aria-label="Önceki görsel">←</button>
+            <span class="ct" id="g-ct">1 / 3</span>
+            <button type="button" id="g-next" aria-label="Sonraki görsel">→</button>
+          </div>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="hint">← → görsel · 1–4 proje</p>
+      </div>
+
+      <article class="sheet rv" style="--d:.1s" aria-label="Proje pafta bilgisi">
+        <div class="sheet-top"><span id="sheet-code">Pafta VS-01</span><span id="sheet-kicker">Konut · İstanbul</span></div>
+        <div class="sheet-body">
+          <h3 id="sheet-title">Tarabya Traverten Konut</h3>
+          <p class="sheet-desc" id="sheet-desc"></p>
+          <dl class="specs">
+            <div><dt>Alan</dt><dd id="sp-area">310 m²</dd></div>
+            <div><dt>Süre</dt><dd id="sp-time">14 hafta</dd></div>
+            <div><dt>Yıl</dt><dd id="sp-year">2024</dd></div>
+            <div style="grid-column:1/-1"><dt>Kapsam</dt><dd id="sp-scope">Anahtar teslim</dd></div>
+          </dl>
+          <div class="note"><span>Tasarım notu</span><p id="sheet-note"></p></div>
+          <div class="sheet-cta">
+            <button type="button" class="btn" id="sheet-cta">Benzer proje için keşif →</button>
+            <a class="btn ghost" href="#butce">Bütçe tahmini</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mats rv" id="malzeme">
+      <div class="mats-head">
+        <h3>Malzeme paleti</h3>
+        <strong id="mats-code">01 / Tarabya</strong>
+      </div>
+      <div class="mat-row" id="mat-row"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec est ondark" id="butce" aria-labelledby="t-butce">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="tag">02 — Bütçe Tahmincisi</p>
+        <h2 class="big" id="t-butce">Metrekareden<br>bütçeye</h2>
+      </div>
+      <p class="rv" style="--d:.1s">Gösterge niteliğinde bir aralık için m², kapsam ve seviyeyi seçin. Kesin rakam, keşiften sonra sabit bütçe olarak verilir.</p>
+    </div>
+
+    <div class="est-grid rv">
+      <div class="est-in" id="est-form">
+        <div class="fld">
+          <label for="m2">Mekân büyüklüğü <span class="m2-out"><span id="m2-val">180</span><small>m²</small></span></label>
+          <input type="range" id="m2" min="30" max="800" step="5" value="180">
+          <div class="ticks" aria-hidden="true"><span>30</span><span>200</span><span>400</span><span>600</span><span>800</span></div>
+        </div>
+        <div class="fld">
+          <div class="lbl" id="l-scope">Kapsam</div>
+          <div class="seg" role="radiogroup" aria-labelledby="l-scope">
+            <label><input type="radio" name="scope" value="design"><span><em>Sadece 3D proje</em><small>Konsept, teknik proje, malzeme listesi</small></span></label>
+            <label><input type="radio" name="scope" value="turnkey" checked><span><em>Tam anahtar teslim</em><small>Tasarım + şantiye + özel imalat</small></span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="lbl" id="l-level">Malzeme seviyesi</div>
+          <div class="seg three" role="radiogroup" aria-labelledby="l-level">
+            <label><input type="radio" name="level" value="0"><span><em>Sade</em><small>Seçili seri malzeme</small></span></label>
+            <label><input type="radio" name="level" value="1" checked><span><em>Premium</em><small>Doğal taş, masif ahşap</small></span></label>
+            <label><input type="radio" name="level" value="2"><span><em>Koleksiyon</em><small>Atölye üretimi detaylar</small></span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="lbl">Hızlı senaryo</div>
+          <div class="presets">
+            <button type="button" data-m2="85">85 m² daire</button>
+            <button type="button" data-m2="180">180 m² daire</button>
+            <button type="button" data-m2="310">310 m² konut</button>
+            <button type="button" data-m2="540">540 m² ofis</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-out" aria-live="polite">
+        <div>
+          <p class="lbl">Gösterge bütçe aralığı</p>
+          <div class="price" id="price"></div>
+          <p class="per" id="per"></p>
+        </div>
+        <div class="wk">
+          <p class="lbl">Tahmini takvim</p>
+          <p class="wk-num" id="wk-num" style="margin-top:8px"></p>
+          <div class="wk-bar" aria-hidden="true"><b id="wk-fill"></b></div>
+          <div class="wk-scale" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 hf</span></div>
+        </div>
+        <ul class="incl" id="incl"></ul>
+        <button type="button" class="btn" id="est-cta">Bu aralık için keşif planla →</button>
+        <p class="fine">KDV hariç, gösterge niteliğindedir. Tasarım: 65–110 €/m² · anahtar teslim: 1.100–1.850 €/m² (tasarım dahil).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec process" id="surec" aria-labelledby="t-surec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="tag">03 — Çalışma Takvimi</p>
+        <h2 class="big" id="t-surec">Dört faz,<br>sürpriz yok</h2>
+      </div>
+      <p class="rv" style="--d:.1s">Her projede aynı çizelge: keşiften anahtar teslime. Örnek: 310 m² bir konut için 14 haftalık takvim.</p>
+    </div>
+
+    <div class="phases" id="phases">
+      <span class="prog"></span>
+      <article class="phase rv">
+        <span class="no">FAZ 01 · HAFTA 1</span>
+        <h3>Keşif &amp; Ön Bütçe</h3>
+        <p>Mekân rölevesi, ışık analizi ve ilk görüşmede şeffaf m² bütçe bandı.</p>
+        <ul><li>Yerinde rölöve</li><li>Ön bütçe aralığı</li></ul>
+      </article>
+      <article class="phase rv" style="--d:.1s">
+        <span class="no">FAZ 02 · HAFTA 2–4</span>
+        <h3>3D Konsept &amp; Malzeme</h3>
+        <p>Gerçek taş, ahşap ve tekstil numune kutusu ile fotorealistik görsellerin onayı.</p>
+        <ul><li>3D görseller</li><li>Numune kutusu</li></ul>
+      </article>
+      <article class="phase rv" style="--d:.2s">
+        <span class="no">FAZ 03 · HAFTA 5</span>
+        <h3>Sabit Bütçe &amp; Takvim</h3>
+        <p>Uygulama, aydınlatma ve özel mobilya kalemlerini kilitleyen sözleşme takvimi.</p>
+        <ul><li>Kalem kalem metraj</li><li>Sabit sözleşme</li></ul>
+      </article>
+      <article class="phase rv" style="--d:.3s">
+        <span class="no">FAZ 04 · HAFTA 6–14</span>
+        <h3>Anahtar Teslim</h3>
+        <p>Haftalık şantiye fotoğraf raporu ve tek elden kalite kontrolle teslim.</p>
+        <ul><li>Haftalık rapor</li><li>Teslim &amp; garanti</li></ul>
+      </article>
+    </div>
+
+    <div class="gantt" id="gantt">
+      <div class="gantt-lbl"><span>Hafta çizelgesi · 310 m² konut</span><span>1 hafta = 1 kolon</span></div>
+      <div class="g-grid" aria-hidden="true">
+        <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+        <div class="g-bar" style="grid-column:1/2;grid-row:2"><span class="lg">01</span></div>
+        <div class="g-bar b2" style="grid-column:2/5;grid-row:2">02 <span class="lg">· 3D</span></div>
+        <div class="g-bar b3" style="grid-column:5/6;grid-row:2">03</div>
+        <div class="g-bar b4" style="grid-column:6/15;grid-row:2">04 · Şantiye &amp; teslim</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="studyo" aria-labelledby="t-studyo">
+  <div class="wrap studio-grid">
+    <div>
+      <div class="rv">
+        <p class="tag">04 — Stüdyo</p>
+        <h2 class="big" id="t-studyo">Küçük ekip,<br>tam sorumluluk</h2>
+        <p class="lead">Vela Studio; mimar, iç mimar ve şantiye şefinden oluşan 14 kişilik bir ekip. Tasarımı çizen ekip, şantiyeyi de yönetir. Ara katman yok.</p>
+      </div>
+      <div class="principles rv" style="--d:.1s">
+        <div><b>01</b><p><strong>Az malzeme</strong><span>Bir projede en fazla dört ana malzeme.</span></p></div>
+        <div><b>02</b><p><strong>Önce ışık</strong><span>Plan, gün ışığı çalışmasıyla başlar.</span></p></div>
+        <div><b>03</b><p><strong>Sabit bütçe</strong><span>İmzalanan rakam, teslimde de aynıdır.</span></p></div>
+      </div>
+    </div>
+    <div class="people">
+      <article class="person rv">
+        <div class="mono" style="background-image:url(/demos/assets/ic-mimarlik-mat-siva.jpg)" role="img" aria-label="Kireç sıva dokusu"><b>DA</b></div>
+        <div class="person-t"><span class="role">Kurucu ortak · Mimar</span><h3>Defne Arıkan</h3><p>İTÜ Mimarlık. Konut ve villa projelerinden sorumlu; 2016'da stüdyoyu kurdu. TMMOB Mimarlar Odası üyesi.</p></div>
+      </article>
+      <article class="person rv" style="--d:.1s">
+        <div class="mono dk" style="background-image:url(/demos/assets/ic-mimarlik-mat-bronz.jpg)" role="img" aria-label="Oksitli bronz dokusu"><b>KS</b></div>
+        <div class="person-t"><span class="role">Kurucu ortak · İç mimar</span><h3>Kerem Sayar</h3><p>MSGSÜ İç Mimarlık. Ofis, galeri ve mağaza projelerinin ve özel mobilya atölyesinin yürütücüsü.</p></div>
+      </article>
+      <article class="person rv" style="--d:.15s">
+        <div class="mono" style="background-image:url(/demos/assets/ic-mimarlik-mat-mese.jpg)" role="img" aria-label="Fırçalanmış meşe dokusu"><b>OT</b></div>
+        <div class="person-t"><span class="role">Şantiye şefi · İnşaat mühendisi</span><h3>Onur Tekin</h3><p>Haftalık şantiye raporlarını ve takvimi yönetir; son 40 projenin teslim süresini sözleşmenin en fazla bir hafta içinde tuttu.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="iletisim" aria-labelledby="t-iletisim">
+  <div class="wrap">
+    <div class="ask rv">
+      <div class="ask-l"><span class="tag">Çizim masasına soru</span><b id="t-iletisim">Süre, m², kapsam…</b></div>
       <div data-demo-bar></div>
     </div>
-  </div>
-</section>
-
-<section class="exhibition-sec" id="projeler">
-  <div class="wrap exh-grid">
-    <div class="gallery-stage">
-      <figure class="photo-plate">
-        <img id="exh-img" src="/demos/assets/ic-mimarlik.jpg" alt="Vela Studio minimalist traverten iç mekân tasarımı">
-        <figcaption class="plate-scale" id="exh-scale">SCALE 1:50 · 310 M² · 14 HAFTA</figcaption>
+    <div class="contact-grid">
+      <div class="addr rv">
+        <p class="tag">05 — Adres</p>
+        <address>Nispetiye Cad.<br>Etiler, İstanbul</address>
+        <dl>
+          <dt>Stüdyo</dt><dd>Hafta içi 09.30–18.30 · Cumartesi randevu ile</dd>
+          <dt>Telefon</dt><dd><a href="tel:+902125552408">+90 212 555 24 08</a></dd>
+          <dt>E-posta</dt><dd>studio@velastudio.example</dd>
+          <dt>Kapsam</dt><dd>İstanbul · Bodrum · Türkiye ve Avrupa için uzaktan 3D proje</dd>
+        </dl>
+        <div><button type="button" class="btn" data-open-booking="Proje Keşif Görüşmesi">Keşif görüşmesi planla →</button></div>
+      </div>
+      <figure class="plan rv" style="--d:.1s">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Etiler, Nispetiye Caddesi üzerinde stüdyonun konumunu gösteren vaziyet planı">
+          <rect width="600" height="420" fill="#FAF9F7"/>
+          <g stroke="#141414" stroke-opacity=".12" stroke-width="1">
+            <path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600M75 0V420M150 0V420M225 0V420M300 0V420M375 0V420M450 0V420M525 0V420"/>
+          </g>
+          <g fill="#E8E5DF" stroke="#141414" stroke-width="1.2">
+            <rect x="24" y="24" width="140" height="92"/><rect x="190" y="24" width="110" height="92"/><rect x="24" y="172" width="90" height="80"/>
+            <rect x="140" y="172" width="160" height="80"/><rect x="24" y="306" width="120" height="90"/><rect x="170" y="306" width="130" height="90"/>
+            <rect x="360" y="24" width="90" height="92"/><rect x="480" y="24" width="96" height="92"/><rect x="480" y="172" width="96" height="80"/><rect x="480" y="306" width="96" height="90"/><rect x="360" y="306" width="90" height="90"/>
+          </g>
+          <rect x="360" y="172" width="90" height="80" fill="#141414"/>
+          <path d="M0 140C160 128 240 154 600 142" stroke="#141414" stroke-width="3" fill="none"/>
+          <path d="M0 290C200 276 360 296 600 282" stroke="#141414" stroke-width="1.5" fill="none" stroke-dasharray="8 6"/>
+          <text x="40" y="136" font-family="Jost, sans-serif" font-size="12" letter-spacing="3" fill="#141414">NİSPETİYE CAD.</text>
+          <text x="40" y="276" font-family="Jost, sans-serif" font-size="11" letter-spacing="3" fill="#5F5D58">ETİLER</text>
+          <circle class="pin" cx="405" cy="212" r="10" fill="#8B5E3C"/>
+          <circle cx="405" cy="212" r="6" fill="#F2F1EE" stroke="#8B5E3C" stroke-width="3"/>
+          <path d="M540 380V350M540 350l-8 12M540 350l8 12" stroke="#141414" stroke-width="1.6" fill="none"/>
+          <text x="531" y="398" font-family="Jost, sans-serif" font-size="12" fill="#141414">K</text>
+        </svg>
+        <figcaption class="plan-cap">Vaziyet planı · Etiler</figcaption>
       </figure>
-
-      <div class="swatch-box">
-        <div class="swatch-head">
-          <span>Seçili Proje Malzeme Paleti</span>
-          <strong id="swatch-project">01 / Tarabya Traverten</strong>
-        </div>
-        <div class="swatch-row" id="swatch-row"></div>
-      </div>
-    </div>
-
-    <div class="index-col">
-      <div class="index-head">
-        <h2>Seçilmiş Arşiv</h2>
-        <span>04 PROJE · TIKLA &amp; İNCELE</span>
-      </div>
-
-      <div class="proj-list" role="tablist" aria-label="Mimari proje arşivi">
-        <button type="button" class="proj-row is-active" data-project="tarabya">
-          <span class="proj-no">01</span>
-          <span class="proj-name">Tarabya Traverten Konut</span>
-          <span class="proj-meta">310 m² · Konut</span>
-        </button>
-        <button type="button" class="proj-row" data-project="levent">
-          <span class="proj-no">02</span>
-          <span class="proj-name">Levent Yatırım Ofisi</span>
-          <span class="proj-meta">540 m² · Ofis</span>
-        </button>
-        <button type="button" class="proj-row" data-project="bodrum">
-          <span class="proj-no">03</span>
-          <span class="proj-name">Bodrum Kireçtaşı Villa</span>
-          <span class="proj-meta">420 m² · Villa</span>
-        </button>
-        <button type="button" class="proj-row" data-project="nisantasi">
-          <span class="proj-no">04</span>
-          <span class="proj-name">Nişantaşı Sanat Galerisi</span>
-          <span class="proj-meta">260 m² · Ticari</span>
-        </button>
-      </div>
-
-      <article class="proj-sheet" aria-live="polite">
-        <span class="proj-sheet-kicker" id="sheet-kicker"></span>
-        <h3 id="sheet-title"></h3>
-        <p id="sheet-desc"></p>
-        <div class="sheet-specs">
-          <div><span>Alan</span><strong id="sheet-area"></strong></div>
-          <div><span>Teslim Süresi</span><strong id="sheet-time"></strong></div>
-          <div><span>Kapsam</span><strong id="sheet-scope"></strong></div>
-        </div>
-        <div>
-          <button type="button" class="btn-sharp" id="sheet-cta">Benzer Proje İçin Keşif Al →</button>
-        </div>
-      </article>
     </div>
   </div>
 </section>
-
-<section class="phase-sec" id="surec">
-  <div class="wrap">
-    <p class="index-tag">Mimari Disiplin</p>
-    <h2 style="font:500 clamp(2rem,3.6vw,3.1rem)/1.05 'Jost',sans-serif;text-transform:uppercase;letter-spacing:-.01em">Sürpriz maliyet yok. 4 net faz.</h2>
-
-    <div class="phase-grid">
-      <article class="phase-cell">
-        <span class="phase-num">FAZ 01 · HAFTA 1</span>
-        <h3>Keşif &amp; Ön Bütçe</h3>
-        <p>Mekân rölevesi, ışık analizi ve ilk görüşmede şeffaf m² bütçe bandının belirlenmesi.</p>
-      </article>
-      <article class="phase-cell">
-        <span class="phase-num">FAZ 02 · HAFTA 2–4</span>
-        <h3>3D Konsept &amp; Malzeme</h3>
-        <p>Gerçek taş, ahşap ve tekstil numune kutusuyla birlikte fotorealistik 3D görsellerin onayı.</p>
-      </article>
-      <article class="phase-cell">
-        <span class="phase-num">FAZ 03 · HAFTA 5</span>
-        <h3>Sabit Bütçe &amp; Takvim</h3>
-        <p>Tüm uygulama, aydınlatma ve özel mobilya kalemlerini kilitleyen sabit sözleşme takvimi.</p>
-      </article>
-      <article class="phase-cell">
-        <span class="phase-num">FAZ 04 · HAFTA 6–14</span>
-        <h3>Anahtar Teslim</h3>
-        <p>Haftalık şantiye fotoğraf raporları ve tek elden kalite kontrol ile eksiksiz anahtar teslimi.</p>
-      </article>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span class="foot-mark">Vela Studio</span>
-    <span>Nispetiye Cad. Etiler, İstanbul · Türkiye &amp; Avrupa Uzaktan 3D Proje Desteği</span>
-    <span>+90 212 555 24 08</span>
+  <div class="wrap foot">
+    <span class="mark">Vela<i>/</i>Studio</span>
+    <span>Nispetiye Cad. Etiler, İstanbul · Türkiye &amp; Avrupa uzaktan 3D proje desteği</span>
+    <a href="tel:+902125552408">+90 212 555 24 08</a>
   </div>
 </footer>
 
-<script defer src="/demos/ic-mimarlik/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<script defer src="/demos/ic-mimarlik/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

@@ -4,248 +4,414 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Mera — Karaköy’de odun ateşinde pişen modern Anadolu şef mutfağı. Bu akşam masa, altı aşamalı tadım menüsü ve 8–16 kişilik özel oda.">
 <title>Mera — Odun Ateşi &amp; Modern Anadolu Şef Mutfağı | Karaköy</title>
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="/demos/fonts.css">
 <link rel="stylesheet" href="/demos/demo-console.css">
-<style>
-  :root {
-    --char: #11100E;
-    --paper: #191714;
-    --cream: #F3ECE1;
-    --copper: #C96A3B;
-    --copper2: #E79266;
-    --muted: #B4A89B;
-    --line: rgba(243, 236, 225, 0.16);
-    --dc-bg: #1A1713;
-    --dc-surface: #13110E;
-    --dc-accent: #C96A3B;
-    --dc-accent-ink: #FFF7F0;
-    --dc-text: #F4EDE3;
-    --dc-muted: #B9ADA0;
-    --dc-border: rgba(201, 106, 59, 0.36);
-    --dc-bar-bg: rgba(25, 23, 20, 0.94);
-    --dc-bar-text: #F3ECE1;
-    --dc-bar-muted: #B6A99C;
-    --dc-bar-border: rgba(201, 106, 59, 0.42);
-    --dc-bar-align: center;
-    --dc-dock-bg: rgba(17, 16, 14, 0.95);
-    --dc-dock-border: rgba(201, 106, 59, 0.48);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth; scroll-padding-top: 100px }
-  body { background: var(--char); color: var(--cream); font: 16px/1.65 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
-  a { color: inherit; text-decoration: none }
-  .wrap { max-width: 960px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 36px) }
-
-  /* Centered Michelin Engraved Masthead */
-  header.crest-head { text-align: center; padding: 24px 0 20px; border-bottom: 1px solid var(--line) }
-  .crest-sub { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--copper2); margin-bottom: 8px }
-  .crest-title { font: 500 clamp(2rem, 4.2vw, 3rem)/1 "Playfair Display", Georgia, serif; letter-spacing: .28em; text-transform: uppercase }
-  .crest-nav { margin-top: 14px; display: flex; justify-content: center; gap: 28px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted) }
-  .crest-nav a:hover { color: var(--copper2) }
-
-  /* Framed Candlelight Hero + Live Tonight Table Slots */
-  .hero { padding: 24px 0 46px; text-align: center }
-  .frame-outer {
-    padding: 8px; border: 1px solid rgba(201, 106, 59, 0.36); border-radius: 6px;
-    background: var(--paper);
-  }
-  .frame-inner { position: relative; aspect-ratio: 16 / 6.8; overflow: hidden; border-radius: 3px }
-  .frame-inner img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.84) }
-  .frame-caption {
-    position: absolute; inset: auto 0 0; padding: 34px 24px 24px;
-    background: linear-gradient(180deg, transparent, rgba(14,12,10,.92));
-  }
-  .frame-caption h1 { font: 400 italic clamp(1.85rem, 3.8vw, 3.1rem)/1.12 "Playfair Display", Georgia, serif }
-
-  /* Interactive Tonight's Available Table Slots */
-  .tonight-bar {
-    margin-top: 18px; padding: 18px 22px; border-radius: 10px;
-    background: var(--paper); border: 1px solid var(--line);
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .tonight-label { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--copper2) }
-  .slot-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px }
-  .slot-pill {
-    padding: 10px 18px; border-radius: 99px; border: 1px solid rgba(201, 106, 59, 0.45);
-    background: rgba(201, 106, 59, 0.1); color: var(--cream); font: 600 .88rem/1 Inter, sans-serif;
-    cursor: pointer; transition: all .16s;
-  }
-  .slot-pill:hover { background: var(--copper); border-color: var(--copper); color: #fff; transform: translateY(-1px) }
-  .slot-pill small { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); margin-top: 3px }
-  .slot-pill:hover small { color: #ffe7d9 }
-
-  /* Authentic Michelin Printed Dotted-Leader Menu */
-  .print-menu {
-    margin: 24px 0 56px; padding: clamp(28px, 5vw, 56px);
-    background: var(--paper); border: 1px double rgba(201, 106, 59, 0.38); border-radius: 6px;
-  }
-  .menu-head { text-align: center; margin-bottom: 28px }
-  .menu-head h2 { font: 500 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 "Playfair Display", Georgia, serif }
-  .diet-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px }
-  .d-btn {
-    padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent;
-    color: var(--muted); font: 600 .78rem/1 Inter, sans-serif; cursor: pointer;
-  }
-  .d-btn.is-active { background: var(--copper); border-color: var(--copper); color: #fff }
-
-  .course-title {
-    margin: 30px 0 14px; text-align: center; font: 600 .76rem/1 Inter, sans-serif;
-    letter-spacing: .24em; text-transform: uppercase; color: var(--copper2);
-  }
-  .menu-item { padding: 14px 0; border-bottom: 1px dotted rgba(243, 236, 225, 0.2) }
-  .menu-item[hidden] { display: none !important }
-  .mi-line { display: flex; align-items: baseline; gap: 10px }
-  .mi-name { font: 500 1.2rem/1.25 "Playfair Display", serif; color: var(--cream) }
-  .mi-dots { flex: 1; border-bottom: 1px dotted rgba(243, 236, 225, 0.25) }
-  .mi-price { font: 500 1.12rem/1 "Playfair Display", serif; color: var(--copper2) }
-  .mi-desc { font-size: .88rem; color: var(--muted); margin-top: 5px }
-  .mi-badge { font-size: .7rem; color: var(--copper2); letter-spacing: .08em; text-transform: uppercase; margin-left: 8px }
-
-  .sommelier-box { text-align: center; padding: 28px 0 64px }
-  .sommelier-box h2 { font: 400 italic 1.8rem/1.2 "Playfair Display", serif; margin-bottom: 10px }
-  .sommelier-sub { font-size: .92rem; color: var(--muted); max-width: 50ch; margin: 0 auto 24px }
-  .sommelier-prompts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 720px;
-    margin-inline: auto;
-  }
-  .s-prompt {
-    padding: 16px 18px;
-    border-radius: 6px;
-    border: 1px solid rgba(201, 106, 59, 0.32);
-    background: var(--paper);
-    color: var(--cream);
-    font: italic 400 1.05rem/1.3 "Playfair Display", Georgia, serif;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    transition: border-color .16s, background .16s;
-  }
-  .s-prompt span { font: 600 .78rem/1 Inter, sans-serif; color: var(--copper2); font-style: normal }
-  .s-prompt:hover { border-color: var(--copper2); background: rgba(201, 106, 59, 0.12) }
-
-  footer { padding: 34px 0 112px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); text-align: center }
-  footer p + p { margin-top: 8px }
-
-  @media (max-width: 640px) {
-    .crest-nav { gap: 14px; flex-wrap: wrap }
-    .mi-dots { display: none }
-    .mi-line { justify-content: space-between }
-    .sommelier-prompts { grid-template-columns: 1fr }
-  }
-</style>
+<link rel="stylesheet" href="/demos/restoran/style.css?v=3">
 </head>
 <body>
-<header class="crest-head" id="top">
-  <div class="wrap">
-    <p class="crest-sub">Karaköy · İstanbul · Salı–Pazar 18:00–00:00</p>
-    <div class="crest-title">M E R A</div>
-    <nav class="crest-nav">
-      <a href="#masalar">Bu Akşamki Masalar</a>
-      <a href="#menu">Tadım &amp; Menü</a>
-      <a href="#sommelier">Menü Asistanı</a>
+
+<header class="site-head" id="top">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="Mera — başa dön">MERA</a>
+    <nav class="nav" id="nav" aria-label="Ana gezinme">
+      <a href="#masalar" data-sec="masalar">Bu akşam</a>
+      <a href="#tadim" data-sec="tadim">Tadım menüsü</a>
+      <a href="#menu" data-sec="menu">Menü</a>
+      <a href="#ozel" data-sec="ozel">Özel oda</a>
+      <a href="#mahzen" data-sec="mahzen">Mahzen</a>
+      <a href="#sef" data-sec="sef">Şef</a>
     </nav>
+    <div class="head-cta">
+      <button type="button" class="btn btn-line btn-sm" data-open-booking="Akşam Masa Rezervasyonu">Rezervasyon</button>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Gezinme menüsünü aç"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="frame-outer">
-      <div class="frame-inner">
-        <img src="/demos/assets/restoran.jpg" alt="Mera Karaköy mum ışığı akşam servisi">
-        <div class="frame-caption">
-          <h1>Meşe ateşinde pişen mevsimsel Anadolu sofrası.</h1>
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <img class="hero-img" src="/demos/assets/restoran-hearth.jpg" width="1600" height="900" fetchpriority="high" alt="Mera’nın açık mutfağında meşe odunuyla yanan ocak ve tavayı çeviren şef">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Karaköy · İstanbul · 2016’dan beri</p>
+      <h1 id="h1">Meşe ateşinde <em>Anadolu sofrası</em></h1>
+      <p class="hero-lead">Tek bir ocak, otuz yerel üretici ve her akşam yalnızca kırk kişilik bir salon.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#masalar">Bu akşam masa bul</a>
+        <a class="btn btn-ghost" href="#tadim">Tadım menüsünü keşfet <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Adres</dt><dd>Kemankeş Cad. No: 18, Karaköy</dd></div>
+      <div><dt>Saatler</dt><dd>Salı – Pazar · 18.00 – 00.00</dd></div>
+      <div><dt>Mutfak</dt><dd>Odun ateşi · Mevsim · Şef tezgâhı</dd></div>
+    </dl>
+  </section>
+
+  <!-- BU AKŞAM: LIVE TABLE PICKER -->
+  <section class="sec tonight" id="masalar" aria-labelledby="t-h">
+    <div class="container tonight-grid">
+      <div class="tonight-side rv">
+        <p class="eyebrow">Bu akşam</p>
+        <h2 id="t-h">Masanız <em>hazır mı?</em></h2>
+        <p class="live"><span class="live-dot" aria-hidden="true"></span><span id="tonight-date">Canlı müsaitlik</span></p>
+        <div class="party" data-party>
+          <span class="party-label" id="party-lbl">Kişi sayısı</span>
+          <div class="stepper" role="group" aria-labelledby="party-lbl">
+            <button type="button" class="step" data-d="-1" aria-label="Bir kişi azalt">−</button>
+            <output class="step-val" aria-live="polite">2</output>
+            <button type="button" class="step" data-d="1" aria-label="Bir kişi artır">+</button>
+          </div>
+        </div>
+        <p class="note" id="party-note"></p>
+      </div>
+      <div class="tonight-main rv">
+        <div class="slot-grid" id="slot-grid" role="group" aria-label="Saat ve masa seçimi"></div>
+        <p class="slot-status" id="slot-status" role="status"></p>
+        <p class="note">Bir saate dokunun; masa talebiniz notunuzla birlikte hazır gelir. Örnek müsaitlik verisidir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TADIM MENÜSÜ -->
+  <section class="sec tasting" id="tadim" aria-labelledby="ta-h">
+    <div class="container">
+      <div class="sec-head rv">
+        <p class="eyebrow">Şefin tadım menüsü</p>
+        <h2 id="ta-h">Altı aşama, <em>tek bir ateş</em></h2>
+        <p class="lead">Akşamın ritmini mutfak belirler. Her aşamayı gezin, isterseniz yerli şarap eşleşmesini ekleyin; toplam anında hesaplanır.</p>
+      </div>
+      <div class="tasting-grid">
+        <div class="tasting-photo rv">
+          <div class="tp-stack" id="tp-stack">
+            <img src="/demos/assets/restoran-amuse.jpg" width="825" height="1100" loading="lazy" alt="Ateşte ısıtılmış ekmek ve isli tereyağı" class="on">
+            <img src="/demos/assets/restoran-crudo.jpg" width="825" height="1100" loading="lazy" alt="Fermente turunçlu Ege levreği crudo">
+            <img src="/demos/assets/restoran-ahtapot.jpg" width="825" height="1100" loading="lazy" alt="Kömürde ahtapot ve fava">
+            <img src="/demos/assets/restoran-karnabahar.jpg" width="825" height="1100" loading="lazy" alt="Odun fırınında karnabahar, tahin kreması ve nar">
+            <img src="/demos/assets/restoran-kuzu.jpg" width="825" height="1100" loading="lazy" alt="14 saat pişmiş kuzu incik">
+            <img src="/demos/assets/restoran-sutlac.jpg" width="825" height="1100" loading="lazy" alt="Fındıklı yanık sütlaç ve mandalina sorbe">
+          </div>
+          <div class="tp-count" aria-hidden="true"><b id="tp-n">01</b><span>/ 06</span></div>
+        </div>
+        <div class="tasting-body rv">
+          <div class="course-tabs" id="course-tabs" role="tablist" aria-label="Tadım menüsü aşamaları"></div>
+          <div class="course-panel" id="course-panel" role="tabpanel" aria-live="polite"></div>
+          <div class="course-nav">
+            <button type="button" class="btn btn-line btn-sm" id="c-prev">← Önceki</button>
+            <button type="button" class="btn btn-line btn-sm" id="c-next">Sonraki →</button>
+          </div>
+
+          <div class="price-card">
+            <div class="price-row">
+              <div class="party" data-party>
+                <span class="party-label" id="party-lbl2">Kişi sayısı</span>
+                <div class="stepper" role="group" aria-labelledby="party-lbl2">
+                  <button type="button" class="step" data-d="-1" aria-label="Bir kişi azalt">−</button>
+                  <output class="step-val" aria-live="polite">2</output>
+                  <button type="button" class="step" data-d="1" aria-label="Bir kişi artır">+</button>
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="wine-toggle">
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-txt"><b>Şarap eşleşmesi</b><small>4 kadeh yerli butik bağ · +₺1.450 kişi başı</small></span>
+              </label>
+            </div>
+            <div class="price-total" role="status">
+              <div><span class="pt-label">Toplam</span><strong class="pt-amount" id="pt-amount">₺5.700</strong></div>
+              <p class="pt-break" id="pt-break">₺2.850 × 2 kişi</p>
+            </div>
+            <button type="button" class="btn btn-solid btn-block" id="tasting-book">Tadım menüsü için masa iste</button>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="tonight-bar" id="masalar">
-      <span class="tonight-label">Bu Akşam Anında Ayırtabileceğiniz Masalar</span>
-      <div class="slot-pills">
-        <button type="button" class="slot-pill" data-slot="19:00">19:00<small>Ana Salon</small></button>
-        <button type="button" class="slot-pill" data-slot="19:30">19:30<small>Ana Salon</small></button>
-        <button type="button" class="slot-pill" data-slot="20:00">20:00<small>Şef Tezgâhı</small></button>
-        <button type="button" class="slot-pill" data-slot="21:00">21:00<small>Ana Salon</small></button>
-        <button type="button" class="slot-pill" data-slot="21:30">21:30<small>Teras</small></button>
+  <!-- ŞEF TEZGÂHI -->
+  <section class="band counter" aria-labelledby="c-h">
+    <div class="container band-grid">
+      <div class="band-txt rv">
+        <p class="eyebrow">Şef tezgâhı</p>
+        <h2 id="c-h">Ocağın <em>karşısında</em>, altı koltuk</h2>
+        <p class="lead">Tabağı yapan ellere iki adım mesafedeki tek sıra tezgâh. Her akşam 20.00 seansında şef, aşamaları sizinle birlikte anlatır.</p>
+        <ul class="ticks">
+          <li>Yalnızca tadım menüsü ile servis edilir</li>
+          <li>Seans süresi yaklaşık 2,5 saat</li>
+          <li>Tezgâh rezervasyonu 1–4 kişiliktir</li>
+        </ul>
+        <button type="button" class="btn btn-line" id="counter-book">20.00 tezgâhı için talep oluştur</button>
+      </div>
+      <figure class="band-fig rv">
+        <img src="/demos/assets/restoran-counter.jpg" width="1400" height="933" loading="lazy" alt="Şef tezgâhında küçük bir tabağı cımbızla hazırlayan şefin elleri">
+      </figure>
+    </div>
+  </section>
+
+  <!-- A LA CARTE MENU -->
+  <section class="sec paper" id="menu" aria-labelledby="m-h">
+    <div class="container">
+      <div class="sec-head center rv">
+        <p class="eyebrow">Mevsimin seçkisi</p>
+        <h2 id="m-h">Akşam menüsü</h2>
+        <p class="note">Fiyatlar örnektir. Alerjiniz varsa içerikleri restoranla teyit edin. Tadım menüsü için <a href="#tadim" class="ulink">yukarıya</a> bakın.</p>
+        <div class="diet-filters" role="group" aria-label="Menü filtresi">
+          <button type="button" class="d-btn" aria-pressed="true" data-diet="all">Tümü</button>
+          <button type="button" class="d-btn" aria-pressed="false" data-diet="gf">Glütensiz</button>
+          <button type="button" class="d-btn" aria-pressed="false" data-diet="vegan">Vegan</button>
+          <button type="button" class="d-btn" aria-pressed="false" data-diet="veg">Vejetaryen</button>
+          <button type="button" class="d-btn" aria-pressed="false" data-diet="sig">Şefin seçimi</button>
+        </div>
+        <p class="note" role="status" id="menu-count"></p>
+      </div>
+
+      <div class="menu-layout">
+        <aside class="menu-aside rv" aria-label="Tabak fotoğrafı">
+          <div class="ma-frame" id="ma-frame">
+            <img src="/demos/assets/restoran-kuzu.jpg" width="825" height="1100" loading="lazy" alt="14 saat pişmiş kuzu incik" data-k="kuzu" class="on">
+            <img src="/demos/assets/restoran-crudo.jpg" width="825" height="1100" loading="lazy" alt="Ege levreği crudo" data-k="crudo">
+            <img src="/demos/assets/restoran-ahtapot.jpg" width="825" height="1100" loading="lazy" alt="Kömürde ahtapot ve fava" data-k="ahtapot">
+            <img src="/demos/assets/restoran-karnabahar.jpg" width="825" height="1100" loading="lazy" alt="Odun fırınında karnabahar" data-k="karnabahar">
+            <img src="/demos/assets/restoran-sutlac.jpg" width="825" height="1100" loading="lazy" alt="Fındıklı yanık sütlaç" data-k="sutlac">
+            <img src="/demos/assets/restoran-amuse.jpg" width="825" height="1100" loading="lazy" alt="Ateşte ekmek ve isli tereyağı" data-k="amuse">
+          </div>
+          <p class="ma-cap" id="ma-cap" aria-hidden="true">14 saat pişmiş kuzu incik</p>
+        </aside>
+
+        <div class="menu-list rv">
+          <section class="course">
+            <h3 class="course-title">Başlangıçlar</h3>
+            <div class="menu-item" data-tags="veg" data-img="amuse" data-cap="Ateşte ekmek &amp; isli tereyağı">
+              <img class="mi-thumb" src="/demos/assets/restoran-amuse.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Ateşte ekmek &amp; isli tereyağı <span class="mi-badge">Vejetaryen</span></span><span class="mi-dots"></span><span class="mi-price">₺260</span></div>
+                <p class="mi-desc">Ekşi mayalı köy ekmeği, kül altında olgunlaşmış tereyağı ve Ayvalık zeytinyağı.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="gf sig" data-img="crudo" data-cap="Ege levreği crudo">
+              <img class="mi-thumb" src="/demos/assets/restoran-crudo.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Ege levreği crudo <span class="mi-badge">Glütensiz · Şefin seçimi</span></span><span class="mi-dots"></span><span class="mi-price">₺680</span></div>
+                <p class="mi-desc">Fermente turunç suyu, taze rezene, soğuk sıkım Ayvalık zeytinyağı ve deniz tuzu.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="veg gf">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">İsli yoğurtlu köz sebzeler <span class="mi-badge">Vejetaryen · Glütensiz seçenek</span></span><span class="mi-dots"></span><span class="mi-price">₺490</span></div>
+                <p class="mi-desc">Karamelize yer elması ve dağ kekiği yağı. Kıtırı glütensiz isteyebilirsiniz.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="vegan veg gf">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Mevsim yeşillikleri ve nar ekşisi <span class="mi-badge">Vegan · Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺420</span></div>
+                <p class="mi-desc">Bahçeden gelen otlar, közlenmiş ceviz, kırmızı soğan ve taze nane.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="course">
+            <h3 class="course-title">Meşe ateşinden</h3>
+            <div class="menu-item" data-tags="gf sig" data-img="kuzu" data-cap="14 saat pişmiş kuzu incik">
+              <img class="mi-thumb" src="/demos/assets/restoran-kuzu.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">14 saat pişmiş kuzu incik <span class="mi-badge">Glütensiz · Şefin seçimi</span></span><span class="mi-dots"></span><span class="mi-price">₺1.290</span></div>
+                <p class="mi-desc">Karamelize arpacık soğan, isli kereviz püresi ve nar ekşisi sosu.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="gf" data-img="ahtapot" data-cap="Kömürde ahtapot ve fava">
+              <img class="mi-thumb" src="/demos/assets/restoran-ahtapot.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Kömürde ahtapot ve fava <span class="mi-badge">Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺1.180</span></div>
+                <p class="mi-desc">Izgara deniz börülcesi, kapari çiçeği ve sarımsaklı zeytinyağı emülsiyonu.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="vegan veg gf" data-img="karnabahar" data-cap="Odun fırınında karnabahar">
+              <img class="mi-thumb" src="/demos/assets/restoran-karnabahar.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Odun fırınında karnabahar <span class="mi-badge">Vegan · Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺740</span></div>
+                <p class="mi-desc">Kavrulmuş tahin kreması, çıtır nohut, sumak ve taze nar taneleri.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="vegan veg gf">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Kestane ve orman mantarı, köz pırasa <span class="mi-badge">Vegan · Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺860</span></div>
+                <p class="mi-desc">Közlenmiş pırasa, kestane kreması ve fermente arpa sosu.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="course">
+            <h3 class="course-title">Tatlı</h3>
+            <div class="menu-item" data-tags="gf sig veg" data-img="sutlac" data-cap="Giresun fındıklı yanık sütlaç">
+              <img class="mi-thumb" src="/demos/assets/restoran-sutlac.jpg" width="825" height="1100" loading="lazy" alt="">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Giresun fındıklı yanık sütlaç <span class="mi-badge">Vejetaryen · Glütensiz · Şefin seçimi</span></span><span class="mi-dots"></span><span class="mi-price">₺420</span></div>
+                <p class="mi-desc">Fırınlanmış üst yüzey, kavrulmuş fındık pralin ve mandalina sorbe.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="vegan veg gf">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Köz kabak, tahin dondurma <span class="mi-badge">Vegan · Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺390</span></div>
+                <p class="mi-desc">Ateşte karamelize kabak, susam krokanı ve hurma pekmezi.</p>
+              </div>
+            </div>
+            <div class="menu-item" data-tags="veg gf">
+              <div class="mi-body">
+                <div class="mi-line"><span class="mi-name">Bitter çikolata, zeytinyağı, deniz tuzu <span class="mi-badge">Vejetaryen · Glütensiz</span></span><span class="mi-dots"></span><span class="mi-price">₺380</span></div>
+                <p class="mi-desc">Yoğun çikolata kreması, Ayvalık zeytinyağı ve çıtır tuz.</p>
+              </div>
+            </div>
+          </section>
+
+          <p class="menu-empty" id="menu-empty" hidden>Bu filtreye uyan tabak yok. Asistana sorabilirsiniz.</p>
+          <div class="menu-foot">
+            <button type="button" class="btn btn-ink" data-open-console="Alerjim var, menüden bana uygun tabakları önerir misin?">Alerjiye uygun tabak öner</button>
+            <a class="btn btn-ink-line" href="#masalar">Masa ve saat seç ↑</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="print-menu" id="menu">
-    <div class="menu-head">
-      <p class="crest-sub">Şefin Mevsimsel Seçkisi</p>
-      <h2>Akşam Menüsü</h2>
-      <div class="diet-filters" role="group" aria-label="Beslenme filtresi">
-        <button type="button" class="d-btn is-active" data-diet="all">Tümü</button>
-        <button type="button" class="d-btn" data-diet="gf">Glütensiz</button>
-        <button type="button" class="d-btn" data-diet="veg">Vegan / Vejetaryen</button>
-        <button type="button" class="d-btn" data-diet="sig">Şefin İmzası</button>
+  <!-- ÖZEL ODA -->
+  <section class="sec private" id="ozel" aria-labelledby="o-h">
+    <div class="container private-grid">
+      <figure class="private-fig rv">
+        <img src="/demos/assets/restoran-private.jpg" width="1400" height="933" loading="lazy" alt="Mera’nın ceviz masalı, mumlu ve taş kemerli özel yemek odası">
+        <figcaption>Taş Oda · 8–16 kişi</figcaption>
+      </figure>
+      <div class="private-body rv">
+        <p class="eyebrow">Özel yemek odası</p>
+        <h2 id="o-h">Sizin akşamınız, <em>kapalı kapılar ardında</em></h2>
+        <p class="lead">Ses yalıtımlı taş kemerli oda; kendi sommelier’niz, ayrı giriş ve akşama özel hazırlanan menü ile.</p>
+        <div class="planner">
+          <div class="pl-row">
+            <label for="pl-range" class="party-label">Davetli sayısı</label>
+            <output id="pl-out" class="pl-out">12 kişi</output>
+          </div>
+          <input type="range" id="pl-range" min="8" max="16" step="1" value="12" aria-describedby="pl-layout">
+          <div class="pl-scale" aria-hidden="true"><span>8</span><span>12</span><span>16</span></div>
+          <p class="pl-layout" id="pl-layout"></p>
+          <div class="chips" role="group" aria-label="Davet türü">
+            <button type="button" class="chip" aria-pressed="true" data-occ="İş yemeği">İş yemeği</button>
+            <button type="button" class="chip" aria-pressed="false" data-occ="Doğum günü">Doğum günü</button>
+            <button type="button" class="chip" aria-pressed="false" data-occ="Nişan / yıl dönümü">Nişan · yıl dönümü</button>
+            <button type="button" class="chip" aria-pressed="false" data-occ="Özel kutlama">Özel kutlama</button>
+          </div>
+          <div class="pl-total">
+            <span>Tadım menüsü ile yaklaşık</span>
+            <strong id="pl-total">₺34.200</strong>
+          </div>
+          <button type="button" class="btn btn-solid btn-block" id="pl-book">Özel oda için teklif iste</button>
+        </div>
       </div>
-    </div>
-
-    <p class="course-title">Başlangıçlar &amp; Soğuklar</p>
-    <div class="menu-item" data-tags="gf sig">
-      <div class="mi-line"><span class="mi-name">Ege Levrek Crudo <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺680</span></div>
-      <p class="mi-desc">Fermente turunç suyu, taze rezene, soğuk sıkım Ayvalık zeytinyağı ve deniz tuzu.</p>
-    </div>
-    <div class="menu-item" data-tags="veg gf">
-      <div class="mi-line"><span class="mi-name">İsli Yoğurt &amp; Közlenmiş Kök Sebzeler <span class="mi-badge">Vejetaryen</span></span><span class="mi-dots"></span><span class="mi-price">₺490</span></div>
-      <p class="mi-desc">Karamelize yer elması, dağ kekiği yağı ve isteğe bağlı glütensiz kıtır.</p>
-    </div>
-
-    <p class="course-title">Meşe Odunu Ateşinden</p>
-    <div class="menu-item" data-tags="gf sig">
-      <div class="mi-line"><span class="mi-name">14 Saat Meşe Ateşinde Kuzu İncik <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺1.290</span></div>
-      <p class="mi-desc">Karamelize arpacık soğan, isli kereviz püresi ve nar ekşisi sosu.</p>
-    </div>
-    <div class="menu-item" data-tags="gf">
-      <div class="mi-line"><span class="mi-name">Kömürde Ahtapot &amp; Bakla Fava <span class="mi-badge">GF</span></span><span class="mi-dots"></span><span class="mi-price">₺1.180</span></div>
-      <p class="mi-desc">Izgara deniz börülcesi, kapari çiçeği ve sarımsaklı zeytinyağı emülsiyonu.</p>
-    </div>
-    <div class="menu-item" data-tags="veg gf">
-      <div class="mi-line"><span class="mi-name">Odun Fırınında Karnabahar Steak <span class="mi-badge">Vegan · GF</span></span><span class="mi-dots"></span><span class="mi-price">₺740</span></div>
-      <p class="mi-desc">Kavrulmuş tahin kreması, çıtır nohut, sumak ve taze nar taneleri.</p>
-    </div>
-
-    <p class="course-title">Tatlı &amp; Tadım</p>
-    <div class="menu-item" data-tags="gf sig veg">
-      <div class="mi-line"><span class="mi-name">Yanık Bakır Sütlaç &amp; Giresun Fındık <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺420</span></div>
-      <p class="mi-desc">Fırınlanmış üst yüzey, kavrulmuş fındık pralin ve mandalina sorbe.</p>
-    </div>
-    <div class="menu-item" data-tags="sig">
-      <div class="mi-line"><span class="mi-name">6 Aşamalı Şefin Tadım Menüsü <span class="mi-badge">Kişi Başı</span></span><span class="mi-dots"></span><span class="mi-price">₺2.850</span></div>
-      <p class="mi-desc">İsteğe bağlı 4 kadeh yerli butik bağ şarap eşleşmesi (+₺1.450).</p>
     </div>
   </section>
 
-  <section class="sommelier-box" id="sommelier">
-    <p class="crest-sub">7/24 Sommelier &amp; Menü Rehberi</p>
-    <h2>Şef mutfağına dair merak ettikleriniz</h2>
-    <p class="sommelier-sub">Aşağıdaki konulardan birine dokunun veya ekranın altındaki konsoldan dilediğiniz soruyu doğrudan yazın.</p>
-    <div class="sommelier-prompts">
-      <button type="button" class="s-prompt" data-open-console="Glütensiz veya vegan tadım menüsü seçeneğiniz var mı?">“Glütensiz veya vegan tadım menüsü var mı?” <span>Sor →</span></button>
-      <button type="button" class="s-prompt" data-open-console="Tadım menüsü ve yerli şarap eşleşmesi hakkında bilgi verir misin?">“Kuzu incikle hangi yerli bağ şarabı eşleşir?” <span>Sor →</span></button>
-      <button type="button" class="s-prompt" data-open-console="10 kişilik özel akşam yemeği veya kutlama için ayrı alanınız var mı?">“10 kişilik özel yemek odası müsait mi?” <span>Sor →</span></button>
-      <button type="button" class="s-prompt" data-open-console="Bu akşam saat 20:00 civarı 2 kişilik masa müsait mi?">“Bu akşam 20:00 için masa durumu nedir?” <span>Sor →</span></button>
+  <!-- MAHZEN + SOMMELIER -->
+  <section class="cellar" id="mahzen" aria-labelledby="mz-h">
+    <img class="cellar-img" src="/demos/assets/restoran-cellar.jpg" width="1500" height="1000" loading="lazy" alt="Taş ve tuğla tonozlu, mum ışığında Mera şarap mahzeni">
+    <div class="cellar-shade" aria-hidden="true"></div>
+    <div class="container cellar-grid">
+      <div class="cellar-txt rv">
+        <p class="eyebrow">Mahzen &amp; sommelier</p>
+        <h2 id="mz-h">Bir kadeh, <em>bir hikâye</em></h2>
+        <p class="lead">Yüz kırk etiketin çoğu Anadolu’nun butik bağlarından. Sommelier’imiz tabağınıza göre değil, keyfinize göre önerir.</p>
+        <dl class="cellar-facts">
+          <div><dt>140</dt><dd>etiket</dd></div>
+          <div><dt>18</dt><dd>kadehte servis</dd></div>
+          <div><dt>12°</dt><dd>mahzen sıcaklığı</dd></div>
+        </dl>
+      </div>
+      <div class="cellar-ask rv" id="sommelier">
+        <p class="ask-label">Mera asistanına sorun</p>
+        <div class="sommelier-prompts">
+          <button type="button" class="s-prompt" data-open-console="Hangi tabaklar vegan veya glütensiz?"><span class="sp-q">Hangi tabaklar vegan veya glütensiz?</span><span class="sp-go">Sor →</span></button>
+          <button type="button" class="s-prompt" data-open-console="Tadım menüsüne şarap dahil mi?"><span class="sp-q">Tadım menüsüne şarap dahil mi?</span><span class="sp-go">Sor →</span></button>
+          <button type="button" class="s-prompt" data-open-console="10 kişilik grup için özel oda var mı?"><span class="sp-q">10 kişilik grup için özel oda var mı?</span><span class="sp-go">Sor →</span></button>
+          <button type="button" class="s-prompt" data-open-console="Masa talebi nasıl oluşturulur?"><span class="sp-q">Masa talebi nasıl oluşturulur?</span><span class="sp-go">Sor →</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ŞEF -->
+  <section class="sec chef" id="sef" aria-labelledby="s-h">
+    <div class="container chef-grid">
+      <div class="chef-figs rv">
+        <img class="chef-main" src="/demos/assets/restoran-chef.jpg" width="825" height="1100" loading="lazy" alt="Şef Aras Demirel, ocağın önünde kollarını kavuşturmuş">
+        <img class="chef-sub" src="/demos/assets/restoran.jpg" width="900" height="600" loading="lazy" alt="Mera’nın mum ışığında akşam salonu">
+      </div>
+      <div class="chef-body rv">
+        <p class="eyebrow">Şefin hikâyesi</p>
+        <h2 id="s-h">Ateşi <em>dinleyen</em> mutfak</h2>
+        <blockquote class="pull">“İyi yemek, malzemeye gösterilen sabırdır. Biz yalnızca ateşin hızını ayarlıyoruz.”<cite>Şef Aras Demirel</cite></blockquote>
+        <p>Aras Demirel, Ege’de balıkçı bir ailede büyüdü; on iki yıl Kopenhag ve Bask Bölgesi mutfaklarında pişirdikten sonra 2016’da Karaköy’e döndü. Mera’nın tek bir gazlı ocağı yok: her tabak meşe odunu, kömür veya kül altında pişer.</p>
+        <p>Menü her hafta, Ayvalık’tan Kars’a uzanan otuzdan fazla küçük üreticinin o günkü hasadına göre yeniden yazılır.</p>
+        <dl class="stats">
+          <div><dt>14 saat</dt><dd>yavaş pişen kuzu</dd></div>
+          <div><dt>30+</dt><dd>yerel üretici</dd></div>
+          <div><dt>1</dt><dd>ocak, 40 kişilik salon</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- BASIN -->
+  <section class="press" aria-labelledby="p-h">
+    <div class="container">
+      <p class="eyebrow center rv" id="p-h">Basında Mera</p>
+      <div class="press-grid">
+        <figure class="press-card rv">
+          <blockquote>“Karaköy’de ateşin bu kadar zarifçe kullanıldığı başka bir mutfak yok.”</blockquote>
+          <figcaption><b>Gastronomi Dergisi</b><span>Yılın Yeni Restoranları, 2023</span></figcaption>
+        </figure>
+        <figure class="press-card rv">
+          <blockquote>“Kuzu incik, şehirdeki en sabırlı yemek. Sütlaç ise unutulmaz.”</blockquote>
+          <figcaption><b>Sofra Yıllığı</b><span>İstanbul Rehberi, 2024</span></figcaption>
+        </figure>
+        <figure class="press-card rv">
+          <blockquote>“Şef tezgâhı, gerçekten rezervasyon yapmaya değer az sayıdaki koltuktan biri.”</blockquote>
+          <figcaption><b>Lezzet Defteri</b><span>Akşam Yemeği Seçkisi</span></figcaption>
+        </figure>
+      </div>
+      <p class="press-note rv">Alıntılar örnek içeriktir.</p>
+    </div>
+  </section>
+
+  <!-- ZİYARET / CTA -->
+  <section class="visit" id="ziyaret" aria-labelledby="v-h">
+    <img class="visit-img" src="/demos/assets/restoran.jpg" width="900" height="600" loading="lazy" alt="">
+    <div class="visit-shade" aria-hidden="true"></div>
+    <div class="container visit-in rv">
+      <p class="eyebrow center">Ziyaret</p>
+      <h2 id="v-h">Bu akşam <em>sofrada</em> yerinizi ayırın</h2>
+      <div class="visit-cards">
+        <div><h3>Adres</h3><p>Kemankeş Cad. No: 18<br>Karaköy, İstanbul</p></div>
+        <div><h3>Saatler</h3><p>Salı – Pazar<br>18.00 – 00.00 · Pazartesi kapalı</p></div>
+        <div><h3>Ulaşım</h3><p>Tünel ve Karaköy iskelesi 3 dk. Kapıda vale hizmeti.</p></div>
+      </div>
+      <div class="hero-actions center">
+        <button type="button" class="btn btn-solid" data-open-booking="Akşam Masa Rezervasyonu">Masa talebi oluştur</button>
+        <button type="button" class="btn btn-ghost" data-open-console="Bu akşam için uygun masa var mı?">Asistana sor <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>Kemankeş Cad. No: 18, Karaköy · Vale Hizmeti · 8–16 Kişilik Özel Yemek Odası</p>
-    <p><a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a></p>
+<footer class="foot">
+  <div class="container foot-in">
+    <a class="brand" href="#top">MERA</a>
+    <p>Kemankeş Cad. No: 18, Karaköy · Salı – Pazar 18.00 – 00.00</p>
+    <p class="foot-links"><a href="/demos/">← Tüm demolar</a></p>
   </div>
 </footer>
 
-<script defer src="/demos/restoran/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<script defer src="/demos/restoran/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

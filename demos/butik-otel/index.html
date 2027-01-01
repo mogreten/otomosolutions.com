@@ -4,661 +4,570 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Casa Solis Urla — Taş Süitler &amp; Bağ Oteli · Otomo Smart Web Demo</title>
-<meta name="description" content="Urla bağ yolu üzerinde 14 süitlik taş butik otel. Komisyonsuz doğrudan rezervasyon hesaplayıcı ve dahili 7/24 misafir asistanı.">
+<meta name="description" content="Urla Bağ Yolu’nda butik taş otel demosu. Tarih seçin, süit müsaitliğini görün, doğrudan rezervasyon tasarrufunu hesaplayın.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="/demos/fonts.css">
 <link rel="stylesheet" href="/demos/demo-console.css">
-<style>
-  :root {
-    --stone: #FBF8F3;
-    --sand: #F2ECE1;
-    --azure: #1B3B5A;
-    --azure-deep: #11273D;
-    --olive: #5A6B4C;
-    --sun: #C69754;
-    --ink: #1C242B;
-    --muted: #5F696B;
-    --line: #E6DFD3;
-
-    /* Shared Smart Console Theme (Modal + Dock + Compact Limestone Bar) */
-    --dc-bg: #132A41;
-    --dc-surface: #0D1E30;
-    --dc-border: rgba(251, 248, 243, 0.16);
-    --dc-text: #FBF8F3;
-    --dc-muted: #B6C8D8;
-    --dc-accent: #1B3B5A;
-    --dc-accent-ink: #FFFFFF;
-    --dc-chip-bg: rgba(251, 248, 243, 0.08);
-    --dc-user-bg: #C69754;
-    --dc-user-ink: #122130;
-    --dc-ai-bg: rgba(251, 248, 243, 0.07);
-    /* Always-ready Sunlit White Limestone Floating Concierge Dock */
-    --dc-dock-bg: rgba(251, 248, 243, 0.96);
-    --dc-dock-border: rgba(27, 59, 90, 0.22);
-    --dc-dock-text: #1B3B5A;
-    --dc-dock-kbd-bg: rgba(27, 59, 90, 0.09);
-    --dc-dock-shadow: 0 22px 56px -14px rgba(17, 39, 61, 0.38);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth }
-  body { background: var(--stone); color: var(--ink); font: 16px/1.68 'DM Sans', Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
-  a { color: inherit; text-decoration: none }
-  .wrap { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 56px) }
-
-  /* Full-Bleed Sunlit Horizon Hero (92vh) */
-  .hero-horizon {
-    position: relative;
-    min-height: calc(92vh - 42px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    background: var(--azure-deep);
-    color: #fff;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 46%;
-    transform: scale(1.015);
-  }
-  .hero-veil {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(14, 30, 48, 0.56) 0%, rgba(14, 30, 48, 0.16) 42%, rgba(14, 30, 48, 0.72) 100%),
-      linear-gradient(90deg, rgba(14, 30, 48, 0.52) 0%, rgba(14, 30, 48, 0.1) 58%, transparent 100%);
-  }
-
-  /* Translucent Floating Resort Nav */
-  .resort-nav {
-    position: relative;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 26px 0 16px;
-    gap: 18px;
-  }
-  .brand {
-    font: 600 1.48rem/1 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: #fff;
-  }
-  .brand span {
-    display: block;
-    font: 500 .66rem/1 'DM Sans', sans-serif;
-    letter-spacing: .26em;
-    opacity: .84;
-    margin-top: 5px;
-  }
-  .nav-links { display: flex; gap: 28px; font-size: .9rem; color: rgba(255,255,255,.88) }
-  .nav-links a:hover { color: #fff }
-  .nav-btn {
-    padding: 10px 20px;
-    border-radius: 999px;
-    background: rgba(251, 248, 243, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.44);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    font: 600 .86rem/1 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: background .18s;
-  }
-  .nav-btn:hover { background: #fff; color: var(--azure) }
-
-  /* Top-Left Sunlit Editorial Statement */
-  .hero-copy {
-    position: relative;
-    z-index: 4;
-    padding: clamp(24px, 4vw, 48px) 0 16px;
-    max-width: 680px;
-  }
-  .sun-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(90, 107, 76, 0.85);
-    backdrop-filter: blur(8px);
-    color: #F7F5EE;
-    font: 600 .75rem/1 'DM Sans', sans-serif;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  h1 {
-    font: 500 clamp(2.8rem, 6.2vw, 5.1rem)/1.01 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: -.018em;
-    text-shadow: 0 10px 34px rgba(8, 20, 34, 0.35);
-  }
-  h1 em { font-style: italic; color: #F5E1BE }
-  .hero-lede {
-    margin-top: 16px;
-    max-width: 48ch;
-    color: rgba(251, 248, 243, 0.92);
-    font-size: 1.04rem;
-    text-shadow: 0 4px 18px rgba(8, 20, 34, 0.45);
-  }
-
-  /* Calm Sunlit Horizon Footer Strip (No Hero Search Box!) */
-  .hero-horizon-foot {
-    position: relative;
-    z-index: 4;
-    padding: 20px 0 84px;
-  }
-  .horizon-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-top: 18px;
-    border-top: 1px solid rgba(251, 248, 243, 0.24);
-    font-size: .84rem;
-    color: rgba(251, 248, 243, 0.9);
-  }
-  .horizon-links { display: flex; gap: 20px; flex-wrap: wrap }
-  .horizon-links a, .horizon-links button {
-    background: none; border: none; color: #F5E1BE; font: 600 .84rem/1 'DM Sans', sans-serif;
-    cursor: pointer; text-decoration: underline; text-underline-offset: 5px;
-  }
-  .horizon-links a:hover, .horizon-links button:hover { color: #fff }
-
-  /* Magazine Numbered Suite Spreads */
-  .sec { padding: clamp(72px, 8.5vw, 120px) 0 }
-  .sec-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding-bottom: 26px;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    font: 600 .76rem/1 'DM Sans', sans-serif;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--olive);
-    margin-bottom: 10px;
-  }
-  h2 {
-    font: 500 clamp(2.1rem, 4.2vw, 3.35rem)/1.07 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: -.015em;
-    color: var(--azure);
-  }
-  .sec-note { max-width: 40ch; color: var(--muted); font-size: .95rem }
-
-  .spread-list { display: grid; gap: 0 }
-  .spread {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1.15fr) minmax(0, .85fr) auto;
-    align-items: center;
-    gap: clamp(18px, 3vw, 40px);
-    padding: clamp(28px, 3.6vw, 44px) 0;
-    border-bottom: 1px solid var(--line);
-    transition: background .2s;
-  }
-  .spread-num {
-    font: 400 clamp(2.6rem, 4.6vw, 4.1rem)/1 'Cormorant Garamond', Georgia, serif;
-    color: rgba(27, 59, 90, 0.24);
-  }
-  .spread h3 {
-    font: 600 clamp(1.55rem, 2.4vw, 2.05rem)/1.12 'Cormorant Garamond', Georgia, serif;
-    color: var(--azure);
-  }
-  .spread-sub {
-    margin-top: 6px;
-    font-size: .93rem;
-    color: var(--muted);
-    max-width: 46ch;
-  }
-  .spread-specs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .spec-pill {
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--sand);
-    color: var(--azure);
-    font: 500 .8rem/1 'DM Sans', sans-serif;
-  }
-  .spread-rate {
-    text-align: right;
-    min-width: 170px;
-  }
-  .spread-rate strong {
-    display: block;
-    font: 600 1.65rem/1.1 'Cormorant Garamond', Georgia, serif;
-    color: var(--azure);
-  }
-  .spread-rate span { display: block; font-size: .78rem; color: var(--olive); font-weight: 600; margin-top: 3px }
-  .spread-act {
-    margin-top: 10px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--azure);
-    background: transparent;
-    color: var(--azure);
-    font: 600 .8rem/1 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: all .16s;
-  }
-  .spread-act:hover { background: var(--azure); color: #fff }
-
-  /* Signature Interactive Widget: Direct-Booking Savings Calculator */
-  .calc-sec {
-    padding: clamp(68px, 8vw, 112px) 0;
-    background: var(--sand);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .calc-box {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-    border-radius: 26px;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid var(--line);
-    box-shadow: 0 32px 72px -34px rgba(17, 39, 61, 0.25);
-  }
-  .calc-controls {
-    padding: clamp(28px, 4vw, 48px);
-    display: grid;
-    gap: 26px;
-  }
-  .calc-label {
-    font: 700 .74rem/1 'DM Sans', sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--olive);
-    margin-bottom: 12px;
-  }
-  .suite-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
-  .suite-tab {
-    padding: 14px 12px;
-    border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: var(--stone);
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all .16s;
-  }
-  .suite-tab strong { display: block; font-size: .92rem; color: var(--azure) }
-  .suite-tab span { display: block; font-size: .78rem; color: var(--muted); margin-top: 3px }
-  .suite-tab.is-active {
-    border-color: var(--azure);
-    background: #EEF3F8;
-    box-shadow: 0 8px 20px -12px rgba(27, 59, 90, 0.35);
-  }
-
-  .night-row { display: flex; flex-wrap: wrap; gap: 9px }
-  .night-btn {
-    padding: 11px 18px;
-    border-radius: 999px;
-    border: 1.5px solid var(--line);
-    background: #fff;
-    color: var(--ink);
-    font: 600 .88rem/1 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .night-btn.is-active { background: var(--azure); color: #fff; border-color: var(--azure) }
-
-  .transfer-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--stone);
-    border: 1px solid var(--line);
-    cursor: pointer;
-  }
-  .transfer-toggle input { width: 18px; height: 18px; accent-color: var(--azure); cursor: pointer }
-  .transfer-toggle strong { display: block; font-size: .92rem; color: var(--azure) }
-  .transfer-toggle span { font-size: .8rem; color: var(--muted) }
-
-  .calc-summary {
-    background: linear-gradient(165deg, var(--azure) 0%, var(--azure-deep) 100%);
-    color: #FBF8F3;
-    padding: clamp(28px, 4vw, 46px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 22px;
-  }
-  .save-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(198, 151, 84, 0.2);
-    border: 1px solid rgba(198, 151, 84, 0.55);
-    color: #F6DFB7;
-    font: 600 .78rem/1 'DM Sans', sans-serif;
-    align-self: flex-start;
-  }
-  .calc-selected {
-    font: 500 1.65rem/1.15 'Cormorant Garamond', Georgia, serif;
-    color: #fff;
-  }
-  .price-compare {
-    display: grid;
-    gap: 8px;
-    padding: 18px 0;
-    border-top: 1px solid rgba(255,255,255,.14);
-    border-bottom: 1px solid rgba(255,255,255,.14);
-  }
-  .ota-line {
-    display: flex;
-    justify-content: space-between;
-    font-size: .88rem;
-    color: #B4C8DC;
-  }
-  .ota-line s { opacity: .8 }
-  .direct-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-top: 4px;
-  }
-  .direct-line span { font-size: .92rem; color: #F5E1BE; font-weight: 600 }
-  .direct-line strong {
-    font: 600 clamp(2.1rem, 3.6vw, 2.85rem)/1 'Cormorant Garamond', Georgia, serif;
-    color: #fff;
-  }
-  .perks-list { list-style: none; display: grid; gap: 7px; font-size: .86rem; color: #D8E5F0 }
-  .perks-list li::before { content: '✦ '; color: var(--sun) }
-  .calc-cta {
-    width: 100%;
-    padding: 14px 18px;
-    border-radius: 999px;
-    border: none;
-    background: var(--sun);
-    color: #112131;
-    font: 700 .93rem/1 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: filter .16s, transform .16s;
-  }
-  .calc-cta:hover { filter: brightness(1.06); transform: translateY(-1px) }
-
-  /* Urla Experiences Strip */
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 42px;
-  }
-  .exp-item {
-    padding-top: 22px;
-    border-top: 2px solid var(--azure);
-  }
-  .exp-item span {
-    font: 700 .72rem/1 'DM Sans', sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--olive);
-  }
-  .exp-item h3 {
-    margin-top: 10px;
-    font: 600 1.48rem/1.18 'Cormorant Garamond', Georgia, serif;
-    color: var(--azure);
-  }
-  .exp-item p { margin-top: 8px; font-size: .92rem; color: var(--muted) }
-
-  footer {
-    background: var(--azure-deep);
-    color: #BFD0E0;
-    padding: 46px 0 88px;
-  }
-  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: .88rem }
-  .foot-brand { font: 600 1.25rem/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .1em; text-transform: uppercase; color: #fff }
-
-  @media (max-width: 960px) {
-    .nav-links { display: none }
-    .spread { grid-template-columns: 1fr; gap: 14px }
-    .spread-num { font-size: 2rem }
-    .spread-rate { text-align: left }
-    .calc-box { grid-template-columns: 1fr }
-    .suite-tabs { grid-template-columns: 1fr }
-    .exp-grid { grid-template-columns: 1fr }
-  }
-</style>
+<link rel="stylesheet" href="/demos/butik-otel/style.css?v=3">
 </head>
 <body>
 
-<section class="hero-horizon">
-  <img class="hero-bg" src="/demos/assets/butik-otel.jpg" alt="Casa Solis Urla sonsuzluk havuzu ve Ege zeytinlikleri">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-pool" viewBox="0 0 24 24"><path d="M8 14V6a2.5 2.5 0 0 1 5 0M15 14V6a2.5 2.5 0 0 1 5 0M8 9.5h7M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 22c2 0 2-1.5 4-1.5S8 22 10 22s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></symbol>
+    <symbol id="i-spa" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-6a7 7 0 0 1 14 0v6M12 4V2M12 8.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3.5v2.5M10 3.5v2.5M13 3.5v2.5M3 21h14"/></symbol>
+    <symbol id="i-grape" viewBox="0 0 24 24"><circle cx="9" cy="10" r="2.2"/><circle cx="15" cy="10" r="2.2"/><circle cx="12" cy="14" r="2.2"/><circle cx="12" cy="19.4" r="1.6"/><path d="M12 3c0 2 1 3.2 3.5 3.2M12 3v4"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 15l1.8-6a2 2 0 0 1 1.9-1.4h10.6a2 2 0 0 1 1.9 1.4L21 15v3.5H3zM3 15h18M7 18.5V20M17 18.5V20"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></symbol>
+    <symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v7"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r=".8"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="11" r="1.7"/><circle cx="9.5" cy="6.5" r="1.7"/><circle cx="14.5" cy="6.5" r="1.7"/><circle cx="18.5" cy="11" r="1.7"/><path d="M7.5 18c0-3 2-5.2 4.5-5.2s4.5 2.2 4.5 5.2c0 2-2 2.2-4.5 1-2.5 1.2-4.5 1-4.5-1z"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7.5h3.6a3 3 0 0 1 0 6H9.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 5 5.2 5 10a5 5 0 0 1-10 0c0-2 1-3.4 2.2-4.4 0 2 .9 3 2 3 0-3-1-5 .8-8.6z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="12" r="1.6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4.5 4v-4H4z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Casa Solis Urla — başa dön">
+      <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 25H46M9 30H39M17 35H31M12 25a12 12 0 0 1 24 0M24 2v6M8 9l4 4M40 9l-4 4M3 17l5 2M45 17l-5 2M15 5l2 4M33 5l-2 4"/>
+      </svg>
+      <span>Casa Solis</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Otel">
+      <a href="#suitler" data-nav="suitler">Süitler</a>
+      <a href="#musaitlik" data-nav="musaitlik">Müsaitlik</a>
+      <a href="#gun" data-nav="gun">Urla’da bir gün</a>
+      <a href="#spa" data-nav="spa">Hammam</a>
+      <a href="#konum" data-nav="konum">Konum</a>
+      <a href="#politikalar" data-nav="politikalar">Bilgi</a>
+    </nav>
+    <div class="head-actions">
+      <button type="button" class="btn-head" data-open-booking="Doğrudan Konaklama Talebi">Rezervasyon</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Casa Solis Urla">
+  <div class="hero-slides" aria-hidden="true">
+    <img class="hs is-on" src="/demos/assets/butik-otel.jpg" width="1600" height="900" fetchpriority="high" alt="">
+    <img class="hs" src="/demos/assets/butik-otel-terrace.jpg" width="1280" height="960" alt="" loading="lazy">
+    <img class="hs" src="/demos/assets/butik-otel-wine.jpg" width="1280" height="960" alt="" loading="lazy">
+  </div>
   <div class="hero-veil"></div>
-
-  <div class="wrap">
-    <header class="resort-nav">
-      <a class="brand" href="#">Casa Solis<span>Urla · Bağ Yolu · Ege</span></a>
-      <nav class="nav-links">
-        <a href="#suitler">Süitler</a>
-        <a href="#hesapla">Doğrudan Fiyat</a>
-        <a href="#deneyimler">Urla Deneyimleri</a>
-      </nav>
-      <button type="button" class="nav-btn" data-open-booking="Doğrudan Konaklama Talebi">Doğrudan Rezervasyon</button>
-    </header>
-  </div>
-
-  <div class="wrap">
+  <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="sun-tag">14 Taş Süit · 16+ Sakin Konaklama · %12 Doğrudan Avantaj</span>
-      <h1>Zeytinliklerin arasında <em>sessiz Ege</em> süitleri.</h1>
-      <p class="hero-lede">İzmir Havalimanı’ndan 45 dakika uzaklıkta; sıcak kireçtaşı avlular, ısıtmalı taş havuz ve sabah serpme Urla kahvaltısı.</p>
+      <p class="sun-tag">Urla Bağ Yolu · İzmir</p>
+      <h1>Bağların arasında,<em>Ege’ye karşı.</em></h1>
+      <p class="hero-lead">Asırlık zeytinlerin arasında 14 taş süit. Sabah avluda kahvaltı, akşam bağda tadım, geceleri fenerli teras.</p>
+    </div>
+    <div class="hero-strip" id="heroStrip">
+      <a class="hs-cell" href="#musaitlik"><span class="hs-label">Giriş</span><strong id="hsIn">Tarih seçin</strong></a>
+      <a class="hs-cell" href="#musaitlik"><span class="hs-label">Çıkış</span><strong id="hsOut">Tarih seçin</strong></a>
+      <a class="hs-cell hs-hide" href="#suitler"><span class="hs-label">Konaklama</span><strong>2 süit · 1 villa</strong></a>
+      <a class="hs-go" href="#musaitlik">Müsaitliği gör</a>
     </div>
   </div>
+  <div class="hero-dots" id="heroDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</section>
 
-  <div class="wrap hero-horizon-foot">
-    <div class="horizon-meta">
-      <span>Kuşçular Bağ Yolu, Urla · İzmir Havalimanı 45 dk · Nisan – Kasım</span>
-      <div class="horizon-links">
-        <a href="#suitler">14 Süiti Keşfet ↓</a>
-        <a href="#hesapla">%12 Doğrudan Avantaj Hesapla ↓</a>
-        <button type="button" data-open-console="Hafta sonu süit fiyatları, kahvaltı ve İzmir havalimanı transferi hakkında bilgi verir misin?">Concierge’a Sor ↗</button>
-      </div>
+<section class="sec intro" id="giris">
+  <div class="wrap intro-grid">
+    <div class="intro-copy rv">
+      <p class="eyebrow">Hoş geldiniz</p>
+      <h2>Yavaşlamak için yapılmış bir taş ev.</h2>
+      <p>Casa Solis, Urla’nın Kuşçular Köyü’nde 1900’lerin başından kalma bir taş bağ evinin restorasyonuyla doğdu. Kalın duvarlar yazın serin, kışın sıcak tutar. Her süitin bir avlusu ya da terası, her sabahın bir zeytinyağı kokusu var.</p>
+      <p>Otelimiz yalnızca 14 odadan oluşur. Bu yüzden kahvaltıyı saat sormadan, tadımı kalabalıksız, sessizliği de olduğu gibi yaşarsınız.</p>
+      <dl class="stats">
+        <div><dt>14</dt><dd>taş süit ve villa</dd></div>
+        <div><dt>9,8</dt><dd>misafir puanı (örnek)</dd></div>
+        <div><dt>%12</dt><dd>doğrudan rezervasyon avantajı</dd></div>
+      </dl>
+      <button type="button" class="link-ask" data-open-console="Casa Solis’i diğer otellerden ayıran neler var?">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="intro-media rv">
+      <figure class="im-a"><img src="/demos/assets/butik-otel.jpg" width="1600" height="900" loading="lazy" alt="Begonvillerle sarılı taş kemerler ve denize bakan havuz"></figure>
+      <figure class="im-b"><img src="/demos/assets/butik-otel-grove.jpg" width="960" height="1280" loading="lazy" alt="Urla’da sabah ışığında asırlık zeytinlik"></figure>
+      <span class="im-tag">Kuşçular Köyü, Urla</span>
     </div>
   </div>
 </section>
 
-<section class="sec" id="suitler">
+<section class="sec sec-sand" id="suitler">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <div>
-        <p class="eyebrow">Konaklama Koleksiyonu</p>
-        <h2>Yalnızca 14 taş süit, her biri doğal ışığa açılır.</h2>
+        <p class="eyebrow">Konaklama</p>
+        <h2>Üç farklı Urla sabahı</h2>
       </div>
-      <p class="sec-note">Tüm süitlerde yerel organik serpme Urla kahvaltısı, el yapımı keten tekstil ve erken rezervasyon esnekliği dahildir.</p>
+      <p class="sec-note">Tüm süitlere serpme Urla kahvaltısı dahildir. Fiyatlar örnektir.</p>
     </div>
 
-    <div class="spread-list">
-      <article class="spread">
-        <div class="spread-num">01</div>
-        <div>
-          <h3>Olive Garden Süit</h3>
-          <p class="spread-sub">Zeytin ağaçlarına açılan özel taş avlu, serin zemin kat mimarisi ve 10 kg’a kadar patili dost kabulü.</p>
-        </div>
-        <div class="spread-specs">
-          <span class="spec-pill">42 m²</span>
-          <span class="spec-pill">Özel Taş Avlu</span>
-          <span class="spec-pill">Evcil Hayvan Dostu</span>
-        </div>
-        <div class="spread-rate">
-          <strong>€240 / gece</strong>
-          <span>Doğrudan %12 avantajlı</span>
-          <button type="button" class="spread-act" data-pick-suite="olive">Hesaplayıcıda Seç →</button>
-        </div>
-      </article>
-
-      <article class="spread">
-        <div class="spread-num">02</div>
-        <div>
-          <h3>Aegean Terrace Süit</h3>
-          <p class="spread-sub">Üst kat panoramik deniz ve bağ terası, gün batımına bakan açık hava küveti ve geniş giyinme alanı.</p>
-        </div>
-        <div class="spread-specs">
-          <span class="spec-pill">58 m²</span>
-          <span class="spec-pill">Deniz Manzaralı Teras</span>
-          <span class="spec-pill">2 Yetişkin</span>
-        </div>
-        <div class="spread-rate">
-          <strong>€330 / gece</strong>
-          <span>Doğrudan %12 avantajlı</span>
-          <button type="button" class="spread-act" data-pick-suite="aegean">Hesaplayıcıda Seç →</button>
-        </div>
-      </article>
-
-      <article class="spread">
-        <div class="spread-num">03</div>
-        <div>
-          <h3>Solis Pool Villa</h3>
-          <p class="spread-sub">Tamamen müstakil bahçe, ısıtmalı özel dalma havuzu, şömine ve ücretsiz çift yön VIP havalimanı transferi.</p>
-        </div>
-        <div class="spread-specs">
-          <span class="spec-pill">85 m²</span>
-          <span class="spec-pill">Isıtmalı Özel Havuz</span>
-          <span class="spec-pill">4 Misafir · VIP Transfer</span>
-        </div>
-        <div class="spread-rate">
-          <strong>€520 / gece</strong>
-          <span>Transfer dahil</span>
-          <button type="button" class="spread-act" data-pick-suite="villa">Hesaplayıcıda Seç →</button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="calc-sec" id="hesapla">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:34px;border-bottom:none;padding-bottom:0">
-      <div>
-        <p class="eyebrow">Doğrudan Rezervasyon Hesaplayıcı</p>
-        <h2>Aracı komisyonu olmadan konaklamanızı hesaplayın.</h2>
-      </div>
-      <p class="sec-note">Süit ve gece sayınızı seçin; uluslararası rezervasyon sitelerine kıyasla doğrudan avantajınızı anında görün.</p>
+    <div class="suite-tabs" role="tablist" aria-label="Süitler">
+      <button type="button" role="tab" class="s-tab is-active" id="tab-olive" aria-controls="panel-olive" aria-selected="true" data-tab="olive"><span class="t-n">01</span><strong>Olive Garden</strong><em>€240 · 42 m²</em></button>
+      <button type="button" role="tab" class="s-tab" id="tab-aegean" aria-controls="panel-aegean" aria-selected="false" tabindex="-1" data-tab="aegean"><span class="t-n">02</span><strong>Aegean Terrace</strong><em>€330 · 58 m²</em></button>
+      <button type="button" role="tab" class="s-tab" id="tab-villa" aria-controls="panel-villa" aria-selected="false" tabindex="-1" data-tab="villa"><span class="t-n">03</span><strong>Solis Pool Villa</strong><em>€520 · 85 m²</em></button>
     </div>
 
-    <div class="calc-box">
-      <div class="calc-controls">
-        <div>
-          <p class="calc-label">1. Süit Tercihi</p>
-          <div class="suite-tabs" role="group" aria-label="Süit seçimi">
-            <button type="button" class="suite-tab" data-suite="olive">
-              <strong>Olive Garden</strong>
-              <span>42 m² · €240/gece</span>
-            </button>
-            <button type="button" class="suite-tab is-active" data-suite="aegean">
-              <strong>Aegean Terrace</strong>
-              <span>58 m² · €330/gece</span>
-            </button>
-            <button type="button" class="suite-tab" data-suite="villa">
-              <strong>Solis Pool Villa</strong>
-              <span>85 m² · €520/gece</span>
-            </button>
-          </div>
+    <article class="suite-panel" id="panel-olive" role="tabpanel" aria-labelledby="tab-olive">
+      <div class="carousel" data-carousel>
+        <div class="car-track" tabindex="0" aria-label="Olive Garden Süit fotoğrafları">
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-olive.jpg" width="1280" height="960" loading="lazy" alt="Kireç taşı duvarlı, keten yataklı Olive Garden süit yatak odası"><figcaption>Yatak odası · avluya açılan kemerli kapılar</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-grove.jpg" width="960" height="1280" loading="lazy" alt="Süitin karşısındaki asırlık zeytinlik" style="object-position:50% 62%"><figcaption>Avludan zeytinliğe açılan patika</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-breakfast.jpg" width="1280" height="960" loading="lazy" alt="Taş avluda serpme Urla kahvaltısı"><figcaption>Özel avluda serpme kahvaltı</figcaption></figure>
         </div>
-
-        <div>
-          <p class="calc-label">2. Konaklama Süresi</p>
-          <div class="night-row" role="group" aria-label="Gece sayısı">
-            <button type="button" class="night-btn" data-nights="2">2 Gece</button>
-            <button type="button" class="night-btn is-active" data-nights="3">3 Gece</button>
-            <button type="button" class="night-btn" data-nights="5">5 Gece</button>
-            <button type="button" class="night-btn" data-nights="7">7 Gece</button>
-          </div>
-        </div>
-
-        <label class="transfer-toggle">
-          <div>
-            <strong>İzmir ADB Özel VIP Havalimanı Transferi</strong>
-            <span id="calc-transfer-hint">Tek yön €65 · Solis Pool Villa’da çift yön ücretsizdir.</span>
-          </div>
-          <input type="checkbox" id="calc-transfer">
-        </label>
+        <button type="button" class="car-btn prev" aria-label="Önceki fotoğraf"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button type="button" class="car-btn next" aria-label="Sonraki fotoğraf"><svg class="ic"><use href="#i-right"/></svg></button>
+        <div class="car-dots" aria-hidden="true"></div>
       </div>
-
-      <div class="calc-summary">
-        <div>
-          <span class="save-badge" id="calc-save-badge">Doğrudan Kazanç: €135 (%12)</span>
-          <h3 class="calc-selected" id="calc-title" style="margin-top:14px">Aegean Terrace Süit · 3 Gece</h3>
-        </div>
-
-        <div class="price-compare">
-          <div class="ota-line">
-            <span>Aracı Portal Fiyatı (OTA)</span>
-            <s id="calc-ota">€1.125</s>
-          </div>
-          <div class="ota-line" id="calc-transfer-row" hidden>
-            <span>VIP Havalimanı Transferi</span>
-            <span id="calc-transfer-val">€65</span>
-          </div>
-          <div class="direct-line">
-            <span>Casa Solis Doğrudan Toplam</span>
-            <strong id="calc-total">€990</strong>
-          </div>
-        </div>
-
-        <ul class="perks-list" id="calc-perks">
-          <li>Her sabah yerel organik serpme Urla kahvaltısı</li>
-          <li>Müsaitliğe bağlı 14:00 geç çıkış önceliği</li>
-          <li>Varıştan 7 gün öncesine kadar ücretsiz tarih değişikliği</li>
+      <div class="suite-info">
+        <p class="eyebrow">Bahçe katı · 6 oda</p>
+        <h3>Olive Garden Süit</h3>
+        <p class="lead">Zeytin ağaçlarına açılan, özel taş avlulu bahçe katı. Sabah güneşi yatağınıza kadar gelir.</p>
+        <ul class="spec-list">
+          <li><svg class="ic"><use href="#i-ruler"/></svg>42 m²</li>
+          <li><svg class="ic"><use href="#i-bed"/></svg>King yatak</li>
+          <li><svg class="ic"><use href="#i-user"/></svg>2 yetişkin</li>
+          <li><svg class="ic"><use href="#i-paw"/></svg>Evcil hayvan ≤ 10 kg</li>
         </ul>
+        <ul class="feat-list">
+          <li>Özel taş avlu ve açık hava duşu</li>
+          <li>Yerden ısıtma, klima ve ücretsiz Wi-Fi</li>
+          <li>Kahve makinesi, yerel zeytinyağı ve reçel sepeti</li>
+        </ul>
+        <div class="suite-price"><strong>€240</strong><span>/ gece · kahvaltı dahil</span></div>
+        <div class="suite-actions">
+          <button type="button" class="btn" data-pick-suite="olive">Tarih seç, müsaitliği gör</button>
+          <button type="button" class="link-ask" data-open-console="Olive Garden süitinde köpeğimizle kalabilir miyiz?">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </article>
 
-        <button type="button" class="calc-cta" id="calc-book-btn">Bu Planla Doğrudan Rezervasyon İste →</button>
+    <article class="suite-panel" id="panel-aegean" role="tabpanel" aria-labelledby="tab-aegean" hidden>
+      <div class="carousel" data-carousel>
+        <div class="car-track" tabindex="0" aria-label="Aegean Terrace Süit fotoğrafları">
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-terrace.jpg" width="1280" height="960" loading="lazy" alt="Vadiye ve denize bakan teras, taş küvet"><figcaption>Özel teras · açık hava küveti</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-night.jpg" width="1280" height="960" loading="lazy" alt="Fenerlerle aydınlatılmış gece terası"><figcaption>Fenerli teras sofrası</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-hammam.jpg" width="1280" height="960" loading="lazy" alt="Kubbeli taş hamam"><figcaption>Konuklara ayrılmış hammam</figcaption></figure>
+        </div>
+        <button type="button" class="car-btn prev" aria-label="Önceki fotoğraf"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button type="button" class="car-btn next" aria-label="Sonraki fotoğraf"><svg class="ic"><use href="#i-right"/></svg></button>
+        <div class="car-dots" aria-hidden="true"></div>
+      </div>
+      <div class="suite-info">
+        <p class="eyebrow">Üst kat · 5 oda</p>
+        <h3>Aegean Terrace Süit</h3>
+        <p class="lead">Bağlara ve denize bakan geniş teras. Açık hava küveti gün batımına dönük.</p>
+        <ul class="spec-list">
+          <li><svg class="ic"><use href="#i-ruler"/></svg>58 m²</li>
+          <li><svg class="ic"><use href="#i-bed"/></svg>King yatak</li>
+          <li><svg class="ic"><use href="#i-user"/></svg>2 yetişkin</li>
+          <li><svg class="ic"><use href="#i-pin"/></svg>Deniz manzarası</li>
+        </ul>
+        <ul class="feat-list">
+          <li>Taş küvetli özel teras ve şezlonglar</li>
+          <li>Ayrı oturma alanı ve çalışma köşesi</li>
+          <li>Akşamları teras için fener ve battaniye servisi</li>
+        </ul>
+        <div class="suite-price"><strong>€330</strong><span>/ gece · kahvaltı dahil</span></div>
+        <div class="suite-actions">
+          <button type="button" class="btn" data-pick-suite="aegean">Tarih seç, müsaitliği gör</button>
+          <button type="button" class="link-ask" data-open-console="Aegean Terrace süitinde gün batımı hangi saatte, terasta akşam yemeği yenir mi?">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="suite-panel" id="panel-villa" role="tabpanel" aria-labelledby="tab-villa" hidden>
+      <div class="carousel" data-carousel>
+        <div class="car-track" tabindex="0" aria-label="Solis Pool Villa fotoğrafları">
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-villa.jpg" width="1280" height="960" loading="lazy" alt="Özel havuza açılan kemerli camlı villa salonu"><figcaption>Salon · şömine ve özel havuza açılan kemerler</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel.jpg" width="1600" height="900" loading="lazy" alt="Özel havuz ve deniz manzarası" style="object-position:62% 50%"><figcaption>Isıtmalı havuz ve Ege</figcaption></figure>
+          <figure class="car-slide"><img src="/demos/assets/butik-otel-wine.jpg" width="1280" height="960" loading="lazy" alt="Gün batımında bağ tadımı"><figcaption>Villa misafirlerine özel bağ tadımı</figcaption></figure>
+        </div>
+        <button type="button" class="car-btn prev" aria-label="Önceki fotoğraf"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button type="button" class="car-btn next" aria-label="Sonraki fotoğraf"><svg class="ic"><use href="#i-right"/></svg></button>
+        <div class="car-dots" aria-hidden="true"></div>
+      </div>
+      <div class="suite-info">
+        <p class="eyebrow">Müstakil villa · 3 adet</p>
+        <h3>Solis Pool Villa</h3>
+        <p class="lead">Duvarlarla çevrili özel bahçe, ısıtmalı havuz ve şömine. Tam bir ev mahremiyeti.</p>
+        <ul class="spec-list">
+          <li><svg class="ic"><use href="#i-ruler"/></svg>85 m²</li>
+          <li><svg class="ic"><use href="#i-bed"/></svg>2 yatak odası</li>
+          <li><svg class="ic"><use href="#i-user"/></svg>4 misafir</li>
+          <li><svg class="ic"><use href="#i-car"/></svg>VIP transfer dahil</li>
+        </ul>
+        <ul class="feat-list">
+          <li>Isıtmalı özel havuz ve güneşlenme terası</li>
+          <li>Odun şöminesi, ayrı mutfak köşesi</li>
+          <li>İzmir Havalimanı gidiş dönüş VIP transfer</li>
+        </ul>
+        <div class="suite-price"><strong>€520</strong><span>/ gece · kahvaltı ve transfer dahil</span></div>
+        <div class="suite-actions">
+          <button type="button" class="btn" data-pick-suite="villa">Tarih seç, müsaitliği gör</button>
+          <button type="button" class="link-ask" data-open-console="Solis Pool Villa için hangi tarihler müsait, havuz ısıtması ücretli mi?">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="musaitlik">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Müsaitlik ve fiyat</p>
+        <h2>Tarihlerinizi seçin</h2>
+      </div>
+      <p class="sec-note">Giriş ve çıkış gününe dokunun. Süitlerin durumu ve doğrudan rezervasyon tutarı anında güncellenir. Müsaitlik örnektir.</p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="cal-card rv" id="calCard">
+        <div class="cal-top">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="Önceki ay"><svg class="ic"><use href="#i-left"/></svg></button>
+          <strong id="calRange" aria-live="polite">Mayıs 2027</strong>
+          <button type="button" class="cal-nav" id="calNext" aria-label="Sonraki ay"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="cal-months" id="calMonths"></div>
+        <div class="cal-legend">
+          <span><i class="lg lg-sel"></i>Seçili</span>
+          <span><i class="lg lg-last"></i>Seçili süitte son oda</span>
+          <span><i class="lg lg-full"></i>Seçili süit dolu</span>
+        </div>
+        <div class="quick-nights" role="group" aria-label="Hızlı gece seçimi">
+          <span>Hızlı seçim</span>
+          <button type="button" data-q="2">2 gece</button>
+          <button type="button" data-q="3">3 gece</button>
+          <button type="button" data-q="5">5 gece</button>
+          <button type="button" data-q="7">7 gece</button>
+          <button type="button" class="q-clear" id="calClear">Temizle</button>
+        </div>
+      </div>
+
+      <div class="avail-card rv">
+        <div class="av-head">
+          <p class="calc-label">Seçilen tarihler</p>
+          <h3 id="avDates">Tarih seçin</h3>
+          <p class="av-sub" id="avNights">Giriş gününü seçin</p>
+        </div>
+        <div class="av-list" role="radiogroup" aria-label="Süit seçimi" id="avList">
+          <button type="button" class="av-row is-active" role="radio" aria-checked="true" data-suite="olive">
+            <img src="/demos/assets/butik-otel-olive.jpg" width="160" height="120" loading="lazy" alt="">
+            <span class="av-name"><strong>Olive Garden</strong><em>42 m² · avlu</em></span>
+            <span class="av-state" data-state></span>
+            <span class="av-price" data-price></span>
+          </button>
+          <button type="button" class="av-row" role="radio" aria-checked="false" data-suite="aegean">
+            <img src="/demos/assets/butik-otel-terrace.jpg" width="160" height="120" loading="lazy" alt="">
+            <span class="av-name"><strong>Aegean Terrace</strong><em>58 m² · teras</em></span>
+            <span class="av-state" data-state></span>
+            <span class="av-price" data-price></span>
+          </button>
+          <button type="button" class="av-row" role="radio" aria-checked="false" data-suite="villa">
+            <img src="/demos/assets/butik-otel-villa.jpg" width="160" height="120" loading="lazy" alt="">
+            <span class="av-name"><strong>Solis Pool Villa</strong><em>85 m² · özel havuz</em></span>
+            <span class="av-state" data-state></span>
+            <span class="av-price" data-price></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-card rv" id="hesapla">
+        <div class="calc-main" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow-light">Doğrudan rezervasyon planı</p>
+          <h3 id="calcTitle">Aegean Terrace Süit</h3>
+          <p class="calc-dates" id="calcDates">—</p>
+        </div>
+        <div class="calc-lines">
+          <div class="cl"><span id="calcRate">3 gece × €330</span><span id="calcStay">€990</span></div>
+          <div class="cl" id="calcTransferRow" hidden><span id="calcTransferLabel">Tek yön transfer</span><span id="calcTransferVal">€65</span></div>
+          <div class="cl cl-ota"><span>Aracı platformda aynı konaklama (örnek)</span><s id="calcOta">€1.125</s></div>
+          <div class="cl cl-save"><span>Doğrudan tasarrufunuz (%12)</span><strong id="calcSave">−€135</strong></div>
+          <label class="transfer-toggle">
+            <span><strong>İzmir Havalimanı transferi</strong><em id="calcTransferHint">Tek yön €65</em></span>
+            <input type="checkbox" id="calcTransfer">
+          </label>
+        </div>
+        <div class="calc-total">
+          <div class="ct-sum">
+            <span>Toplam</span>
+            <strong id="calcTotal">€990</strong>
+          </div>
+          <button type="button" class="calc-cta" id="calcBook">Bu planla talep oluştur →</button>
+          <button type="button" class="link-ask light" data-open-console="Seçtiğim tarihler ve süit için en uygun planı öner">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="deneyimler">
+<section class="sec sec-tight" id="olanaklar">
   <div class="wrap">
-    <p class="eyebrow">Urla’da Zaman</p>
-    <h2>Yavaş sabahlar, bağ rotası ve özel transfer.</h2>
-    <div class="exp-grid">
-      <article class="exp-item">
-        <span>Gastronomi &amp; Bağ</span>
-        <h3>Urla Bağ Yolu Tadım Rotası</h3>
-        <p>Otelimize 10 dakika mesafedeki butik üreticilerde özel şoförlü gün batımı tadımı ve yerel zeytinyağı hasadı.</p>
-      </article>
-      <article class="exp-item">
-        <span>Ulaşım</span>
-        <h3>İzmir Havalimanı’ndan 45 Dakika</h3>
-        <p>Adnan Menderes Havalimanı kapısından özel Mercedes V-Class karşılama; Alaçatı’ya yalnızca 25 dakika.</p>
-      </article>
-      <article class="exp-item">
-        <span>Misafir Politikası</span>
-        <h3>Bahçe Süitlerinde Patili Dostlar</h3>
-        <p>Olive Garden süitlerimizde 10 kg’a kadar küçük ırk dostlarınız için yatak ve mama seti önceden hazırlanır.</p>
-      </article>
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Olanaklar</p>
+        <h2>Küçük otelin büyük ayrıntıları</h2>
+      </div>
+    </div>
+    <ul class="amen-grid">
+      <li class="rv"><svg class="ic-l"><use href="#i-pool"/></svg><strong>Havuz</strong><span>Ortak sonsuzluk havuzu ve villalarda özel ısıtmalı havuz</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-spa"/></svg><strong>Hammam &amp; spa</strong><span>Kubbeli taş hammam, kese ve köpük masajı</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-cup"/></svg><strong>Serpme kahvaltı</strong><span>Taş avluda 08:00 – 11:30 arası, günlük taze</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-grape"/></svg><strong>Bağ rotası</strong><span>Rehberli yürüyüş ve gün batımı şarap tadımı</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-car"/></svg><strong>Transfer</strong><span>İzmir Adnan Menderes Havalimanı’ndan VIP araç</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-therm"/></svg><strong>Yerden ısıtma</strong><span>Tüm süitlerde yerden ısıtma ve sessiz klima</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-flame"/></svg><strong>Şömine</strong><span>Villada odun şöminesi, süitlerde sıcak battaniyeler</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-wifi"/></svg><strong>Hızlı Wi-Fi</strong><span>Tüm alanlarda fiber internet, ücretsiz</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-paw"/></svg><strong>Evcil hayvan dostu</strong><span>Olive Garden süitlerinde 10 kg’a kadar</span></li>
+      <li class="rv"><svg class="ic-l"><use href="#i-parking"/></svg><strong>Otopark &amp; şarj</strong><span>Ücretsiz otopark ve elektrikli araç şarj noktası</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="gun">
+  <div class="wrap">
+    <div class="sec-head on-dark rv">
+      <div>
+        <p class="eyebrow">Urla’da bir gün</p>
+        <h2>Sabahtan geceye, saat sormadan</h2>
+      </div>
+      <p class="sec-note">Tüm deneyimler konaklamanıza eklenebilir. Plan için Concierge yardımcı olur.</p>
+    </div>
+    <ol class="timeline">
+      <li class="tl-item rv">
+        <div class="tl-time"><b>08:30</b><span>Sabah</span></div>
+        <figure><img src="/demos/assets/butik-otel-breakfast.jpg" width="1280" height="960" loading="lazy" alt="Taş avluda serpme kahvaltı sofrası"></figure>
+        <div class="tl-text">
+          <h3>Avluda serpme kahvaltı</h3>
+          <p>Bağ balı, otlu peynirler, taze incir ve odun ateşinde ekmek. Her şey komşu üreticilerden, sofra güneşin ilk dönüşüne kurulur.</p>
+        </div>
+      </li>
+      <li class="tl-item rv">
+        <div class="tl-time"><b>11:00</b><span>Öğleye doğru</span></div>
+        <figure><img src="/demos/assets/butik-otel-grove.jpg" width="960" height="1280" loading="lazy" alt="Zeytinlik içinde patika" style="object-position:50% 70%"></figure>
+        <div class="tl-text">
+          <h3>Bağ rotası</h3>
+          <p>Rehberle iki saatlik yürüyüş ya da bisiklet: asırlık zeytinler, kuru taş duvarlar ve Urla’nın kırmızı toprağı.</p>
+        </div>
+      </li>
+      <li class="tl-item rv">
+        <div class="tl-time"><b>18:30</b><span>Gün batımı</span></div>
+        <figure><img src="/demos/assets/butik-otel-wine.jpg" width="1280" height="960" loading="lazy" alt="Bağda gün batımı şarap tadımı"></figure>
+        <div class="tl-text">
+          <h3>Gün batımı tadımı</h3>
+          <p>Bağ Yolu’ndaki butik bir üreticide, yerel üzümlerden şarapları peynir ve zeytin tabağıyla tadın. Dönüş aracı bizden.</p>
+        </div>
+      </li>
+      <li class="tl-item rv">
+        <div class="tl-time"><b>21:00</b><span>Akşam</span></div>
+        <figure><img src="/demos/assets/butik-otel-night.jpg" width="1280" height="960" loading="lazy" alt="Fenerlerle aydınlatılmış terasta akşam yemeği"></figure>
+        <div class="tl-text">
+          <h3>Fener ışığında akşam yemeği</h3>
+          <p>Günün balığı, Ege otları ve zeytinyağlılar. Masanız terasta, mum ışığında kurulur.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="spa" id="spa">
+  <img src="/demos/assets/butik-otel-hammam.jpg" width="1280" height="960" loading="lazy" alt="Yıldız şeklinde ışık delikleri olan kubbeli taş hamam">
+  <div class="spa-veil"></div>
+  <div class="wrap spa-in">
+    <div class="spa-card rv">
+      <p class="eyebrow-light">Hammam &amp; spa</p>
+      <h2>Taş kubbenin altında, buharın ortasında.</h2>
+      <p>Geleneksel göbek taşlı hammamımız yalnızca otel konuklarına açıktır. Randevu saatinde ortam tamamen size ayrılır.</p>
+      <ul class="ritual">
+        <li><span>Kese &amp; köpük ritüeli</span><em>50 dk · €60</em></li>
+        <li><span>Zeytinyağı masajı</span><em>60 dk · €85</em></li>
+        <li><span>Çiftler için hammam</span><em>90 dk · €140</em></li>
+      </ul>
+      <div class="spa-actions">
+        <button type="button" class="btn btn-light" data-open-booking="Hammam &amp; Spa Randevusu">Spa randevusu iste</button>
+        <button type="button" class="link-ask light" data-open-console="Hammam ritüelleri nelerdir, önceden randevu gerekir mi?">Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="sec" id="yorumlar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Misafir yorumları</p>
+        <h2>Gidenlerin sözü</h2>
+      </div>
+      <div class="score"><strong>9,8</strong><span>/10<br>212 yorum (örnek)</span></div>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev rv">
+        <div class="stars" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+        <blockquote>“Sabah avluya çıktığımızda sofra hazırdı, zeytinlerin gölgesinde üç saat kahvaltı yaptık. Gece teras fenerleri hâlâ gözümün önünde.”</blockquote>
+        <figcaption><b>Selin &amp; Kaan A.</b><span>İstanbul · Aegean Terrace · Eylül</span></figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div class="stars" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+        <blockquote>“Havalimanında sürücü adımızla bekliyordu. Villanın havuzu ısıtmalıydı, mart ayında bile akşam yüzdük. Hammam ise ayrı bir keyifti.”</blockquote>
+        <figcaption><b>Marie Dubois</b><span>Lyon · Solis Pool Villa · Mart</span></figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div class="stars" role="img" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+        <blockquote>“Köpeğimiz Tarçın için yatak ve mama kabı hazırdı. Zeytinlikte uzun yürüyüşler yaptık. Personel her ayrıntıyı hatırlıyor.”</blockquote>
+        <figcaption><b>Emre T.</b><span>Ankara · Olive Garden · Mayıs</span></figcaption>
+      </figure>
+    </div>
+    <p class="fine">Yorumlar demo amaçlı kurgusaldır.</p>
+  </div>
+</section>
+
+<section class="sec sec-sand" id="konum">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Konum ve ulaşım</p>
+        <h2>Denize yakın, kalabalıktan uzak</h2>
+      </div>
+      <p class="sec-note">Kuşçular Köyü Bağ Yolu, Urla / İzmir</p>
+    </div>
+    <div class="loc-grid">
+      <div class="map-card rv">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Casa Solis’in Urla Bağ Yolu, Alaçatı ve İzmir Havalimanı’na göre konumunu gösteren şematik harita">
+          <rect width="560" height="420" fill="#EDE5D5"/>
+          <path d="M0 0H560V40C500 60 470 120 400 120C330 120 330 70 250 80C170 90 120 150 70 190C40 215 20 260 0 270Z" fill="#BCD3E2"/>
+          <path d="M0 270C20 260 40 215 70 190C120 150 170 90 250 80C330 70 330 120 400 120C470 120 500 60 560 40" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <g fill="none" stroke="#C9BEA6" stroke-width="1.5">
+            <path d="M90 330C180 300 260 330 330 290S470 250 560 270"/>
+            <path d="M0 380C120 350 220 390 330 360S480 340 560 360"/>
+          </g>
+          <g fill="#A9B597" opacity=".55">
+            <ellipse cx="300" cy="215" rx="74" ry="34"/><ellipse cx="210" cy="250" rx="46" ry="22"/><ellipse cx="360" cy="260" rx="50" ry="20"/>
+          </g>
+          <g fill="none" stroke="#1B3B5A" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round">
+            <path d="M300 215L330 165"/>
+            <path d="M300 215C250 260 190 300 120 330"/>
+            <path d="M300 215C380 250 450 290 500 320"/>
+          </g>
+          <g font-family="DM Sans, sans-serif" font-size="14" fill="#1C242B">
+            <circle cx="330" cy="165" r="6" fill="#fff" stroke="#1B3B5A" stroke-width="2"/>
+            <text x="342" y="160" font-weight="600">Urla Bağ Yolu</text><text x="342" y="178" fill="#5F696B">10 dk</text>
+            <circle cx="120" cy="330" r="6" fill="#fff" stroke="#1B3B5A" stroke-width="2"/>
+            <text x="134" y="326" font-weight="600">Alaçatı</text><text x="134" y="344" fill="#5F696B">25 dk</text>
+            <circle cx="500" cy="320" r="6" fill="#fff" stroke="#1B3B5A" stroke-width="2"/>
+            <text x="352" y="350" font-weight="600">İzmir Adnan Menderes</text><text x="446" y="368" fill="#5F696B">45 dk</text>
+          </g>
+          <circle cx="300" cy="215" r="22" fill="#C69754" opacity=".25"/>
+          <circle cx="300" cy="215" r="11" fill="#C69754" stroke="#fff" stroke-width="3"/>
+          <text x="252" y="252" font-family="Cormorant Garamond, serif" font-size="20" font-weight="700" fill="#1B3B5A">Casa Solis</text>
+          <text x="22" y="32" font-family="Cormorant Garamond, serif" font-size="18" font-style="italic" fill="#2F5F80">Ege Denizi</text>
+        </svg>
+      </div>
+      <div class="loc-info">
+        <ul class="dist-list">
+          <li class="rv"><span class="d-min">10<small>dk</small></span><div><strong>Urla Bağ Yolu</strong><p>Butik şarap üreticileri ve yerel lokantalar</p></div></li>
+          <li class="rv"><span class="d-min">25<small>dk</small></span><div><strong>Alaçatı</strong><p>Taş sokaklar, çarşı ve plajlar</p></div></li>
+          <li class="rv"><span class="d-min">45<small>dk</small></span><div><strong>İzmir Adnan Menderes Havalimanı</strong><p>VIP araçla transfer: €65 tek yön, villada dahil</p></div></li>
+        </ul>
+        <div class="pet-note rv">
+          <svg class="ic-l"><use href="#i-paw"/></svg>
+          <div>
+            <strong>Patili dostlarınız da davetli</strong>
+            <p>Olive Garden süitlerinde 10 kg’a kadar evcil hayvan kabul ederiz. Yatak ve mama kabı odanızda hazır olur; zeytinlikte serbest dolaşım alanı vardır.</p>
+          </div>
+        </div>
+        <button type="button" class="link-ask" data-open-console="Havalimanından otele transfer nasıl çalışıyor, gece geç inersek olur mu?">Transfer için Concierge’a sor <svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="politikalar">
+  <div class="wrap pol-grid">
+    <div class="pol-head rv">
+      <p class="eyebrow">Bilmeniz gerekenler</p>
+      <h2>Politikalar ve sık sorulanlar</h2>
+      <p class="sec-note" style="margin-top:14px">Demo metinleridir. Gerçek işletmede kendi kurallarınıza göre güncellenir.</p>
+    </div>
+    <div class="acc rv" id="acc">
+      <details open>
+        <summary>Giriş ve çıkış saatleri</summary>
+        <p>Giriş 14:00, çıkış 12:00’dir. Müsaitlik durumunda erken giriş ya da geç çıkış ücretsiz ayarlanır. Bagajlarınızı gün boyu emanete bırakabilirsiniz.</p>
+      </details>
+      <details>
+        <summary>İptal ve değişiklik</summary>
+        <p>Girişten 7 gün öncesine kadar ücretsiz iptal ve tarih değişikliği yapılır. Sonrasında ilk gece bedeli alınır. Doğrudan rezervasyonlarda iade seçenekleri aracı platformlardan daha esnektir.</p>
+      </details>
+      <details>
+        <summary>Çocuk ve yaş politikası</summary>
+        <p>Otelimiz 16 yaş ve üzeri misafirler için tasarlanmıştır. Solis Pool Villa’da ailelerle gelen 6 yaş üstü çocuklar için özel düzenleme yapabiliriz; lütfen önceden bildirin.</p>
+      </details>
+      <details>
+        <summary>Evcil hayvan politikası</summary>
+        <p>Yalnızca Olive Garden süitlerinde, 10 kg’a kadar köpek ve kediler kabul edilir. Ortak alanlarda tasma zorunludur, odada yalnız bırakmamanızı rica ederiz.</p>
+      </details>
+      <details>
+        <summary>Ödeme ve depozito</summary>
+        <p>Rezervasyonda ilk gece bedeli kartınızdan ön provizyon olarak alınır. Kalan tutar girişte ödenir. Fiyatlara KDV dahildir; konaklama vergisi ayrıca yansıtılır.</p>
+      </details>
+      <details>
+        <summary>Sessiz saatler</summary>
+        <p>23:00 – 08:00 arası sessiz saattir. Teras sofraları 23:00’e kadar hizmet verir. Otelde düğün veya organizasyon yapılmaz.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="concierge">
+  <div class="wrap con-in">
+    <div class="con-head rv">
+      <p class="eyebrow">Concierge</p>
+      <h2>Aklınıza takılan her şeyi sorun.</h2>
+      <p>Yapay zekâ destekli misafir asistanımız süitleri, tarihleri, transferi ve Urla’daki planları size anlatır.</p>
+    </div>
+    <div class="con-prompts rv">
+      <button type="button" data-open-console="Haziran’da hafta sonu için hangi süitler müsait?"><svg class="ic"><use href="#i-chat"/></svg>Haziran’da hafta sonu hangi süitler müsait?</button>
+      <button type="button" data-open-console="Balayı için hangi süiti önerirsin?"><svg class="ic"><use href="#i-chat"/></svg>Balayı için hangi süiti önerirsin?</button>
+      <button type="button" data-open-console="Köpeğimizle konaklayabilir miyiz?"><svg class="ic"><use href="#i-chat"/></svg>Köpeğimizle konaklayabilir miyiz?</button>
+      <button type="button" data-open-console="Gün batımı şarap tadımı için rezervasyon nasıl yapılır?"><svg class="ic"><use href="#i-chat"/></svg>Gün batımı tadımı nasıl ayarlanır?</button>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap foot-in">
-    <span class="foot-brand">Casa Solis · Urla</span>
-    <span>Kuşçular Köyü Bağ Yolu, Urla / İzmir · Nisan – Kasım Açık</span>
-    <span>+90 232 555 14 14</span>
+    <div class="foot-col">
+      <span class="foot-brand">Casa Solis · Urla</span>
+      <p>Kuşçular Köyü Bağ Yolu, Urla / İzmir<br>Yıl boyu açık · 14 taş süit · 16+</p>
+    </div>
+    <div class="foot-col foot-links">
+      <a href="#suitler">Süitler</a>
+      <a href="#musaitlik">Müsaitlik</a>
+      <a href="#gun">Urla’da bir gün</a>
+      <a href="#konum">Konum</a>
+      <a href="/demos/">Tüm demolar ↗</a>
+    </div>
   </div>
 </footer>
 
-<script defer src="/demos/butik-otel/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<script defer src="/demos/butik-otel/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

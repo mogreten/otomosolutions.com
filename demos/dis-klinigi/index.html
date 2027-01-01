@@ -4,253 +4,423 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Nura Dental Studio — Nişantaşı’nda 3D rehberli, ağrısız implant, porselen lamina ve şeffaf plak tedavileri. Yurt dışı hasta koordinasyonu TR · EN · DE.">
 <title>Nura Dental Studio — İsviçre Standartlarında Estetik Diş Hekimliği</title>
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="/demos/fonts.css">
 <link rel="stylesheet" href="/demos/demo-console.css">
-<style>
-  :root {
-    --alabaster: #FAF9F6;
-    --teal: #0E3A3B;
-    --gold: #B8955A;
-    --ink: #162424;
-    --muted: #5C6D6D;
-    --line: #E4E0D6;
-    --dc-bg: #0E3A3B;
-    --dc-surface: #0A2D2E;
-    --dc-accent: #C5A46D;
-    --dc-accent-ink: #0E2424;
-    --dc-text: #F6F4EE;
-    --dc-muted: #B6CBCB;
-    --dc-border: rgba(197, 164, 109, 0.3);
-    --dc-bar-bg: rgba(250, 249, 246, 0.96);
-    --dc-bar-text: #0E3A3B;
-    --dc-bar-muted: #5E7070;
-    --dc-bar-border: rgba(14, 58, 59, 0.16);
-    --dc-bar-chip-bg: rgba(250, 249, 246, 0.92);
-    --dc-bar-chip-text: #0E3A3B;
-    --dc-bar-chip-border: rgba(14, 58, 59, 0.16);
-    --dc-bar-align: center;
-    --dc-dock-bg: rgba(14, 58, 59, 0.95);
-    --dc-dock-border: rgba(197, 164, 109, 0.45);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth; scroll-padding-top: 112px }
-  body { background: var(--alabaster); color: var(--ink); font: 16px/1.65 Manrope, Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
-  a { color: inherit; text-decoration: none }
-  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px) }
-
-  header.site-nav {
-    position: sticky; top: var(--dc-demo-bar-h); z-index: 50;
-    background: rgba(250, 249, 246, 0.92); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 74px; gap: 16px }
-  .nav-left { display: flex; gap: 26px; font-size: .88rem; font-weight: 600; color: var(--muted) }
-  .nav-left a:hover { color: var(--teal) }
-  .logo { text-align: center; font: 600 1.48rem/1 "Playfair Display", Georgia, serif; color: var(--teal); letter-spacing: .04em }
-  .logo small { display: block; font: 600 .62rem/1 Manrope, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-top: 4px }
-  .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 14px }
-  .nav-tel { font-size: .86rem; font-weight: 600; color: var(--muted) }
-  .pill-btn {
-    padding: 11px 22px; border-radius: 99px; background: var(--teal); color: #fff;
-    font: 600 .86rem/1 Manrope, sans-serif; border: none; cursor: pointer; transition: background .16s;
-  }
-  .pill-btn:hover { background: #155153 }
-
-  /* Centered Swiss Editorial Hero */
-  .hero { padding: clamp(46px, 6vw, 82px) 0 40px; text-align: center }
-  .hero-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px }
-  h1 { font: 400 clamp(2.8rem, 6vw, 5rem)/1.02 "Playfair Display", Georgia, serif; color: var(--teal); letter-spacing: -.025em; max-width: 15ch; margin-inline: auto }
-  h1 em { font-style: italic; color: #7c6137 }
-  .hero-sub { margin: 20px auto 0; max-width: 54ch; color: var(--muted); font-size: 1.05rem }
-
-  /* Cinema Photo Frame + Floating Centered AI Bar */
-  .cinema-wrap { position: relative; margin-top: clamp(34px, 4.5vw, 54px); padding-bottom: 46px }
-  .cinema-frame {
-    border-radius: 30px; overflow: hidden; aspect-ratio: 16 / 7.8;
-    box-shadow: 0 34px 80px -36px rgba(14, 58, 59, 0.4);
-    border: 1px solid var(--line); background: var(--teal);
-  }
-  .cinema-frame img { width: 100%; height: 100%; object-fit: cover; display: block }
-  .floating-console {
-    position: relative; z-index: 5; max-width: 720px; margin: -42px auto 0; padding-inline: 16px;
-  }
-
-  /* 3-Step Horizontal Clinical Journey */
-  .journey { padding: clamp(44px, 5vw, 72px) 0; border-top: 1px solid var(--line) }
-  .journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px }
-  .j-step { border-top: 2px solid var(--teal); padding-top: 20px }
-  .j-step span { font: 600 .78rem/1 Manrope, sans-serif; letter-spacing: .16em; color: var(--gold) }
-  .j-step h3 { font: 500 1.45rem/1.2 "Playfair Display", serif; color: var(--teal); margin: 10px 0 8px }
-  .j-step p { font-size: .94rem; color: var(--muted) }
-
-  /* Minimal Swiss Dossier Accordion (NO boxy grid!) */
-  .dossier { padding: clamp(54px, 6.5vw, 90px) 0; border-top: 1px solid var(--line) }
-  .dossier-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(28px, 5vw, 68px); align-items: start }
-  .dossier-left { position: sticky; top: 140px }
-  h2 { font: 400 clamp(2rem, 3.5vw, 2.95rem)/1.1 "Playfair Display", Georgia, serif; color: var(--teal) }
-  .dossier-left p { margin: 16px 0 24px; color: var(--muted) }
-
-  .acc-list { border-top: 1px solid var(--teal) }
-  .acc-list details { border-bottom: 1px solid var(--line); padding: 22px 0 }
-  .acc-list summary {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    list-style: none; cursor: pointer;
-  }
-  .acc-list summary::-webkit-details-marker { display: none }
-  .acc-title { font: 500 1.38rem/1.2 "Playfair Display", serif; color: var(--teal) }
-  .acc-tag { font-size: .8rem; font-weight: 700; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin-left: auto }
-  .acc-plus { font-size: 1.4rem; color: var(--teal); font-weight: 300; transition: transform .2s }
-  details[open] .acc-plus { transform: rotate(45deg) }
-  .acc-body { padding: 14px 0 4px; color: var(--muted); font-size: .95rem; display: grid; gap: 14px }
-  .acc-facts { display: flex; flex-wrap: wrap; gap: 18px; font-size: .85rem; color: var(--ink) }
-  .acc-facts strong { color: var(--teal) }
-
-  /* Founder Quiet Editorial Quote Band */
-  .quote-band {
-    background: var(--teal); color: #f6f4ee; padding: clamp(56px, 6.5vw, 92px) 0;
-  }
-  .quote-in { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center }
-  .quote-in blockquote { font: 400 italic clamp(1.55rem, 2.8vw, 2.3rem)/1.32 "Playfair Display", Georgia, serif; color: #faf6ee }
-  .quote-author { margin-top: 20px; font-size: .9rem; color: #c7d9d9 }
-  .quote-author strong { color: var(--gold); font-weight: 600 }
-  .clinic-card {
-    padding: 26px; border-radius: 20px; background: rgba(255,255,255,.06);
-    border: 1px solid rgba(197, 164, 109, 0.3); font-size: .92rem; display: grid; gap: 10px;
-  }
-  .clinic-card strong { color: var(--gold); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase }
-
-  footer { padding: 36px 0 92px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted) }
-  .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
-
-  @media (max-width: 920px) {
-    .nav-in { grid-template-columns: auto 1fr }
-    .nav-left, .nav-tel { display: none }
-    .logo { text-align: left }
-    .cinema-frame { aspect-ratio: 16 / 10 }
-    .floating-console { margin-top: 16px; padding-inline: 0 }
-    .journey-grid, .dossier-grid, .quote-in { grid-template-columns: 1fr }
-    .dossier-left { position: static }
-    .acc-tag { display: none }
-  }
-</style>
+<link rel="stylesheet" href="/demos/dis-klinigi/style.css?v=3">
 </head>
 <body>
-<header class="site-nav">
+
+<header class="site-nav" id="siteNav">
   <div class="wrap nav-in">
-    <nav class="nav-left">
-      <a href="#yolculuk">Süreç</a>
-      <a href="#tedaviler">Tedaviler</a>
-      <a href="#klinik">Nişantaşı</a>
+    <a class="logo" href="#top" aria-label="Nura Dental Studio — başa dön">Nura Dental<small>Nişantaşı · İstanbul</small></a>
+    <nav class="nav-links" id="navLinks" aria-label="Sayfa bölümleri">
+      <a href="#yolculuk" data-nav>Yolculuk</a>
+      <a href="#planlayici" data-nav>Planlayıcı</a>
+      <a href="#hekimler" data-nav>Hekimler</a>
+      <a href="#tedaviler" data-nav>Tedaviler</a>
+      <a href="#yurtdisi" data-nav>Yurt Dışı</a>
+      <a href="#klinik" data-nav>Klinik</a>
+      <a href="#sss" data-nav>SSS</a>
     </nav>
-    <a class="logo" href="#top">Nura Dental<small>Nişantaşı · İstanbul</small></a>
     <div class="nav-right">
-      <span class="nav-tel">+90 212 000 42 10</span>
-      <button type="button" class="pill-btn" data-open-booking="İlk Muayene &amp; Dijital Tarama">Randevu Al</button>
+      <a class="nav-tel" href="tel:+902120004210">+90 212 000 42 10</a>
+      <button type="button" class="btn btn-solid btn-sm" data-open-booking="İlk Muayene &amp; Dijital Tarama">Randevu Al</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
+
+  <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <p class="hero-kicker">İsviçre Protokolleri · 3D Dijital Tarama</p>
-      <h1>Ağrısız. Dijital. <em>Doğal gülüşler.</em></h1>
-      <p class="hero-sub">Klasik klinik telaşı olmadan, tek seansta dijital planlama ve sakin bir mimari atmosfer. Merak ettiğiniz tedaviyi veya Cumartesi müsaitliğini aşağıdaki akıllı çubuğa yazın.</p>
-
-      <div class="cinema-wrap">
-        <div class="cinema-frame">
-          <img src="/demos/assets/dis-klinigi.jpg" alt="Nura Dental Studio Nişantaşı kliniği">
+      <div class="stage">
+        <img class="stage-img" src="/demos/assets/nura-hero.webp" alt="Nura Dental Studio Nişantaşı tedavi odası: petrol mavisi duvarlar, pirinç detaylar ve zeytin ağacı" width="1280" height="720" fetchpriority="high">
+        <div class="stage-in">
+          <div class="stage-top">
+            <p class="eyebrow on-dark"><span class="dot"></span>Nişantaşı · İlk muayenede 3D tarama</p>
+            <h1>Ağrısız tedavi.<br><em>Doğal bir gülüş.</em></h1>
+            <p class="stage-sub">Dişlerinize tek bir işlem yapılmadan önce sonucu ekranda görürsünüz. Mimari bir stüdyo sakinliğinde, net takvim ve yazılı garantiyle.</p>
+            <div class="stage-cta">
+              <button type="button" class="btn btn-brass" data-open-booking="İlk Muayene &amp; Dijital Tarama">30 dk ön muayene planla</button>
+              <a class="btn btn-ghost-light" href="#planlayici">Tedavi planımı oluştur</a>
+            </div>
+          </div>
+          <div class="stage-bottom">
+            <div class="stage-bar" data-demo-bar></div>
+          </div>
+          <aside class="stage-badges" aria-label="Klinik güvenceleri">
+            <div class="badge-g"><strong>10 yıl</strong><span>yazılı parça &amp; işçilik garantisi</span></div>
+            <div class="badge-g"><strong>4,9 / 5</strong><span>2.300+ hasta değerlendirmesi</span></div>
+          </aside>
         </div>
-        <div class="floating-console" data-demo-bar></div>
       </div>
     </div>
   </section>
 
-  <section class="journey" id="yolculuk">
+  <!-- REASSURANCE -->
+  <section class="assure" aria-label="Neden Nura">
+    <div class="wrap assure-grid">
+      <div class="as-item reveal">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-9-5.6-9-13a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7.400-9 13-9 13z"/></svg>
+        <h3>Ağrısız deneyim</h3>
+        <p>Topikal jel + lokal anestezi; isterseniz bilinçli sedasyon. Rahat değilseniz durdururuz.</p>
+      </div>
+      <div class="as-item reveal" style="--d:.07s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 4 10v12l12 6 12-6V10L16 4zM4 10l12 6 12-6M16 16v12"/></svg>
+        <h3>3D rehberli planlama</h3>
+        <p>Tomografi ve ağız içi tarama; cerrahi, dijital rehberle milimetrik uygulanır.</p>
+      </div>
+      <div class="as-item reveal" style="--d:.14s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.500 7 7.500 1-5.500 5.300 1.400 7.700L16 20.400 9.100 24l1.400-7.700L5 11l7.500-1L16 3z"/></svg>
+        <h3>10 yıl yazılı garanti</h3>
+        <p>Her tedavi için numaralı garanti belgesi; yurt dışındaki hastalar için de geçerli.</p>
+      </div>
+      <div class="as-item reveal" style="--d:.21s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="3"/><path d="M5 12h22M11 18h4M11 22h8"/></svg>
+        <h3>Net ve yazılı fiyat</h3>
+        <p>Plan onaylandıktan sonra fiyat sabittir; sürpriz ek ücret ve baskı yok.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMILE JOURNEY -->
+  <section class="section" id="yolculuk">
     <div class="wrap">
-      <div class="journey-grid">
-        <article class="j-step">
-          <span>01 · İLK ZİYARET</span>
-          <h3>Ölçüsüz 3D Tarama</h3>
-          <p>Klasik macun ölçüleri olmadan 3 dakikada ağız içi dijital modeliniz çıkarılır; tüm seçenekleri ekranda birlikte görürsünüz.</p>
+      <header class="sec-head reveal">
+        <p class="eyebrow">Gülüş yolculuğu</p>
+        <h2>Sonucu <em>işlemden önce</em> görürsünüz.</h2>
+        <p>Önce ve sonra arasındaki farkı kaydırarak inceleyin; ardından dört adımlık klinik sürecini keşfedin.</p>
+      </header>
+
+      <div class="ba-layout">
+        <figure class="ba reveal" id="ba">
+          <div class="ba-stage">
+            <img class="ba-img" src="/demos/assets/dis-klinigi-after.jpg" alt="Tedavi sonrası: hizalı, doğal parlaklıkta porselen laminalı gülüş" width="1600" height="1066" loading="lazy">
+            <img class="ba-img ba-before" src="/demos/assets/dis-klinigi-before.jpg" alt="Tedavi öncesi: hafif sararmış ve düzensiz dişler" width="1600" height="1066" loading="lazy">
+            <span class="ba-tag ba-tag-l">Önce</span>
+            <span class="ba-tag ba-tag-r">Sonra</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma kaydırıcısı">
+          </div>
+          <figcaption>
+            <div>
+              <strong>8 porselen lamina · 6 günde tamamlandı</strong>
+              <span>Temsili vaka görseli. Sonuçlar kişiden kişiye değişir.</span>
+            </div>
+            <div class="ba-btns">
+              <button type="button" class="chip-btn" data-ba="100">Önce</button>
+              <button type="button" class="chip-btn" data-ba="50">Yan yana</button>
+              <button type="button" class="chip-btn" data-ba="0">Sonra</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div class="journey reveal" id="journey">
+          <div class="j-tabs" role="tablist" aria-label="Klinik süreci adımları">
+            <button type="button" role="tab" class="j-tab" aria-selected="true" aria-controls="jPanel" id="jt0" data-step="0"><span>01</span><b>Dijital tarama</b><i>Gün 1</i></button>
+            <button type="button" role="tab" class="j-tab" aria-selected="false" aria-controls="jPanel" id="jt1" data-step="1" tabindex="-1"><span>02</span><b>Gülüş provası</b><i>Gün 1</i></button>
+            <button type="button" role="tab" class="j-tab" aria-selected="false" aria-controls="jPanel" id="jt2" data-step="2" tabindex="-1"><span>03</span><b>Kendi laboratuvarımız</b><i>Gün 2–5</i></button>
+            <button type="button" role="tab" class="j-tab" aria-selected="false" aria-controls="jPanel" id="jt3" data-step="3" tabindex="-1"><span>04</span><b>Teslim &amp; garanti</b><i>Gün 6–7</i></button>
+          </div>
+          <div class="j-panel" id="jPanel" role="tabpanel" aria-labelledby="jt0">
+            <div class="j-photo"><img id="jImg" src="/demos/assets/nura-scan.webp" alt="Ağız içi 3D tarayıcı ve ekranda dijital diş modeli" width="1152" height="864" loading="lazy"></div>
+            <div class="j-copy">
+              <p class="j-meta" id="jMeta">Adım 1 / 4 · Gün 1</p>
+              <h3 id="jTitle">Ölçüsüz 3 dakikalık 3D tarama</h3>
+              <p id="jText">Macun ölçüsü yok. Ağız içi tarayıcıyla dijital modeliniz çıkar; tüm seçenekleri ekranda birlikte, sakin bir tempoda değerlendiririz.</p>
+              <div class="j-bar"><span id="jProg"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section class="section planner-sec" id="planlayici">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Tedavi planlayıcı</p>
+        <h2>Derdinizi seçin, <em>yol haritanızı</em> çıkaralım.</h2>
+        <p>Tahmini süre, ziyaret sayısı ve euro bazlı fiyat aralığı. Kesin plan ilk muayenede yazılı olarak verilir.</p>
+      </header>
+
+      <div class="planner reveal">
+        <div class="pl-controls">
+          <fieldset class="pl-block">
+            <legend><b>1</b> Sizi en çok ne rahatsız ediyor?</legend>
+            <div class="concerns" id="concerns" role="radiogroup" aria-label="Şikâyet seçimi"></div>
+          </fieldset>
+
+          <div class="pl-block" id="qtyBlock">
+            <div class="pl-label"><b>2</b> <span id="qtyLabel">Tedavi edilecek diş sayısı</span></div>
+            <div class="stepper">
+              <button type="button" id="qtyMinus" aria-label="Diş sayısını azalt">−</button>
+              <output id="qtyOut" aria-live="polite">6</output>
+              <button type="button" id="qtyPlus" aria-label="Diş sayısını artır">+</button>
+              <input id="qtyRange" type="range" min="1" max="12" value="6" aria-label="Diş sayısı">
+            </div>
+          </div>
+
+          <div class="pl-block">
+            <div class="pl-label"><b>3</b> Nereden geliyorsunuz?</div>
+            <div class="seg" role="group" aria-label="Hasta tipi">
+              <button type="button" class="seg-btn" id="segLocal" aria-pressed="true">İstanbul’dayım</button>
+              <button type="button" class="seg-btn" id="segIntl" aria-pressed="false">Yurt dışından geliyorum</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-result" id="plResult" aria-live="polite">
+          <div class="pl-top">
+            <p class="pl-kicker" id="plKicker">Önerilen plan</p>
+            <h3 id="plTitle">—</h3>
+            <p class="pl-total-label">Tahmini tutar</p>
+            <p class="pl-total" id="plTotal">—</p>
+            <p class="pl-sub" id="plSub">—</p>
+          </div>
+          <dl class="pl-facts">
+            <div><dt>Süre</dt><dd id="plDur">—</dd></div>
+            <div><dt id="plVisitsLabel">Ziyaret</dt><dd id="plVisits">—</dd></div>
+            <div><dt>Garanti</dt><dd id="plWarranty">—</dd></div>
+          </dl>
+          <div class="pl-alts">
+            <p class="pl-alt-title">Diğer seçenekler</p>
+            <ul id="plAlts"></ul>
+          </div>
+          <div class="pl-cta">
+            <button type="button" class="btn btn-brass" id="plBook">Bu planla randevu talebi</button>
+            <button type="button" class="btn btn-ghost-light" id="plAsk">Hekime sor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="section" id="hekimler">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Hekim kadromuz</p>
+        <h2>Üç uzman, <em>tek bir plan.</em></h2>
+        <p>Vakanız üç hekimin ortak değerlendirmesiyle planlanır; tedavi boyunca tek bir sorumlu hekiminiz olur.</p>
+      </header>
+      <div class="docs">
+        <article class="doc reveal">
+          <div class="doc-ph"><img src="/demos/assets/dis-klinigi-selin.jpg" alt="Dt. Selin Demirtaş, kurucu ve estetik diş hekimi" width="825" height="1100" loading="lazy"></div>
+          <div class="doc-body">
+            <p class="doc-role">Kurucu · Estetik Diş Hekimi</p>
+            <h3>Dt. Selin Demirtaş</h3>
+            <p>Gülüş tasarımı ve porselen lamina. 14 yıllık deneyim; dijital gülüş analizi protokolünün geliştiricisi.</p>
+            <ul class="tags"><li>Lamina</li><li>Gülüş tasarımı</li><li>TR · EN</li></ul>
+            <button type="button" class="link-btn" data-doc-book="Gülüş Tasarımı &amp; Lamina" data-note="Dt. Selin Demirtaş ile görüşmek istiyorum.">Selin Hanım ile randevu →</button>
+          </div>
         </article>
-        <article class="j-step">
-          <span>02 · ÖN İZLEME</span>
-          <h3>Aynada Gülüş Provası</h3>
-          <p>Dişlerinize tek bir işlem yapılmadan önce yeni gülüşünüzün geçici provasını kendi yüzünüzde canlı deneyimlersiniz.</p>
+        <article class="doc doc-mid reveal" style="--d:.08s">
+          <div class="doc-ph"><img src="/demos/assets/dis-klinigi-kerem.jpg" alt="Dr. Kerem Alkan, ağız, diş ve çene cerrahı" width="825" height="1100" loading="lazy"></div>
+          <div class="doc-body">
+            <p class="doc-role">Ağız, Diş &amp; Çene Cerrahı</p>
+            <h3>Dr. Kerem Alkan</h3>
+            <p>3D rehberli implant ve kemik rejenerasyonu. Zürih’te tamamladığı fellowship ile dikişsiz cerrahi protokolünü uyguluyor.</p>
+            <ul class="tags"><li>İmplant</li><li>Kemik grefti</li><li>TR · EN · DE</li></ul>
+            <button type="button" class="link-btn" data-doc-book="İsviçre İmplant Değerlendirmesi" data-note="Dr. Kerem Alkan ile implant değerlendirmesi istiyorum.">Kerem Bey ile randevu →</button>
+          </div>
         </article>
-        <article class="j-step">
-          <span>03 · TESLİM</span>
-          <h3>5–7 Günde Kalıcı Sonuç</h3>
-          <p>Kendi dijital laboratuvarımız sayesinde hem İstanbul’dan hem Avrupa’dan gelen hastalar için öngörülebilir net takvim.</p>
+        <article class="doc reveal" style="--d:.16s">
+          <div class="doc-ph"><img src="/demos/assets/dis-klinigi-ece.jpg" alt="Uzm. Dt. Ece Yalçın, ortodonti uzmanı" width="825" height="1100" loading="lazy"></div>
+          <div class="doc-body">
+            <p class="doc-role">Ortodonti Uzmanı</p>
+            <h3>Uzm. Dt. Ece Yalçın</h3>
+            <p>Şeffaf plak ve çocuk ortodontisi. Tedavi sonunu ilk seansta 3D simülasyonla gösterir.</p>
+            <ul class="tags"><li>Şeffaf plak</li><li>Çocuk ortodontisi</li><li>TR · EN</li></ul>
+            <button type="button" class="link-btn" data-doc-book="Şeffaf Plak Muayenesi" data-note="Uzm. Dt. Ece Yalçın ile görüşmek istiyorum.">Ece Hanım ile randevu →</button>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="dossier" id="tedaviler">
-    <div class="wrap dossier-grid">
-      <div class="dossier-left">
-        <p class="hero-kicker" style="text-align:left">Klinik Uzmanlıkları</p>
-        <h2>Tedaviyi seçin, süreyi ve detayları anında görün</h2>
-        <p>Her tedavide başlamadan önce sabit plan ve yazılı garanti belgesi paylaşıyoruz.</p>
-        <button type="button" class="pill-btn" data-open-booking="İlk Muayene &amp; Dijital Tarama">30 Dk Ön Muayene Planla →</button>
+  <!-- TREATMENTS -->
+  <section class="section treat" id="tedaviler">
+    <div class="wrap treat-grid">
+      <div class="treat-left reveal">
+        <p class="eyebrow">Tedaviler</p>
+        <h2>Her tedavi için <em>sabit plan</em> ve yazılı garanti.</h2>
+        <p>Süre, konfor ve kontrol detaylarını başlamadan önce paylaşırız.</p>
+        <figure class="treat-photo"><img src="/demos/assets/nura-lab.webp" alt="Laboratuvarda taş tabak üzerinde porselen lamina örnekleri ve pirinç cımbız" width="1152" height="864" loading="lazy"></figure>
       </div>
-      <div class="acc-list">
+      <div class="acc-list reveal">
         <details open>
-          <summary><span class="acc-title">İsviçre İmplant &amp; Dikişsiz Cerrahi</span><span class="acc-tag">20–30 dk</span><span class="acc-plus">+</span></summary>
+          <summary><span class="acc-title">İsviçre İmplant &amp; Dikişsiz Cerrahi</span><span class="acc-tag">20–30 dk</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body">
-            <p>3 boyutlu tomografi rehberliğinde minimal invaziv yerleştirme; aynı gün sosyal hayata dönüş ve uluslararası sertifikalı ömür boyu parça garantisi.</p>
-            <div class="acc-facts"><span><strong>Konfor:</strong> Lokal anestezi · Ağrısız</span><span><strong>Kontrol:</strong> 3D Tomografi dahil</span></div>
-            <div><button type="button" class="pill-btn" data-open-booking="İsviçre İmplant Değerlendirmesi">İmplant Randevusu Al</button></div>
+            <p>3 boyutlu tomografi rehberliğinde minimal invaziv yerleştirme; aynı gün sosyal hayata dönüş ve uluslararası sertifikalı parça garantisi.</p>
+            <div class="acc-facts"><span><strong>Konfor:</strong> Lokal anestezi · ağrısız</span><span><strong>Kontrol:</strong> 3D tomografi dahil</span></div>
+            <div><button type="button" class="btn btn-solid btn-sm" data-open-booking="İsviçre İmplant Değerlendirmesi">İmplant randevusu al</button></div>
           </div>
         </details>
         <details>
-          <summary><span class="acc-title">Porselen Lamina &amp; Gülüş Tasarımı</span><span class="acc-tag">5–7 gün</span><span class="acc-plus">+</span></summary>
+          <summary><span class="acc-title">Porselen Lamina &amp; Gülüş Tasarımı</span><span class="acc-tag">5–7 gün</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body">
             <p>Doğal mine geçirgenliğinde ince yaprak porselenler. İşlem öncesi 3D mock-up provasıyla sonucu önceden onaylarsınız.</p>
-            <div class="acc-facts"><span><strong>Süre:</strong> 2–3 ziyaret</span><span><strong>Prova:</strong> Aynada canlı onay</span></div>
-            <div><button type="button" class="pill-btn" data-open-booking="Gülüş Tasarımı &amp; Lamina">Gülüş Tasarımı Planla</button></div>
+            <div class="acc-facts"><span><strong>Süre:</strong> 2–3 ziyaret</span><span><strong>Prova:</strong> aynada canlı onay</span></div>
+            <div><button type="button" class="btn btn-solid btn-sm" data-open-booking="Gülüş Tasarımı &amp; Lamina">Gülüş tasarımı planla</button></div>
           </div>
         </details>
         <details>
-          <summary><span class="acc-title">Şeffaf Plak (Telsiz Ortodonti)</span><span class="acc-tag">6–14 ay</span><span class="acc-plus">+</span></summary>
+          <summary><span class="acc-title">Şeffaf Plak (Telsiz Ortodonti)</span><span class="acc-tag">6–14 ay</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body">
             <p>Konuşurken görünmeyen, yemek yerken çıkarılabilen dijital ortodonti. İlk muayenede tedavi sonu simülasyonunu anında görürsünüz.</p>
-            <div><button type="button" class="pill-btn" data-open-booking="Şeffaf Plak Muayenesi">3D Simülasyon Al</button></div>
+            <div><button type="button" class="btn btn-solid btn-sm" data-open-booking="Şeffaf Plak Muayenesi">3D simülasyon al</button></div>
           </div>
         </details>
         <details>
-          <summary><span class="acc-title">Klinik Diş Beyazlatma &amp; Airflow</span><span class="acc-tag">45 dk</span><span class="acc-plus">+</span></summary>
+          <summary><span class="acc-title">Klinik Diş Beyazlatma &amp; Airflow</span><span class="acc-tag">45 dk</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body">
-            <p>Hassasiyet önleyici jel protokolü ve İsviçre ılık su Airflow temizliğiyle tek seansta 3–4 tona kadar güvenli aydınlatma.</p>
-            <div><button type="button" class="pill-btn" data-open-booking="Klinik Diş Beyazlatma">Tek Seans Ayırt</button></div>
+            <p>Hassasiyet önleyici jel protokolü ve ılık su Airflow temizliğiyle tek seansta 3–4 tona kadar güvenli aydınlatma.</p>
+            <div><button type="button" class="btn btn-solid btn-sm" data-open-booking="Klinik Diş Beyazlatma">Tek seans ayır</button></div>
           </div>
         </details>
         <details>
-          <summary><span class="acc-title">Avrupa &amp; Yurt Dışı Hasta Koordinasyonu</span><span class="acc-tag">TR · EN · DE</span><span class="acc-plus">+</span></summary>
+          <summary><span class="acc-title">Mikroskopik Kanal &amp; Koruyucu Bakım</span><span class="acc-tag">1–2 seans</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body">
-            <p>Viyana, Almanya ve Avrupa’dan gelen hastalar için seyahat öncesi online planlama, havalimanı transferi ve 5 günlük yoğunlaştırılmış takvim.</p>
-            <div><button type="button" class="pill-btn" data-open-booking="Yurt Dışı Hasta Planlaması">Online Plan Oluştur</button></div>
+            <p>Ameliyat mikroskobu altında kanal tedavisi, kompozit dolgu ve yıllık kontrol paketleri. Acil ağrılarda aynı gün randevu ayırırız.</p>
+            <div><button type="button" class="btn btn-solid btn-sm" data-open-booking="İlk Muayene &amp; Dijital Tarama">Aynı gün muayene iste</button></div>
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="quote-band" id="klinik">
-    <div class="wrap quote-in">
-      <div>
-        <blockquote>“Bir diş kliniğine girdiğinizde kendinizi hastanede değil, huzurlu bir mimari stüdyoda hissetmelisiniz. Doğru planlama ve sakin bir hekim iletişimi her şeyi değiştirir.”</blockquote>
-        <p class="quote-author"><strong>Dt. Selin Demirtaş</strong> · Kurucu · Estetik Diş Hekimi · Dr. Kerem Alkan &amp; Uzm. Dt. Ece Yalçın ile</p>
+  <!-- INTERNATIONAL -->
+  <section class="intl" id="yurtdisi">
+    <div class="wrap intl-grid">
+      <div class="intl-left reveal">
+        <p class="eyebrow on-dark">Yurt dışı hastalar · TR · EN · DE</p>
+        <h2>İstanbul’a gelmeden önce <em>her şey netleşsin.</em></h2>
+
+        <div class="lang-tabs" role="tablist" aria-label="Karşılama dili">
+          <button type="button" role="tab" class="lang-tab" aria-selected="true" data-lang="tr">Türkçe</button>
+          <button type="button" role="tab" class="lang-tab" aria-selected="false" data-lang="en" tabindex="-1">English</button>
+          <button type="button" role="tab" class="lang-tab" aria-selected="false" data-lang="de" tabindex="-1">Deutsch</button>
+        </div>
+        <div class="coord-card">
+          <div class="coord-av" aria-hidden="true">ZA</div>
+          <div>
+            <p class="coord-name">Zeynep Aydın <span>· Hasta koordinatörü</span></p>
+            <p class="coord-msg" id="coordMsg" lang="tr">Röntgeninizi veya birkaç fotoğrafınızı paylaşın; hekimlerimiz 24 saat içinde ön planı ve tahmini bütçeyi hazırlasın. Uçuş, transfer ve otel organizasyonunu ben yaparım.</p>
+          </div>
+        </div>
+        <div class="intl-cta">
+          <button type="button" class="btn btn-brass" data-open-booking="Yurt Dışı Hasta Planlaması">Online ön plan iste</button>
+          <button type="button" class="btn btn-ghost-light" data-open-console="Avrupa’dan tedavi için gelmek istiyorum, nasıl planlanır?">Koordinatöre sor</button>
+        </div>
+        <ul class="intl-points">
+          <li>Havalimanı karşılama &amp; özel transfer</li>
+          <li>Plan onaylanınca sabit fiyat, taksit seçeneği</li>
+          <li>10 yıllık garanti, Avrupa’dan kontrol desteği</li>
+        </ul>
       </div>
-      <div class="clinic-card">
-        <strong>Teşvikiye · Nişantaşı</strong>
-        <p>Teşvikiye Cad. No: 42, Kat 3, Şişli / İstanbul</p>
-        <p>Pzt–Cum 09:30–19:00 · Cumartesi 10:00–17:00</p>
-        <button type="button" class="pill-btn" style="background:var(--gold);color:#0e2424;margin-top:6px" data-open-console="Cumartesi günü boş randevu saatiniz var mı?">Cumartesi Boş Saatleri Sor →</button>
+
+      <ol class="trip reveal" aria-label="5 günlük İstanbul programı örneği">
+        <li><b>Gün 1</b><div><h3>Karşılama &amp; 3D tarama</h3><p>Havalimanı transferi, dinlenme, akşam kliniğe kısa uğrayış ve dijital tarama.</p></div></li>
+        <li><b>Gün 2</b><div><h3>Prova &amp; hazırlık</h3><p>Gülüş provası onayı, cerrahi veya preparasyon seansı.</p></div></li>
+        <li><b>Gün 3–4</b><div><h3>Laboratuvar süreci</h3><p>Porselenler kendi laboratuvarımızda üretilirken İstanbul’u keşfedin.</p></div></li>
+        <li><b>Gün 5</b><div><h3>Teslim &amp; garanti</h3><p>Son rötuş, yazılı garanti belgesi ve uçuş öncesi kontrol.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CLINIC -->
+  <section class="section" id="klinik">
+    <div class="wrap clinic-grid">
+      <figure class="clinic-photo reveal">
+        <img src="/demos/assets/nura-lounge.webp" alt="Nura Dental Studio bekleme salonu: petrol mavisi kadife koltuk, pirinç lamba ve kireç taşı detaylar" width="1152" height="864" loading="lazy">
+        <figcaption>Bekleme salonu — kahve, çay ve sessizlik.</figcaption>
+      </figure>
+      <div class="clinic-info reveal" style="--d:.08s">
+        <p class="eyebrow">Nişantaşı kliniği</p>
+        <h2>Hastane değil, <em>sakin bir stüdyo.</em></h2>
+        <blockquote>“Bir diş kliniğine girdiğinizde kendinizi hastanede değil, huzurlu bir mimari stüdyoda hissetmelisiniz.” <cite>— Dt. Selin Demirtaş</cite></blockquote>
+        <div class="addr-card">
+          <div class="addr-row">
+            <h3>Adres</h3>
+            <p>Teşvikiye Cad. No: 42, Kat 3<br>Şişli / İstanbul</p>
+            <p class="addr-note">Osmanbey metro (M2) 6 dk yürüme · asansörlü bina · vale hizmeti</p>
+          </div>
+          <div class="addr-row">
+            <h3>Çalışma saatleri <span class="open-pill" id="openPill">—</span></h3>
+            <table class="hours" id="hours">
+              <tr data-d="1"><th>Pazartesi</th><td>09:30 – 19:00</td></tr>
+              <tr data-d="2"><th>Salı</th><td>09:30 – 19:00</td></tr>
+              <tr data-d="3"><th>Çarşamba</th><td>09:30 – 19:00</td></tr>
+              <tr data-d="4"><th>Perşembe</th><td>09:30 – 19:00</td></tr>
+              <tr data-d="5"><th>Cuma</th><td>09:30 – 19:00</td></tr>
+              <tr data-d="6"><th>Cumartesi</th><td>10:00 – 17:00</td></tr>
+              <tr data-d="0"><th>Pazar</th><td>Kapalı · acil hat açık</td></tr>
+            </table>
+          </div>
+          <div class="addr-actions">
+            <button type="button" class="btn btn-solid btn-sm" data-open-console="Cumartesi günü boş randevu saatiniz var mı?">Cumartesi boş saatleri sor</button>
+            <a class="btn btn-line btn-sm" href="tel:+902120004210">Ara: +90 212 000 42 10</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="sss">
+    <div class="wrap faq-grid">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Sık sorulanlar</p>
+        <h2>Aklınızdaki <em>sorular.</em></h2>
+        <p>Cevabı burada yoksa asistana yazın; klinik bilgileriyle anında yanıtlar.</p>
+        <button type="button" class="btn btn-solid btn-sm" data-open-console="Tedavi hakkında bir sorum var">Asistana sor</button>
+      </header>
+      <div class="acc-list reveal">
+        <details>
+          <summary><span class="acc-title">İmplant ağrılı mı, ne kadar sürer?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>İşlem lokal anestezi altında yapılır ve ağrısızdır; tek implant ortalama 20–30 dakika sürer. Sonraki gün hafif hassasiyet normaldir, çoğu hasta ertesi gün işine döner. Kalıcı diş 8–12 hafta sonra takılır.</p></div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Lamina dişlerime zarar verir mi?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>Minimal invaziv preparasyonla yalnızca 0,3–0,5 mm mine inceltilir; bazı vakalarda hiç aşındırma gerekmez. Sonucu işlemden önce geçici prova ile aynada görür, onayınızdan sonra ilerleriz.</p></div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Fiyatlar nasıl belirleniyor?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>Ön muayene ve dijital röntgenden sonra yazılı bir tedavi planı ve sabit fiyat veririz. Planlayıcıdaki aralıklar yönlendiricidir; ilk muayene ücreti tedaviye başlarsanız bedelden düşülür.</p></div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Yurt dışından kaç gün kalmam gerekir?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>Lamina ve zirkonyum için genellikle 5 gün yeterlidir. İmplantta ilk seyahat 3–4 gün, 8–12 hafta sonraki ikinci seyahat 4–5 gün sürer. Her şey gelmeden önce takvime bağlanır.</p></div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Garanti neleri kapsıyor?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>Numaralı belgede materyal, laboratuvar ve işçilik 10 yıla kadar güvence altındadır. Yıllık kontrole gelmeniz yeterlidir; Avrupa’dan gelen hastalar için kontrol randevuları önceden planlanır.</p></div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Çocuklar için de muayene yapıyor musunuz?</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>Evet. Uzm. Dt. Ece Yalçın 6 yaş üzeri çocuk ortodontisi ve koruyucu bakım sunar; ilk ziyaret korkutmayan, oyun temelli bir tanışma seansıdır.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-in reveal">
+        <h2>Yeni gülüşünüzün ilk adımı<br><em>30 dakikalık bir tanışma.</em></h2>
+        <p>3D tarama, hekim görüşmesi ve yazılı plan — taahhüt yok.</p>
+        <div class="final-cta">
+          <button type="button" class="btn btn-brass" data-open-booking="İlk Muayene &amp; Dijital Tarama">Muayene randevusu al</button>
+          <button type="button" class="btn btn-ghost-light" data-open-console="İlk muayenede neler yapılıyor?">İlk muayene nasıl geçer?</button>
+        </div>
       </div>
     </div>
   </section>
@@ -258,12 +428,12 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span>© Nura Dental Studio · Otomo Smart Web Sektör Demosu</span>
+    <span>© Nura Dental Studio · Teşvikiye Cad. No: 42, Şişli / İstanbul · Otomo Smart Web Sektör Demosu</span>
     <a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a>
   </div>
 </footer>
 
-<script defer src="/demos/dis-klinigi/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<script defer src="/demos/dis-klinigi/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

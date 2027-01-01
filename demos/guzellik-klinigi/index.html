@@ -14,22 +14,22 @@
     --cream: #EFE7DC;
     --espresso: #201A17;
     --terra: #B57B63;
-    --muted: #706258;
+    --terra-ink: #8E5440;
+    --muted: #6B5D53;
     --line: #E0D6C9;
-    /* Light Warm Parchment Console Theme! */
     --dc-bg: #FFFFFF;
     --dc-surface: #FAF6F1;
-    --dc-accent: #B57B63;
+    --dc-accent: #8E5440;
     --dc-accent-ink: #FFFFFF;
     --dc-text: #201A17;
-    --dc-muted: #786A60;
+    --dc-muted: #6B5D53;
     --dc-border: #E0D6C9;
     --dc-chip-bg: #F7F3EE;
     --dc-bubble-ai: #F7F3EE;
     --dc-input-bg: #FFFFFF;
     --dc-bar-bg: #FFFFFF;
     --dc-bar-text: #201A17;
-    --dc-bar-muted: #786A60;
+    --dc-bar-muted: #6B5D53;
     --dc-bar-border: #D5C8B8;
     --dc-bar-radius: 14px;
     --dc-bar-btn-radius: 10px;
@@ -37,200 +37,549 @@
     --dc-bar-chip-bg: #FFFFFF;
     --dc-bar-chip-text: #201A17;
     --dc-bar-chip-border: #DFD5C8;
-    --dc-dock-bg: rgba(255, 253, 250, 0.96);
+    --dc-dock-bg: rgba(255, 252, 247, 0.97);
     --dc-dock-text: #201A17;
-    --dc-dock-border: rgba(181, 123, 99, 0.42);
+    --dc-dock-border: rgba(181, 123, 99, 0.5);
     --dc-dock-kbd-bg: rgba(32, 26, 23, 0.07);
     --dc-dock-shadow: 0 20px 50px -16px rgba(32, 26, 23, 0.28);
+    --nav-h: 74px;
+    --band-h: max(210px, 30vh);
   }
   * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth }
-  body { background: var(--ivory); color: var(--espresso); font: 16px/1.65 "DM Sans", Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dc-demo-bar-h, 40px) + var(--nav-h) + 10px) }
+  body { background: var(--ivory); color: var(--espresso); font: 16px/1.65 "DM Sans", Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased; overflow-x: hidden }
   a { color: inherit; text-decoration: none }
+  button { font-family: inherit }
+  img { max-width: 100% }
+  :focus-visible { outline: 2px solid var(--terra-ink); outline-offset: 3px; border-radius: 4px }
 
-  /* 50 / 50 Sticky Vogue Split-Screen Layout */
-  .split-layout { display: grid; grid-template-columns: 46% 54%; min-height: calc(100vh - var(--dc-demo-bar-h)) }
-  .left-visual {
-    position: sticky; top: var(--dc-demo-bar-h); height: calc(100vh - var(--dc-demo-bar-h));
-    overflow: hidden; background: #261e1a;
-  }
-  .left-visual img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.96) }
-  .left-visual::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(24,18,15,.44) 0%, rgba(24,18,15,.04) 36%, rgba(18,13,11,.84) 100%);
-  }
-  .left-top {
-    position: absolute; top: 28px; left: 30px; right: 30px; z-index: 2;
-    display: flex; justify-content: space-between; align-items: center; color: #fff;
-  }
-  .left-logo { font: 500 1.45rem/1 "Bodoni Moda", Georgia, serif; letter-spacing: .12em; text-transform: uppercase }
-  .left-est { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .88 }
-  .left-caption {
-    position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 2; color: #fff;
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-    text-shadow: 0 2px 14px rgba(14, 10, 8, 0.55);
-  }
-  .left-caption p { font: italic 400 1.35rem/1.25 "Bodoni Moda", serif; max-width: 24ch }
-  .left-caption span { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; opacity: .85; white-space: nowrap }
+  /* ---------- split layout ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 54%); width: 100%; min-height: calc(100vh - var(--dc-demo-bar-h)) }
 
-  .right-editorial { padding: clamp(32px, 4.5vw, 68px) clamp(22px, 4.5vw, 64px) 110px; display: flex; flex-direction: column; gap: 56px }
-  .ed-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
-  .ed-nav-links { display: flex; gap: 22px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
-  .ed-nav-links a:hover { color: var(--espresso) }
-  .btn-ed {
-    padding: 11px 20px; border-radius: 99px; background: var(--espresso); color: var(--ivory);
-    font: 600 .8rem/1 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase;
-    border: none; cursor: pointer; transition: background .16s;
+  .visual {
+    position: sticky; top: var(--dc-demo-bar-h); height: calc(100vh - var(--dc-demo-bar-h)); min-height: 520px;
+    overflow: hidden; background: #261e1a; isolation: isolate;
   }
-  .btn-ed:hover { background: var(--terra) }
+  .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.07); transition: opacity 1.2s ease, transform 7s cubic-bezier(.2,.6,.2,1); will-change: opacity, transform }
+  .ph.is-on { opacity: 1; transform: scale(1) }
+  .visual::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(24,18,15,.5) 0%, rgba(24,18,15,.02) 34%, rgba(18,13,11,.04) 52%, rgba(18,13,11,.82) 100%);
+  }
+  .v-top { position: absolute; z-index: 3; top: 26px; left: 30px; right: 30px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff }
+  .v-logo { font: 500 1.4rem/1 "Bodoni Moda", Georgia, serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap }
+  .v-est { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .92 }
+  .v-cap { position: absolute; z-index: 3; left: 30px; right: 76px; bottom: 30px; color: #fff; text-shadow: 0 2px 14px rgba(14,10,8,.55); transition: opacity .45s ease, transform .45s ease }
+  .v-cap.is-swap { opacity: 0; transform: translateY(8px) }
+  .v-label { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 10px; opacity: .95 }
+  .v-label::before { content: ""; width: 28px; height: 1px; background: currentColor }
+  .v-quote { font: italic 400 1.42rem/1.28 "Bodoni Moda", Georgia, serif; max-width: 25ch }
+  .v-ticks { position: absolute; z-index: 3; right: 28px; top: 50%; display: flex; flex-direction: column; gap: 9px; align-items: flex-end }
+  .v-ticks i { display: block; height: 2px; width: 14px; background: rgba(255,255,255,.5); transition: width .4s ease, background .4s ease }
+  .v-ticks i.is-on { width: 34px; background: #fff }
 
-  .ed-hero .kicker { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); margin-bottom: 14px }
-  .ed-hero h1 { font: 400 clamp(2.5rem, 4.5vw, 4rem)/1.03 "Bodoni Moda", Georgia, serif; letter-spacing: -.01em }
-  .ed-hero h1 em { font-style: italic; color: var(--terra) }
-  .ed-hero p.lede { margin: 18px 0 26px; color: var(--muted); font-size: 1rem; max-width: 48ch }
-  .ed-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px }
-  .ed-ask-link {
-    background: none; border: none; padding: 6px 0;
-    border-bottom: 1px solid var(--terra); color: var(--espresso);
-    font: 600 .86rem/1.2 "DM Sans", sans-serif; cursor: pointer;
-    transition: color .15s;
-  }
-  .ed-ask-link:hover { color: var(--terra) }
-  .mood-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px }
+  .content { min-width: 0; padding: 0 clamp(22px, 4.5vw, 66px) 130px }
 
-  /* Interactive Skin Mood Selector */
-  .mood-box { padding: 28px; border-radius: 22px; background: #fff; border: 1px solid var(--line) }
-  .mood-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px }
-  .mood-box h2 { font: 400 1.75rem/1.15 "Bodoni Moda", serif; margin-bottom: 18px }
-  .mood-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px }
-  .mood-pill {
-    padding: 9px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--ivory);
-    font: 600 .82rem/1 "DM Sans", sans-serif; color: var(--muted); cursor: pointer; transition: all .15s;
+  .ed-nav {
+    position: sticky; top: var(--dc-demo-bar-h); z-index: 30; height: var(--nav-h);
+    margin: 0 calc(-1 * clamp(22px, 4.5vw, 66px)); padding: 0 clamp(22px, 4.5vw, 66px);
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    background: rgba(247,243,238,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .mood-pill.is-active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso) }
-  .mood-result {
-    padding: 22px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line);
-    display: grid; gap: 10px;
-  }
-  .mood-result-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
-  .mood-result h3 { font: 500 1.4rem/1.2 "Bodoni Moda", serif }
-  .mood-result .m-time { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--terra) }
-  .mood-result p { font-size: .94rem; color: var(--muted) }
+  .ed-links { display: flex; gap: clamp(10px, 1.4vw, 20px); overflow-x: auto; scrollbar-width: none; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-width: 0 }
+  .ed-links a { padding: 8px 0; border-bottom: 1px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s }
+  .ed-links a:hover { color: var(--espresso) }
+  .ed-links a.is-on { color: var(--espresso); border-bottom-color: var(--terra) }
 
-  /* Editorial Hairline Menu */
-  .menu-sec h2 { font: 400 1.95rem/1.15 "Bodoni Moda", serif; margin-bottom: 18px }
-  .ed-list { border-top: 1px solid var(--espresso) }
-  .ed-item {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
-    padding: 18px 0; border-bottom: 1px solid var(--line);
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 99px;
+    background: var(--espresso); color: var(--ivory); border: 1px solid var(--espresso);
+    font: 600 .78rem/1 "DM Sans", sans-serif; letter-spacing: .09em; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, border-color .2s, transform .2s; white-space: nowrap;
   }
-  .ed-item strong { font: 500 1.15rem/1.2 "Bodoni Moda", serif; display: block }
-  .ed-item small { font-size: .88rem; color: var(--muted) }
-  .ed-item button {
-    flex: none; background: none; border: none; color: var(--terra);
-    font: 700 .78rem/1 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase;
-    cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
+  .btn:hover { background: var(--terra-ink); border-color: var(--terra-ink); transform: translateY(-1px) }
+  .btn.ghost { background: transparent; color: var(--espresso) }
+  .btn.ghost:hover { background: var(--espresso); color: var(--ivory); border-color: var(--espresso) }
+  .ask {
+    background: none; border: none; padding: 10px 0; min-height: 44px; border-bottom: 1px solid var(--terra);
+    color: var(--espresso); font: 600 .86rem/1.2 "DM Sans", sans-serif; cursor: pointer; transition: color .2s; text-align: left;
   }
+  .ask:hover { color: var(--terra-ink) }
 
-  .ed-foot {
-    padding-top: 24px; border-top: 1px solid var(--line);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-size: .86rem; color: var(--muted);
+  section { padding: clamp(56px, 8vw, 96px) 0 0 }
+  .kicker { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 14px; display: flex; gap: 12px; align-items: center }
+  .kicker b { font: 500 .95rem/1 "Bodoni Moda", serif; letter-spacing: 0; color: var(--espresso) }
+  h2.h { font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.1 "Bodoni Moda", Georgia, serif; letter-spacing: -.01em; margin-bottom: 14px }
+  h2.h em { font-style: italic; color: var(--terra-ink) }
+  .sub { color: var(--muted); max-width: 54ch; margin-bottom: 30px }
+
+  /* hero */
+  .hero { padding-top: clamp(40px, 6vw, 72px) }
+  .hero h1 { font: 400 clamp(2.6rem, 4.9vw, 4.4rem)/1.0 "Bodoni Moda", Georgia, serif; letter-spacing: -.015em }
+  .hero h1 em { font-style: italic; color: var(--terra-ink) }
+  .lede { margin: 22px 0 28px; color: var(--muted); font-size: 1.04rem; max-width: 50ch }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--espresso) }
+  .facts div { padding: 16px 16px 0 0 }
+  .facts div + div { padding-left: 16px; border-left: 1px solid var(--line) }
+  .facts strong { display: block; font: 400 1.9rem/1 "Bodoni Moda", serif }
+  .facts span { display: block; font-size: .82rem; color: var(--muted); margin-top: 6px; line-height: 1.4 }
+
+  /* mood selector */
+  .mood-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px }
+  .pill {
+    min-height: 44px; padding: 11px 17px; border-radius: 99px; border: 1px solid var(--line); background: #fff;
+    font: 600 .84rem/1 "DM Sans", sans-serif; color: var(--muted); cursor: pointer; transition: all .2s;
   }
+  .pill:hover { border-color: var(--terra); color: var(--espresso) }
+  .pill.is-on { background: var(--espresso); color: var(--ivory); border-color: var(--espresso) }
+  .card { padding: clamp(22px, 3vw, 34px); border-radius: 22px; background: #fff; border: 1px solid var(--line) }
+  .mood-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 12px }
+  .mood-top h3 { font: 400 1.7rem/1.15 "Bodoni Moda", serif; min-width: 0; overflow-wrap: anywhere }
+  .price { font: 500 1.35rem/1 "Bodoni Moda", serif; white-space: nowrap; color: var(--terra-ink) }
+  .price small { display: block; font: 600 .68rem/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; text-align: right }
+  .meta { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 12px }
+  .card p.d { color: var(--muted); font-size: .96rem; margin-bottom: 16px }
+  .steps-mini { list-style: none; display: grid; gap: 8px; margin-bottom: 24px; padding-top: 16px; border-top: 1px solid var(--line) }
+  .steps-mini li { display: flex; gap: 12px; font-size: .92rem; color: var(--espresso) }
+  .steps-mini li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 10px; border-radius: 50%; background: var(--terra) }
+  .card-fade { transition: opacity .3s ease, transform .3s ease }
+  .card-fade.is-swap { opacity: 0; transform: translateY(6px) }
+
+  /* menu */
+  .menu { border-top: 1px solid var(--espresso) }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 24px; align-items: center;
+    padding: 22px 0; border-bottom: 1px solid var(--line); transition: background .25s, padding .25s;
+  }
+  .row:hover, .row:focus-within { background: linear-gradient(90deg, rgba(181,123,99,.09), transparent); padding-left: 10px }
+  .row h3 { font: 500 1.2rem/1.2 "Bodoni Moda", serif; margin-bottom: 4px; overflow-wrap: anywhere }
+  .row p { font-size: .9rem; color: var(--muted); max-width: 46ch }
+  .row .dur { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terra-ink); white-space: nowrap; text-align: right }
+  .row .pr { font: 500 1.2rem/1.2 "Bodoni Moda", serif; white-space: nowrap; text-align: right; min-width: 108px }
+  .row .pr small { display: block; font: 500 .72rem/1.2 "DM Sans", sans-serif; color: var(--muted); letter-spacing: .02em }
+  .row .go { grid-column: 1 / -1; display: flex; gap: 20px; flex-wrap: wrap; align-items: center }
+  .link { background: none; border: none; min-height: 44px; padding: 10px 0; color: var(--terra-ink); font: 700 .76rem/1 "DM Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-decoration: underline; text-underline-offset: 5px }
+  .link:hover { color: var(--espresso) }
+  .note { font-size: .82rem; color: var(--muted); margin-top: 16px }
+
+  /* quiz */
+  .quiz { position: relative; padding: clamp(24px, 3.2vw, 40px); border-radius: 24px; background: var(--cream); border: 1px solid var(--line); overflow: hidden }
+  .q-prog { display: flex; gap: 6px; margin-bottom: 22px }
+  .q-prog i { flex: 1; height: 3px; border-radius: 3px; background: rgba(32,26,23,.14); transition: background .4s }
+  .q-prog i.is-on { background: var(--terra-ink) }
+  .q-step { display: none }
+  .q-step.is-on { display: block; animation: rise .5s ease both }
+  .q-n { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 8px }
+  .q-step h3 { font: 400 clamp(1.4rem, 2.2vw, 1.75rem)/1.2 "Bodoni Moda", serif; margin-bottom: 18px }
+  .opts { display: grid; gap: 10px }
+  .opt {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 14px 18px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; text-align: left; cursor: pointer;
+    font: 500 .96rem/1.35 "DM Sans", sans-serif; color: var(--espresso); transition: border-color .2s, transform .2s, background .2s;
+  }
+  .opt::after { content: "→"; color: var(--terra-ink); transition: transform .2s; flex: none }
+  .opt:hover { border-color: var(--terra); transform: translateX(3px) }
+  .opt:hover::after { transform: translateX(3px) }
+  .q-back { margin-top: 14px; background: none; border: none; min-height: 44px; font: 600 .8rem/1 "DM Sans", sans-serif; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 4px }
+  .q-result { display: none }
+  .q-result.is-on { display: block; animation: rise .6s ease both }
+  .q-result .tag { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 8px }
+  .q-result h3 { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 "Bodoni Moda", serif; margin-bottom: 10px }
+  .q-result p.rd { color: var(--muted); margin-bottom: 16px; max-width: 52ch }
+  .q-result .pm { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; font-size: .84rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--terra-ink) }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+  /* first visit */
+  .ritual { list-style: none; counter-reset: s; border-top: 1px solid var(--espresso) }
+  .ritual li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 18px; padding: 24px 0; border-bottom: 1px solid var(--line) }
+  .ritual li::before { content: "0" counter(s); grid-row: span 2; font: italic 400 2.6rem/1 "Bodoni Moda", serif; color: var(--terra) }
+  .ritual h3 { font: 500 1.25rem/1.2 "Bodoni Moda", serif }
+  .ritual h3 span { display: block; font: 700 .72rem/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 8px }
+  .ritual p { color: var(--muted); font-size: .95rem; max-width: 50ch }
+
+  /* physician */
+  .doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: clamp(26px, 3.4vw, 42px); border-radius: 24px; background: var(--espresso); color: var(--ivory) }
+  .doc .kicker { color: #E2B7A4; margin: 0 }
+  .doc .kicker b { color: #fff }
+  .doc blockquote { font: italic 400 clamp(1.35rem, 2.2vw, 1.8rem)/1.3 "Bodoni Moda", Georgia, serif }
+  .doc .sig { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: #E9D9CE }
+  .doc ul { list-style: none; display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); font-size: .92rem; color: #EADFD6 }
+  .doc li::before { content: "— "; color: #E2B7A4 }
+
+  /* quotes */
+  .q-slider { position: relative; min-height: 232px }
+  .qs { position: absolute; inset: 0 0 auto 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .5s, transform .5s, visibility .5s }
+  .qs.is-on { position: relative; opacity: 1; visibility: visible; transform: none }
+  .qs blockquote { font: italic 400 clamp(1.4rem, 2.4vw, 1.9rem)/1.3 "Bodoni Moda", Georgia, serif }
+  .qs figcaption { margin-top: 16px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+  .q-ctrl { display: flex; align-items: center; gap: 12px; margin-top: 22px }
+  .arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--espresso); background: transparent; color: var(--espresso); font-size: 1.1rem; cursor: pointer; transition: background .2s, color .2s }
+  .arrow:hover { background: var(--espresso); color: var(--ivory) }
+  .q-count { font-size: .8rem; letter-spacing: .12em; color: var(--muted); min-width: 52px; text-align: center }
+
+  /* accordion */
+  .acc { border-top: 1px solid var(--espresso) }
+  .acc-item { border-bottom: 1px solid var(--line) }
+  .acc-btn { width: 100%; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; background: none; border: none; text-align: left; cursor: pointer; font: 500 1.15rem/1.25 "Bodoni Moda", serif; color: var(--espresso) }
+  .acc-btn i { flex: none; position: relative; width: 16px; height: 16px }
+  .acc-btn i::before, .acc-btn i::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 1.5px; background: var(--terra-ink); transition: transform .3s }
+  .acc-btn i::after { transform: rotate(90deg) }
+  .acc-btn[aria-expanded="true"] i::after { transform: rotate(0) }
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease }
+  .acc-panel.is-on { grid-template-rows: 1fr }
+  .acc-in { overflow: hidden; min-height: 0 }
+  .acc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 4px 0 24px }
+  .acc-cols h4 { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--terra-ink); margin-bottom: 8px }
+  .acc-cols ul { list-style: none; display: grid; gap: 6px; font-size: .92rem; color: var(--muted) }
+  .acc-cols li { padding-left: 16px; position: relative }
+  .acc-cols li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--terra) }
+
+  /* visit */
+  .visit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+  .visit .card h3 { font: 400 1.35rem/1.2 "Bodoni Moda", serif; margin-bottom: 12px }
+  .visit address { font-style: normal; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere }
+  .hours { list-style: none; display: grid; gap: 2px; font-size: .92rem }
+  .hours li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; margin: 0 -10px; border-radius: 8px; color: var(--muted) }
+  .hours li.is-today { background: var(--cream); color: var(--espresso); font-weight: 700 }
+  .open-badge { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; color: var(--muted) }
+  .open-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9a8f86 }
+  .open-badge.is-open { color: #2f6b45 }
+  .open-badge.is-open::before { background: #3f9a61; box-shadow: 0 0 0 4px rgba(63,154,97,.18) }
+  .visit .cta-row { margin-top: 18px }
+
+  footer.ed-foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .86rem; color: var(--muted) }
+  footer.ed-foot a { text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center }
+
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.6,.2,1) }
+  .js .rv.in { opacity: 1; transform: none }
 
   @media (max-width: 980px) {
-    .split-layout { grid-template-columns: 1fr }
-    .left-visual { position: relative; top: 0; height: 52vh; min-height: 340px }
-    .ed-nav-links { display: none }
+    html { scroll-padding-top: calc(var(--dc-demo-bar-h, 40px) + var(--band-h) + 12px) }
+    .split { grid-template-columns: minmax(0, 1fr); min-height: 0 }
+    .visual { height: var(--band-h); min-height: 0; z-index: 40; box-shadow: 0 10px 24px -14px rgba(0,0,0,.5) }
+    .v-top { top: 14px; left: 18px; right: 18px }
+    .v-logo { font-size: 1.05rem }
+    .v-est { display: none }
+    .v-cap { left: 18px; right: 18px; bottom: 14px }
+    .v-quote { display: none }
+    .v-label { margin: 0; font-size: .66rem }
+    .v-ticks { right: 18px; top: auto; bottom: 18px; flex-direction: row; align-items: center }
+    .v-ticks i { height: 2px; width: 10px }
+    .v-ticks i.is-on { width: 22px }
+    .ed-nav { position: static; height: auto; padding-top: 14px; padding-bottom: 14px; backdrop-filter: none; background: var(--ivory) }
+    .ed-links { overflow-x: auto; scrollbar-width: none; flex: 1 }
+    .ed-links::-webkit-scrollbar { display: none }
+    .ed-links a { min-height: 44px; display: inline-flex; align-items: center }
+    .ed-nav .btn { display: none }
+    .content { padding-bottom: 150px }
+  }
+  @media (max-width: 640px) {
+    :root { --band-h: max(190px, 27vh) }
+    .facts { grid-template-columns: 1fr }
+    .facts div, .facts div + div { padding: 14px 0; border-left: none; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px }
+    .facts strong { font-size: 1.6rem; min-width: 70px }
+    .facts span { margin: 0 }
+    .row { grid-template-columns: minmax(0, 1fr) auto }
+    .row > div:first-child { grid-column: 1 / -1 }
+    .row .dur { text-align: left }
+    .row .pr { min-width: 0 }
+    .acc-cols, .visit { grid-template-columns: minmax(0, 1fr) }
+    .ritual li { grid-template-columns: 44px minmax(0, 1fr) }
+    .ritual li::before { font-size: 2rem }
+    .q-slider { min-height: 300px }
+    .cta-row .btn { width: 100% }
+    .mood-top .price small { text-align: left }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    .ph, .js .rv, .v-cap, .card-fade, .acc-panel, .qs { transition: none !important }
+    .q-step.is-on, .q-result.is-on { animation: none }
   }
 </style>
 </head>
 <body>
-<div class="split-layout">
-  <aside class="left-visual">
-    <img src="/demos/assets/guzellik-klinigi.jpg" alt="Atelier Lumina Bebek stüdyo">
-    <div class="left-top">
-      <a class="left-logo" href="#top">Atelier Lumina</a>
-      <span class="left-est">Bebek · Salı–Pazar</span>
+<div class="split">
+  <aside class="visual" aria-label="Atelier Lumina görsel akışı">
+    <img class="ph is-on" data-scene="atelier" src="/demos/assets/guzellik-klinigi.jpg" width="1600" height="900" alt="Atelier Lumina Bebek stüdyosunda traverten tezgâh, cam serum şişeleri ve sade ışık" style="object-position:32% 50%">
+    <img class="ph" data-scene="glow" src="/demos/assets/guzellik-klinigi-glow.jpg" width="1125" height="1500" alt="Traverten yüzeyde altın rengi serum damlası bırakan amber cam damlalık">
+    <img class="ph" data-scene="skin" src="/demos/assets/guzellik-klinigi-skin.jpg" width="1125" height="1500" alt="Işıl ışıl ve dengeli tonlu cilt, omuz ve ense yakın çekim">
+    <img class="ph" data-scene="room" src="/demos/assets/guzellik-klinigi-room.jpg" width="1125" height="1500" alt="Mermer ve keten detaylı sakin uygulama odası">
+    <img class="ph" data-scene="hands" src="/demos/assets/guzellik-klinigi-hands.jpg" width="1125" height="1500" alt="Kolajen serum ampulü ve gua sha taşı tutan eller">
+    <img class="ph" data-scene="botanik" src="/demos/assets/guzellik-klinigi-botanik.jpg" width="1125" height="1500" alt="Terracotta sıva üzerinde papatya, şakayık ve zeytin yaprağı ile bitkisel içerikler">
+    <div class="v-top">
+      <a class="v-logo" href="#top">Atelier Lumina</a>
+      <span class="v-est">Bebek · Salı–Pazar</span>
     </div>
-    <div class="left-caption">
-      <p>“En iyi dokunuş, kimsenin ne yaptırdığınızı anlamadığı ama dinlenmiş göründüğünüzü söylediği dokunuştur.”</p>
-      <span>3D Cilt Analizi Ücretsiz</span>
+    <div class="v-cap" id="v-cap" aria-live="polite">
+      <div class="v-label" id="v-label">Atelier · Bebek</div>
+      <p class="v-quote" id="v-quote">“En iyi dokunuş, ne yaptırdığınızı kimsenin anlamadığı ama dinlenmiş göründüğünüzü söylediği dokunuştur.”</p>
     </div>
+    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
   </aside>
 
-  <main class="right-editorial" id="top">
+  <div class="content" id="top">
     <header class="ed-nav">
-      <nav class="ed-nav-links">
-        <a href="#secici">Cilt Rehberi</a>
-        <a href="#rituel">Protokoller</a>
+      <nav class="ed-links" aria-label="Bölümler">
+        <a href="#secici" data-sec="secici">Protokoller</a>
+        <a href="#fiyatlar" data-sec="fiyatlar">Fiyatlar</a>
+        <a href="#test" data-sec="test">Cilt Testi</a>
+        <a href="#ziyaret" data-sec="ziyaret">İlk Ziyaret</a>
+        <a href="#bakim" data-sec="bakim">Bakım</a>
+        <a href="#iletisim" data-sec="iletisim">Stüdyo</a>
       </nav>
-      <button type="button" class="btn-ed" data-open-booking="Ücretsiz Cilt Analizi">Ücretsiz Analiz Al</button>
+      <button type="button" class="btn" data-open-booking="Ücretsiz Cilt Analizi">Randevu Al</button>
     </header>
 
-    <section class="ed-hero">
-      <p class="kicker">Medikal Estetik &amp; Cilt Ritüelleri</p>
-      <h1>Abartısız, <em>ışıldayan</em> doğal güzellik.</h1>
-      <p class="lede">Bebek’te mahrem, sakin ve hekim kontrolünde bir cilt stüdyosu. Kişiye özel cilt analiziyle cildinizin gerçek ihtiyacına odaklanan doğal protokoller.</p>
-      <div class="ed-cta-row">
-        <button type="button" class="btn-ed" data-open-booking="Ücretsiz Cilt Analizi">Ücretsiz 3D Cilt Analizi →</button>
-        <button type="button" class="ed-ask-link" data-open-console="Cilt analizi ücretsiz mi ve bana en uygun bakım nasıl belirleniyor?">Uzman asistana sor ↗</button>
-      </div>
-    </section>
+    <main>
+      <section class="hero" id="hero" data-scene="atelier">
+        <p class="kicker rv">Medikal Estetik &amp; Cilt Ritüelleri · Bebek</p>
+        <h1 class="rv">Abartısız, <em>ışıldayan</em> doğal güzellik.</h1>
+        <p class="lede rv">Bebek’te mahrem, sakin ve hekim kontrolünde bir cilt stüdyosu. Önce cildinizi dinliyor, sonra yalnızca gerçekten ihtiyaç duyduğunuz protokolü planlıyoruz.</p>
+        <div class="cta-row rv">
+          <button type="button" class="btn" data-open-booking="Ücretsiz Cilt Analizi">Ücretsiz 3D Cilt Analizi →</button>
+          <a class="btn ghost" href="#test">Cilt testini çöz</a>
+          <button type="button" class="ask" data-open-console="Cilt analizi ücretsiz mi ve bana en uygun bakım nasıl belirleniyor?">Uzman asistana sor ↗</button>
+        </div>
+        <div class="facts rv">
+          <div><strong>20 dk</strong><span>Ücretsiz 3D cilt analizi, taahhütsüz</span></div>
+          <div><strong>Hekim</strong><span>Her protokolde hekim değerlendirmesi</span></div>
+          <div><strong>0 gün</strong><span>Sosyal hayattan uzak kalma süresi</span></div>
+        </div>
+      </section>
 
-    <section class="mood-box" id="secici">
-      <p class="mood-kicker">İnteraktif Protokol Seçici</p>
-      <h2>Cildiniz bugün neye ihtiyaç duyuyor?</h2>
-      <div class="mood-pills" role="tablist">
-        <button type="button" class="mood-pill is-active" data-mood="glow">Işıltı &amp; Nem</button>
-        <button type="button" class="mood-pill" data-mood="leke">Leke &amp; Ton Eşitleme</button>
-        <button type="button" class="mood-pill" data-mood="lazer">Acısız Lazer</button>
-        <button type="button" class="mood-pill" data-mood="siki">Doğal Sıkılaşma</button>
-      </div>
-      <div class="mood-result" id="mood-card">
-        <div class="mood-result-top">
-          <h3 id="mood-title">Lumina Hydra-Glow Bakım</h3>
-          <span class="m-time" id="mood-time">60 dk · Sosyal hayata anında dönüş</span>
+      <section id="secici" data-scene="mood">
+        <p class="kicker rv"><b>01</b> İnteraktif Protokol Seçici</p>
+        <h2 class="h rv">Cildiniz bugün neye <em>ihtiyaç</em> duyuyor?</h2>
+        <p class="sub rv">Bir başlık seçin; soldaki görsel ve protokol detayı sizinle birlikte değişsin.</p>
+        <div class="mood-pills rv" role="tablist" aria-label="Cilt ihtiyacı">
+          <button type="button" class="pill is-on" role="tab" aria-selected="true" data-mood="glow">Işıltı &amp; Nem</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-mood="leke">Leke &amp; Kızarıklık</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-mood="lazer">Acısız Lazer</button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-mood="siki">Doğal Sıkılaşma</button>
         </div>
-        <p id="mood-desc">Derin gözenek arındırma, antioksidan serum infüzyonu ve LED ışık terapisiyle tek seansta fark edilen canlılık ve dolgun nem dengesi.</p>
-        <div class="mood-actions">
-          <button type="button" class="btn-ed" id="mood-cta" data-open-booking="Lumina Hydra-Glow Bakım">Bu Bakım İçin Randevu Al →</button>
-          <button type="button" class="ed-ask-link" data-open-console="Lazer epilasyon, leke tedavisi ve cilt bakımı seansları hakkında bilgi verir misin?">Seans detayını sor ↗</button>
+        <div class="card rv" role="tabpanel">
+          <div class="card-fade" id="mood-card">
+            <div class="mood-top">
+              <h3 id="m-title">Hydra-Glow &amp; LED</h3>
+              <div class="price"><span id="m-price">₺4.500</span><small id="m-unit">seans başı</small></div>
+            </div>
+            <p class="meta" id="m-meta">60 dk · Sosyal hayata anında dönüş</p>
+            <p class="d" id="m-desc"></p>
+            <ul class="steps-mini" id="m-steps"></ul>
+            <div class="cta-row">
+              <button type="button" class="btn" id="m-cta" data-open-booking="Hydra-Glow &amp; LED">Bu Protokol İçin Randevu →</button>
+              <button type="button" class="ask" id="m-ask" data-open-console="Hydra-Glow ve LED bakımı hakkında bilgi verir misin?">Detayı asistana sor ↗</button>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="menu-sec" id="rituel">
-      <p class="mood-kicker">Tüm Protokoller</p>
-      <h2>Seçilmiş seans listesi</h2>
-      <div class="ed-list">
-        <div class="ed-item">
-          <div><strong>Lumina Hydra-Glow &amp; LED</strong><small>60 dk · Gözenek, nem ve anında parlaklık</small></div>
-          <button type="button" data-open-booking="Lumina Hydra-Glow Bakım">Ayırt →</button>
+      <section id="fiyatlar" data-scene="room">
+        <p class="kicker rv"><b>02</b> Protokol Menüsü</p>
+        <h2 class="h rv">Şeffaf süre, <em>şeffaf</em> fiyat.</h2>
+        <p class="sub rv">Bir satırın üzerine geldiğinizde protokolün atmosferi soldaki görselde belirir.</p>
+        <div class="menu rv">
+          <article class="row" data-scene="botanik">
+            <div><h3>Ücretsiz 3D Cilt Analizi</h3><p>Nem, leke, gözenek ve elastikiyet cihazla ölçülür; size yazılı ev rutini verilir.</p></div>
+            <span class="dur">20 dk</span><span class="pr">Ücretsiz<small>taahhütsüz</small></span>
+            <div class="go"><button type="button" class="link" data-open-booking="Ücretsiz Cilt Analizi">Randevu al →</button></div>
+          </article>
+          <article class="row" data-scene="glow">
+            <div><h3>Hydra-Glow &amp; LED</h3><p>Derin arındırma, antioksidan serum infüzyonu ve LED ışık terapisi. Aynı gün makyaj serbest.</p></div>
+            <span class="dur">60 dk</span><span class="pr">₺4.500<small>seans başı</small></span>
+            <div class="go"><button type="button" class="link" data-open-booking="Hydra-Glow &amp; LED">Randevu al →</button><button type="button" class="link" data-open-console="Hydra-Glow kaç günde bir yaptırılmalı?">Asistana sor ↗</button></div>
+          </article>
+          <article class="row" data-scene="skin">
+            <div><h3>BBL Leke &amp; Kızarıklık</h3><p>Güneş lekesi, kılcal görünüm ve ton eşitsizliği için hedefli ışık. İyileşme süresi gerektirmez.</p></div>
+            <span class="dur">35 dk</span><span class="pr">₺7.500<small>seans başı</small></span>
+            <div class="go"><button type="button" class="link" data-open-booking="BBL Leke &amp; Kızarıklık">Randevu al →</button><button type="button" class="link" data-open-console="BBL leke tedavisi kaç seans sürer?">Asistana sor ↗</button></div>
+          </article>
+          <article class="row" data-scene="room">
+            <div><h3>Buz Başlıklı Lazer Epilasyon</h3><p>−4°C soğutmalı başlıkla konforlu uygulama, tüm cilt tonlarına uyumlu. İlk ziyarette deneme atışı ücretsiz.</p></div>
+            <span class="dur">20–45 dk</span><span class="pr">₺1.800’den<small>bölgeye göre</small></span>
+            <div class="go"><button type="button" class="link" data-open-booking="Buz Başlıklı Lazer Epilasyon">Randevu al →</button><button type="button" class="link" data-open-console="Lazer epilasyon kaç seans sürer ve acıtır mı?">Asistana sor ↗</button></div>
+          </article>
+          <article class="row" data-scene="hands">
+            <div><h3>Gençlik Aşısı &amp; Kolajen</h3><p>Hekim uygulaması biyostimülasyon: yüz ifadenizi değiştirmeden cildin kendi kolajenini uyarır.</p></div>
+            <span class="dur">30 dk</span><span class="pr">₺12.000–18.000<small>içeriğe göre</small></span>
+            <div class="go"><button type="button" class="link" data-open-booking="Gençlik Aşısı &amp; Kolajen">Randevu al →</button><button type="button" class="link" data-open-console="Gençlik aşısı ile kolajen biyostimülasyon arasındaki fark nedir?">Asistana sor ↗</button></div>
+          </article>
         </div>
-        <div class="ed-item">
-          <div><strong>BBL Leke &amp; Kızarıklık Protokolü</strong><small>35 dk · İyileşme süresiz ışık tedavisi</small></div>
-          <button type="button" data-open-booking="BBL Leke Protokolü">Ayırt →</button>
+        <p class="note rv">Fiyatlar KDV dahildir; kesin planlama hekim değerlendirmesinden sonra netleşir. Paket ve seans indirimleri için asistana sorabilirsiniz.</p>
+      </section>
+
+      <section id="test" data-scene="quiz">
+        <p class="kicker rv"><b>03</b> 30 Saniyelik Cilt Testi</p>
+        <h2 class="h rv">Size uygun protokolü <em>birlikte</em> bulalım.</h2>
+        <p class="sub rv">Üç kısa soru. Sonunda önerimizi ve tek dokunuşla randevu seçeneğini göreceksiniz.</p>
+        <div class="quiz rv" id="quiz">
+          <div class="q-prog" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+          <div class="q-step is-on" data-q="0">
+            <p class="q-n">Soru 1 / 3</p>
+            <h3>Sizi en çok ne düşündürüyor?</h3>
+            <div class="opts">
+              <button type="button" class="opt" data-s="glow:3">Donuk, yorgun ve susuz görünen cilt</button>
+              <button type="button" class="opt" data-s="leke:3">Leke, kızarıklık ya da ton eşitsizliği</button>
+              <button type="button" class="opt" data-s="lazer:3">İstenmeyen tüylerden kurtulmak</button>
+              <button type="button" class="opt" data-s="siki:3">Gevşeme, ince çizgi ve elastikiyet kaybı</button>
+            </div>
+          </div>
+          <div class="q-step" data-q="1">
+            <p class="q-n">Soru 2 / 3</p>
+            <h3>Cildiniz genellikle nasıl tepki veriyor?</h3>
+            <div class="opts">
+              <button type="button" class="opt" data-s="glow:2">Kolay kurur, gözenekler belirgindir</button>
+              <button type="button" class="opt" data-s="leke:2">Güneşte hızla lekelenir ya da kızarır</button>
+              <button type="button" class="opt" data-s="lazer:2">Tıraş ve ağda sonrası tahriş olur</button>
+              <button type="button" class="opt" data-s="siki:2">Eskisi kadar dolgun ve sıkı değildir</button>
+            </div>
+            <button type="button" class="q-back" data-back>← Önceki soru</button>
+          </div>
+          <div class="q-step" data-q="2">
+            <p class="q-n">Soru 3 / 3</p>
+            <h3>Takviminiz nasıl görünüyor?</h3>
+            <div class="opts">
+              <button type="button" class="opt" data-s="glow:2">Yakında bir etkinliğim var, hızlı ışıltı istiyorum</button>
+              <button type="button" class="opt" data-s="leke:1,lazer:1">Düzenli aralıklarla seansa gelebilirim</button>
+              <button type="button" class="opt" data-s="siki:1,leke:1,lazer:1">Uzun vadeli ve kalıcı bir plan istiyorum</button>
+            </div>
+            <button type="button" class="q-back" data-back>← Önceki soru</button>
+          </div>
+          <div class="q-result" id="q-result" aria-live="polite">
+            <p class="tag">Sizin için önerimiz</p>
+            <h3 id="r-title"></h3>
+            <div class="pm"><span id="r-dur"></span><span id="r-price"></span></div>
+            <p class="rd" id="r-desc"></p>
+            <div class="cta-row">
+              <button type="button" class="btn" id="r-cta" data-open-booking="Ücretsiz Cilt Analizi">Bu Protokol İçin Randevu →</button>
+              <button type="button" class="ask" id="r-ask" data-open-console="Bana önerilen protokol hakkında bilgi verir misin?">Asistana sor ↗</button>
+              <button type="button" class="ask" id="r-reset">Testi yenile</button>
+            </div>
+          </div>
         </div>
-        <div class="ed-item">
-          <div><strong>Buz Başlıklı Lazer Epilasyon</strong><small>20–45 dk · 4 mevsim konforlu uygulama</small></div>
-          <button type="button" data-open-booking="Lazer Epilasyon Ön Görüşme">Ayırt →</button>
+      </section>
+
+      <section id="ziyaret" data-scene="room">
+        <p class="kicker rv"><b>04</b> İlk Ziyaret</p>
+        <h2 class="h rv">Üç adımda, <em>acelesiz</em> bir ritüel.</h2>
+        <p class="sub rv">İlk randevunuzda hiçbir işlem yapmak zorunda değilsiniz; amacımız önce tanışmak.</p>
+        <ol class="ritual rv">
+          <li><h3><span>20 dk · Ücretsiz</span>Karşılama &amp; 3D Cilt Analizi</h3><p>Bir fincan bitki çayıyla karşılanırsınız. Cihaz; nem, leke, gözenek ve elastikiyet değerlerinizi ölçer, sonuçları birlikte okuruz.</p></li>
+          <li><h3><span>10 dk · Hekim ile</span>Kişisel Plan</h3><p>Hekimimiz beklentinizi dinler, gereksiz hiçbir işlem önermeden seans sayısını, aralığını ve bütçesini şeffafça yazılı paylaşır.</p></li>
+          <li><h3><span>Dilerseniz aynı gün</span>İlk Uygulama &amp; Ev Rutini</h3><p>Uygun görürseniz ilk seansı hemen yaparız. Çıkarken bakım sonrası kartınız ve cildinize özel sade bir ev rutini elinizde olur.</p></li>
+        </ol>
+        <div class="cta-row rv" style="margin-top:26px">
+          <button type="button" class="btn" data-open-booking="Ücretsiz Cilt Analizi">İlk Randevumu Planla →</button>
+          <button type="button" class="ask" data-open-console="İlk ziyarette neler oluyor, yanımda bir şey getirmem gerekiyor mu?">İlk ziyareti sor ↗</button>
         </div>
-        <div class="ed-item">
-          <div><strong>Gençlik Aşısı &amp; Kolajen Biyostimülasyon</strong><small>30 dk · Hekim uygulaması · Doğal tazelenme</small></div>
-          <button type="button" data-open-booking="Gençlik Aşısı &amp; Hekim Görüşmesi">Ayırt →</button>
+      </section>
+
+      <section id="hekim" data-scene="hands">
+        <p class="kicker rv"><b>05</b> Hekimin Notu</p>
+        <div class="doc rv">
+          <p class="kicker">Tıbbi Direktörümüzden</p>
+          <blockquote>“Hedefimiz sizi başka biri gibi göstermek değil; kendi yüzünüzün en dinlenmiş hâlini ortaya çıkarmak. Gerekmeyen işlemi önermemek, bu işin en önemli parçası.”</blockquote>
+          <p class="sig">Tıbbi Direktör · Estetik &amp; Anti-Aging Hekimi</p>
+          <ul>
+            <li>Her protokol öncesi yüz yüze hekim muayenesi</li>
+            <li>Sağlık Bakanlığı onaylı cihaz ve ürünler, tek kullanımlık sarf malzeme</li>
+            <li>Uygulama sonrası 7 gün boyunca WhatsApp üzerinden hekim takibi</li>
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="yorumlar" data-scene="skin">
+        <p class="kicker rv"><b>06</b> Danışan Notları</p>
+        <h2 class="h rv">Sessiz <em>memnuniyet.</em></h2>
+        <div class="q-slider rv" id="q-slider">
+          <figure class="qs is-on"><blockquote>“İlk kez bir kliniğe girip ‘yaptırdım’ hissi olmadan çıktım. Cildim sadece dinlenmiş görünüyor; çevremdekiler tatile gittiğimi sandı.”</blockquote><figcaption>Hydra-Glow danışanı · Etiler</figcaption></figure>
+          <figure class="qs"><blockquote>“Yıllarca lazerden kaçtım çünkü canım yanıyordu. Buz başlık gerçekten fark yaratıyor; sekizinci seansta işim bitti.”</blockquote><figcaption>Lazer epilasyon danışanı · Bebek</figcaption></figure>
+          <figure class="qs"><blockquote>“Leke için üç seans önerdiler, dördüncüye gerek kalmadı. Hekim hiçbir şey satmaya çalışmadı, sadece neye ihtiyacım olduğunu söyledi.”</blockquote><figcaption>BBL Leke danışanı · Levent</figcaption></figure>
+        </div>
+        <div class="q-ctrl rv">
+          <button type="button" class="arrow" id="q-prev" aria-label="Önceki yorum">←</button>
+          <span class="q-count" id="q-count">1 / 3</span>
+          <button type="button" class="arrow" id="q-next" aria-label="Sonraki yorum">→</button>
+        </div>
+        <p class="note rv">Yorumlar temsilidir; danışan gizliliği nedeniyle isim ve fotoğraf paylaşılmaz.</p>
+      </section>
+
+      <section id="bakim" data-scene="botanik">
+        <p class="kicker rv"><b>07</b> Bakım Rehberi</p>
+        <h2 class="h rv">Seans öncesi ve <em>sonrası</em>.</h2>
+        <p class="sub rv">Sonucu en çok etkileyen şey, seans dışındaki birkaç küçük alışkanlık.</p>
+        <div class="acc rv" id="acc">
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="true" aria-controls="ac1" id="ab1">Buz başlıklı lazer epilasyon<i></i></button>
+            <div class="acc-panel is-on" id="ac1" role="region" aria-labelledby="ab1"><div class="acc-in"><div class="acc-cols">
+              <div><h4>Öncesi</h4><ul><li>Seansa 2 hafta kala güneşlenme ve solaryumdan kaçının</li><li>Cımbız, ağda ve epilatör kullanmayın</li><li>Bir gün önce bölgeyi tıraş edin, kremsiz gelin</li></ul></div>
+              <div><h4>Sonrası</h4><ul><li>48 saat sıcak duş, sauna ve havuzdan uzak durun</li><li>Her gün SPF 50 kullanın</li><li>Tüyler 1–2 hafta içinde kendiliğinden dökülür; kazımayın</li></ul></div>
+            </div></div></div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="ac2" id="ab2">BBL leke &amp; kızarıklık<i></i></button>
+            <div class="acc-panel" id="ac2" role="region" aria-labelledby="ab2"><div class="acc-in"><div class="acc-cols">
+              <div><h4>Öncesi</h4><ul><li>Seansa 2 hafta kala yoğun güneşten kaçının</li><li>Retinol ve asitli ürünleri 5 gün önce bırakın</li><li>Makyajsız gelin</li></ul></div>
+              <div><h4>Sonrası</h4><ul><li>SPF 50 zorunludur; açık havada şapka önerilir</li><li>Lekeler 7–10 günde koyulaşıp dökülür; kabukları koparmayın</li><li>Yoğun nemlendirici ve sakinleştirici krem kullanın</li></ul></div>
+            </div></div></div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="ac3" id="ab3">Hydra-Glow &amp; LED<i></i></button>
+            <div class="acc-panel" id="ac3" role="region" aria-labelledby="ab3"><div class="acc-in"><div class="acc-cols">
+              <div><h4>Öncesi</h4><ul><li>Özel bir hazırlık gerekmez</li><li>Peeling ve retinoid ürünlere 3 gün önce ara verin</li></ul></div>
+              <div><h4>Sonrası</h4><ul><li>Aynı gün makyaj yapabilirsiniz</li><li>24 saat sonra aktif içerikli ürünlere dönün</li><li>Bol su için ve nemlendiriciyi atlamayın</li></ul></div>
+            </div></div></div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false" aria-controls="ac4" id="ab4">Gençlik aşısı &amp; kolajen<i></i></button>
+            <div class="acc-panel" id="ac4" role="region" aria-labelledby="ab4"><div class="acc-in"><div class="acc-cols">
+              <div><h4>Öncesi</h4><ul><li>24–48 saat önce alkol ve aspirinden kaçının</li><li>Kullandığınız ilaçları hekiminize bildirin</li></ul></div>
+              <div><h4>Sonrası</h4><ul><li>İlk 24 saat yüz masajı, spor ve sauna yapmayın</li><li>Küçük kızarıklık ya da hafif şişlik birkaç saatte geçer</li><li>Sonuç 2–4 hafta içinde kademeli olarak olgunlaşır</li></ul></div>
+            </div></div></div>
+          </div>
+        </div>
+        <p class="note rv">Genel bilgilendirmedir; hekiminiz kişisel durumunuza göre farklı yönlendirme yapabilir.</p>
+      </section>
+
+      <section id="iletisim" data-scene="atelier">
+        <p class="kicker rv"><b>08</b> Stüdyo</p>
+        <h2 class="h rv">Bebek’te <em>sizi</em> bekliyoruz.</h2>
+        <div class="visit rv">
+          <div class="card">
+            <h3>Adres</h3>
+            <address>Cevdetpaşa Caddesi, Bebek<br>Beşiktaş / İstanbul<br><br>0212 555 01 42<br>merhaba@atelierlumina.example</address>
+            <div class="cta-row">
+              <button type="button" class="btn" data-open-booking="Ücretsiz Cilt Analizi">Randevu Al</button>
+              <button type="button" class="ask" data-open-console="Bebek’teki stüdyonuza nasıl ulaşırım, otopark var mı?">Ulaşımı sor ↗</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Çalışma saatleri</h3>
+            <p class="open-badge" id="open-badge">Salı–Pazar</p>
+            <ul class="hours" id="hours">
+              <li data-d="2"><span>Salı</span><span>10:00 – 20:00</span></li>
+              <li data-d="3"><span>Çarşamba</span><span>10:00 – 20:00</span></li>
+              <li data-d="4"><span>Perşembe</span><span>10:00 – 20:00</span></li>
+              <li data-d="5"><span>Cuma</span><span>10:00 – 20:00</span></li>
+              <li data-d="6"><span>Cumartesi</span><span>10:00 – 20:00</span></li>
+              <li data-d="0"><span>Pazar</span><span>10:00 – 20:00</span></li>
+              <li data-d="1"><span>Pazartesi</span><span>Kapalı</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <footer class="ed-foot">
       <span>© Atelier Lumina Bebek · Salı–Pazar 10:00–20:00</span>
       <a href="/demos/">← Tüm 8 Smart Web Demosu</a>
     </footer>
-  </main>
+  </div>
 </div>
 
-<script defer src="/demos/guzellik-klinigi/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<script defer src="/demos/guzellik-klinigi/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

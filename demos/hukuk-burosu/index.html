@@ -1,542 +1,397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aksoy &amp; Partners Hukuk — İstanbul · Viyana · Otomo Smart Web Demo</title>
-<meta name="description" content="Şirketler hukuku, Avusturya ve AB şirket kuruluşu, ticari sözleşmeler ve KVKK/GDPR uyumu. İnteraktif çalışma alanı dosyası ve gizli ön bilgi asistanı.">
-<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="/demos/fonts.css">
-<link rel="stylesheet" href="/demos/demo-console.css">
-<style>
-  :root {
-    --paper: #FFFFFF;
-    --slate: #F5F6F8;
-    --ink: #0D1B2A;
-    --muted: #536070;
-    --brass: #9A7B4F;
-    --rule: #0D1B2A;
-    --hair: #D7DEE6;
-
-    /* Shared Console Theme (Modal + Dock + Light Broadsheet Legal Brief Bar) */
-    --dc-bg: #0D1B2A;
-    --dc-surface: #09131F;
-    --dc-border: rgba(255, 255, 255, 0.16);
-    --dc-text: #F8F9FA;
-    --dc-muted: #A9B8C8;
-    --dc-accent: #9A7B4F;
-    --dc-accent-ink: #FFFFFF;
-    --dc-chip-bg: rgba(255, 255, 255, 0.08);
-    --dc-user-bg: #9A7B4F;
-    --dc-user-ink: #FFFFFF;
-    --dc-ai-bg: rgba(255, 255, 255, 0.06);
-    --dc-dock-bg: rgba(13, 27, 42, 0.96);
-    --dc-dock-border: rgba(154, 123, 79, 0.5);
-    --dc-dock-text: #F8F9FA;
-    --dc-dock-radius: 2px;
-    --dc-dock-go-radius: 2px;
-
-    /* Boxless Swiss Hairline Legal Query Line inside Practice Dossier */
-    --dc-bar-bg: transparent;
-    --dc-bar-border: transparent;
-    --dc-bar-text: #0D1B2A;
-    --dc-bar-muted: #5E6A78;
-    --dc-bar-radius: 0px;
-    --dc-bar-btn-radius: 2px;
-    --dc-bar-shadow: none;
-    --dc-bar-chip-bg: #FFFFFF;
-    --dc-bar-chip-border: #CBD4DF;
-    --dc-bar-chip-text: #0D1B2A;
-    --dc-bar-align: flex-start;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth }
-  body { background: var(--paper); color: var(--ink); font: 15.5px/1.68 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
-  a { color: inherit; text-decoration: none }
-  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px) }
-
-  /* Swiss Jurisdiction Ledger Strip */
-  .ticker {
-    border-bottom: 1px solid var(--hair);
-    background: var(--slate);
-    font: 600 .72rem/1 Inter, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .ticker-in {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 11px 0;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .ticker strong { color: var(--ink) }
-
-  /* Broadsheet Masthead Nav */
-  .masthead { border-bottom: 2px solid var(--rule); background: var(--paper) }
-  .mast-in {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 76px;
-    gap: 20px;
-  }
-  .firm-name {
-    font: 600 1.4rem/1 'Playfair Display', Georgia, serif;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .firm-name span {
-    display: block;
-    font: 600 .64rem/1 Inter, sans-serif;
-    letter-spacing: .24em;
-    color: var(--brass);
-    margin-top: 5px;
-  }
-  .mast-nav { display: flex; gap: 28px; font-size: .88rem; font-weight: 500; color: var(--muted) }
-  .mast-nav a:hover { color: var(--ink) }
-  .btn-ink {
-    padding: 11px 20px;
-    border: 1.5px solid var(--ink);
-    background: var(--ink);
-    color: #fff;
-    font: 600 .84rem/1 Inter, sans-serif;
-    letter-spacing: .04em;
-    cursor: pointer;
-    transition: background .16s, color .16s;
-  }
-  .btn-ink:hover { background: var(--brass); border-color: var(--brass) }
-  .btn-line {
-    padding: 11px 18px;
-    border: 1.5px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
-    font: 600 .84rem/1 Inter, sans-serif;
-    letter-spacing: .04em;
-    cursor: pointer;
-    transition: background .16s, color .16s;
-  }
-  .btn-line:hover { background: var(--ink); color: #fff }
-
-  /* 12-Column Swiss Broadsheet Hero */
-  .broadsheet-hero {
-    border-bottom: 1px solid var(--hair);
-    padding: clamp(44px, 6vw, 76px) 0;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(22px, 3vw, 44px);
-    align-items: start;
-  }
-  .hero-left { grid-column: span 6; display: grid; gap: 22px }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font: 700 .72rem/1 Inter, sans-serif;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--brass);
-  }
-  .kicker::before { content: ''; width: 26px; height: 1.5px; background: var(--brass) }
-  h1 {
-    font: 500 clamp(2.35rem, 4.4vw, 3.85rem)/1.08 'Playfair Display', Georgia, serif;
-    letter-spacing: -.02em;
-    color: var(--ink);
-  }
-  .hero-lede { color: var(--muted); font-size: 1.02rem; max-width: 48ch }
-  .hero-cta-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 6px }
-  .hero-footnote {
-    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--hair);
-    font-size: .82rem; color: var(--muted);
-  }
-  .legal-query-strip {
-    margin-top: 34px;
-    padding-top: 26px;
-    border-top: 1.5px solid var(--ink);
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-  .legal-query-label {
-    padding-top: 10px;
-    font: 700 .72rem/1.4 Inter, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .legal-query-label span { display: block; color: var(--brass); margin-top: 4px }
-  .legal-query-strip .dc-bar-form { padding: 4px 0 8px; border-bottom: 1.5px solid var(--ink); backdrop-filter: none }
-  .legal-query-strip .dc-bar-chip { border-radius: 2px }
-
-  .hero-right { grid-column: span 6; display: grid; gap: 18px }
-  .photo-frame {
-    border: 1px solid var(--hair);
-    padding: 10px;
-    background: var(--slate);
-  }
-  .photo-frame img {
-    width: 100%;
-    aspect-ratio: 16 / 10.2;
-    object-fit: cover;
-    display: block;
-  }
-  .photo-cap {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 10px;
-    font-size: .78rem;
-    color: var(--muted);
-  }
-  .stats-ledger {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1.5px solid var(--ink);
-    border-bottom: 1px solid var(--hair);
-  }
-  .stat-cell {
-    padding: 16px 14px;
-    border-right: 1px solid var(--hair);
-  }
-  .stat-cell:last-child { border-right: none }
-  .stat-cell strong {
-    display: block;
-    font: 600 1.6rem/1.1 'Playfair Display', Georgia, serif;
-    color: var(--ink);
-  }
-  .stat-cell span { display: block; margin-top: 4px; font-size: .76rem; color: var(--muted) }
-
-  /* Signature Interactive Widget: Practice Area Dossier Switcher */
-  .sec { padding: clamp(64px, 7.5vw, 104px) 0 }
-  .sec-alt { background: var(--slate); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair) }
-  .sec-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-  }
-  h2 {
-    font: 500 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 'Playfair Display', Georgia, serif;
-    letter-spacing: -.015em;
-    color: var(--ink);
-  }
-  .dossier-grid {
-    display: grid;
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    border: 1px solid var(--ink);
-    background: #fff;
-  }
-  .dossier-index {
-    border-right: 1px solid var(--ink);
-    display: flex;
-    flex-direction: column;
-  }
-  .practice-row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 20px;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 20px;
-    border: none;
-    border-bottom: 1px solid var(--hair);
-    background: #fff;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--ink);
-    transition: background .15s;
-  }
-  .practice-row:last-child { border-bottom: none }
-  .practice-row:hover { background: var(--slate) }
-  .practice-row.is-active {
-    background: var(--ink);
-    color: #fff;
-  }
-  .p-num { font: 600 .8rem/1 Inter, sans-serif; color: var(--brass); letter-spacing: .08em }
-  .practice-row.is-active .p-num { color: #D7B98A }
-  .p-name { font: 600 .96rem/1.3 Inter, sans-serif }
-  .p-sub { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px }
-  .practice-row.is-active .p-sub { color: #B4C2D1 }
-  .p-arrow { font-size: 1rem; opacity: .5 }
-  .practice-row.is-active .p-arrow { opacity: 1; color: #D7B98A }
-
-  .dossier-panel {
-    padding: clamp(26px, 3.8vw, 44px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 22px;
-    background: #fff;
-  }
-  .brief-code {
-    display: inline-block;
-    padding: 5px 10px;
-    border: 1px solid var(--brass);
-    color: var(--brass);
-    font: 700 .7rem/1 Inter, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-  .dossier-panel h3 {
-    margin-top: 14px;
-    font: 600 clamp(1.55rem, 2.5vw, 2.05rem)/1.18 'Playfair Display', Georgia, serif;
-    color: var(--ink);
-  }
-  .brief-summary { margin-top: 10px; color: var(--muted); font-size: .96rem }
-  .brief-list {
-    margin-top: 18px;
-    list-style: none;
-    display: grid;
-    gap: 9px;
-    padding-top: 16px;
-    border-top: 1px solid var(--hair);
-  }
-  .brief-list li {
-    position: relative;
-    padding-left: 18px;
-    font-size: .92rem;
-    color: var(--ink);
-  }
-  .brief-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: .65em;
-    width: 7px;
-    height: 1.5px;
-    background: var(--brass);
-  }
-  .brief-meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    padding: 14px 16px;
-    background: var(--slate);
-    border-left: 3px solid var(--brass);
-  }
-  .brief-meta span { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted) }
-  .brief-meta strong { display: block; margin-top: 3px; font-size: .92rem; color: var(--ink) }
-  .brief-actions { display: flex; flex-wrap: wrap; gap: 10px }
-
-  /* Two-Office Institutional Ledger */
-  .office-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 36px;
-  }
-  .office-card {
-    border-top: 2.5px solid var(--ink);
-    padding: 26px 0 10px;
-    display: grid;
-    gap: 10px;
-  }
-  .office-city { font: 700 .72rem/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--brass) }
-  .office-card h3 { font: 600 1.5rem/1.2 'Playfair Display', Georgia, serif; color: var(--ink) }
-  .office-card p { font-size: .93rem; color: var(--muted) }
-  .office-meta { font-size: .84rem; color: var(--ink); font-weight: 600; padding-top: 6px }
-
-  footer {
-    background: var(--ink);
-    color: #B4C2D1;
-    padding: 44px 0 88px;
-    border-top: 3px solid var(--brass);
-  }
-  .foot-in { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: .85rem }
-  .foot-firm { font: 600 1.05rem/1 'Playfair Display', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: #fff }
-
-  @media (max-width: 960px) {
-    .mast-nav { display: none }
-    .hero-left, .hero-right { grid-column: span 12 }
-    .dossier-grid { grid-template-columns: 1fr }
-    .dossier-index { border-right: none; border-bottom: 1px solid var(--ink) }
-    .legal-query-strip { grid-template-columns: 1fr; gap: 8px }
-    .office-grid { grid-template-columns: 1fr }
-    .brief-meta { grid-template-columns: 1fr }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c151b">
+  <title>Aksoy &amp; Partners — Hukuk Bürosu | İstanbul &amp; Viyana</title>
+  <meta name="description" content="İstanbul ve Viyana’da şirketler hukuku, uluslararası sözleşmeler, veri koruma ve ticari uyuşmazlıklar. Aksoy &amp; Partners, Otomo Smart Web sektör demosu.">
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="/demos/fonts.css">
+  <link rel="stylesheet" href="/demos/demo-console.css">
+  <link rel="stylesheet" href="./aksoy.css?v=3">
+  <link rel="stylesheet" href="./aksoy-extra.css?v=3">
 </head>
-<body>
+<body id="baslangic">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ap" viewBox="0 0 62 54" fill="currentColor">
+      <path d="M1 49h2.5c2.4 0 3.8-1.4 5-4.5L25 3h1.5L44 45c1.3 3 2.2 4 5 4h2v1.7H31V49h3.4c2 0 2.7-1.2 2-3l-4.5-11H15.2L11 45.9c-.7 2 .2 3.1 2.6 3.1h3.1v1.7H1ZM16 33h15L23.4 14Z" fill-rule="evenodd"/>
+      <path d="M32 3h12c11 0 16 5.8 16 13.2C60 25.4 53 30 44 30h-3l-.9-2H44c6 0 9.2-4.6 9.2-11.8S50 5 43 5h-3v19L34 9V7c0-1.6-.6-2-2-2Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20.8 11.4a8.9 8.9 0 0 1-9 8.8 9.8 9.8 0 0 1-4.2-1L3 20.6l1.4-4.5A8.9 8.9 0 1 1 20.8 11.4Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M16 2v3m14 11h-3M16 30v-3M2 16h3"/></symbol>
+    <symbol id="lock" viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="21" rx="1"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle cx="24" cy="31" r="2.6"/><path d="M24 33.6V37"/></symbol>
+  </svg>
 
-<div class="ticker">
-  <div class="wrap ticker-in">
-    <span><strong>İSTANBUL · VİYANA · FRANKFURT</strong> — SINIR ÖTESİ TİCARET &amp; ŞİRKETLER HUKUKU</span>
-    <span>ÇALIŞMA DİLLERİ: <strong>TR · DE · EN</strong></span>
-  </div>
-</div>
+  <header class="site-head" id="site-head">
+    <div class="wrap masthead">
+      <a href="#baslangic" class="brand">
+        <svg aria-hidden="true"><use href="#ap"/></svg>
+        <span>Aksoy &amp; Partners<small>Hukuk Bürosu</small></span>
+      </a>
+      <nav id="menu" aria-label="Ana menü">
+        <a href="#buro">Büromuz</a>
+        <a href="#alanlar">Çalışma Alanları</a>
+        <a href="#yonlendirme">Dosya Yönlendirici</a>
+        <a href="#avukatlar">Ekibimiz</a>
+        <a href="#ofisler">Ofislerimiz</a>
+      </nav>
+      <button class="action outline" data-open-booking="Ön Görüşme">Ön görüşme <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü"></button>
+    </div>
+  </header>
 
-<header class="masthead">
-  <div class="wrap mast-in">
-    <a class="firm-name" href="#">Aksoy &amp; Partners<span>Attorneys at Law · Rechtsanwälte</span></a>
-    <nav class="mast-nav">
-      <a href="#alanlar">Çalışma Alanları</a>
-      <a href="#ofisler">İstanbul &amp; Viyana</a>
-      <a href="#gizlilik">Süreç &amp; Gizlilik</a>
-    </nav>
-    <button type="button" class="btn-ink" data-open-booking="Gizli Ön Görüşme Talebi">Gizli Ön Görüşme</button>
-  </div>
-</header>
+  <main>
+    <div class="hero">
+      <img class="justice" src="./adalet.webp" fetchpriority="high" alt="" width="2040" height="1602">
 
-<section class="broadsheet-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-left">
-      <span class="kicker">Türkiye &amp; Avrupa Birliği Masaları</span>
-      <h1>Sınır ötesi ticarette hukuki kesinlik.</h1>
-      <p class="hero-lede">Türkiye ile Avusturya ve Almanya arasında şirket kuruluşu, yatırım sözleşmeleri, KVKK/GDPR uyumu ve ticari temsil tek bir ortak masa altında yürütülür.</p>
-      <div class="hero-cta-pair">
-        <button type="button" class="btn-ink" data-open-booking="Gizli Ön Görüşme Talebi">Gizli Ön Görüşme Planla →</button>
-        <button type="button" class="btn-line" data-open-console="Avusturya’da şirket kuruluşu süreci nasıl ilerliyor?">Ön Bilgi Asistanı (⌘K)</button>
+      <div class="wrap intro">
+        <p class="eyebrow">İstanbul <span></span> Viyana</p>
+        <h1>Sınır ötesi<br><em>hukuk danışmanlığı.</em></h1>
+        <p class="lead">Türkiye ve Avrupa’da faaliyet gösteren şirketlere yatırım, sözleşme ve uyuşmazlık süreçlerinde hukuki destek veriyoruz. Türkçe, Almanca ve İngilizce, iki şehirden tek ekip olarak.</p>
+        <div class="actions">
+          <a class="action" href="#yonlendirme">Dosyanızı yönlendirin <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="ask" data-open-console><svg class="icon" aria-hidden="true"><use href="#chat"/></svg> Asistana sor</button>
+        </div>
       </div>
-      <p class="hero-footnote">İstanbul Barosu &amp; Rechtsanwaltskammer Wien iş birliğiyle · Tüm ön başvurular avukat–müvekkil sır saklama yükümlülüğü altındadır.</p>
+
+      <div class="wrap baseline">
+        <a class="city" href="#istanbul" data-office="istanbul">
+          <svg class="clock" viewBox="0 0 32 32" aria-hidden="true"><use href="#clock"/><path class="hour" d="M16 16V9"/><path class="minute" d="M16 16V6"/></svg>
+          <span class="city-name">İstanbul</span> <time data-zone="Europe/Istanbul"></time><span class="state" data-state="istanbul"></span>
+        </a>
+        <a class="city" href="#viyana" data-office="viyana">
+          <svg class="clock" viewBox="0 0 32 32" aria-hidden="true"><use href="#clock"/><path class="hour" d="M16 16V9"/><path class="minute" d="M16 16V6"/></svg>
+          <span class="city-name">Viyana</span> <time data-zone="Europe/Vienna"></time><span class="state" data-state="viyana"></span>
+        </a>
+        <a class="discover" href="#buro">Büroyu keşfedin <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
 
-    <div class="hero-right">
-      <div class="photo-frame">
-        <img src="/demos/assets/hukuk-burosu.jpg" alt="Aksoy ve Partners Viyana ve İstanbul toplantı salonu">
-        <div class="photo-cap">
-          <span>Innere Stadt, Viyana &amp; Levent, İstanbul</span>
-          <span>2011’den beri kurumsal temsil</span>
-        </div>
-      </div>
-      <div class="stats-ledger">
-        <div class="stat-cell">
-          <strong>14+ Yıl</strong>
-          <span>TR–AT–DE ticaret deneyimi</span>
-        </div>
-        <div class="stat-cell">
-          <strong>1 İş Günü</strong>
-          <span>Ortak avukat ön dönüşü</span>
-        </div>
-        <div class="stat-cell">
-          <strong>3 Dil</strong>
-          <span>Türkçe, Almanca, İngilizce</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-alt" id="alanlar">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="kicker" style="margin-bottom:10px">Çalışma Alanları Dosyası</span>
-        <h2>İlgilendiğiniz hukuki masayı seçin.</h2>
-      </div>
-      <p style="max-width:44ch;color:var(--muted);font-size:.94rem">Soldan bir uzmanlık alanı seçerek kapsamı, ortalama teslim süresini ve ilgili ofisleri anında inceleyin.</p>
-    </div>
-
-    <div class="dossier-grid">
-      <div class="dossier-index" role="tablist" aria-label="Hukuki çalışma alanları">
-        <button type="button" class="practice-row is-active" data-practice="ab">
-          <span class="p-num">01</span>
-          <span><strong class="p-name">Avusturya &amp; AB Şirket Kuruluşu</strong><span class="p-sub">Einzelunternehmen, GmbH, Gewerbe &amp; UID</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-        <button type="button" class="practice-row" data-practice="sirket">
-          <span class="p-num">02</span>
-          <span><strong class="p-name">Şirketler &amp; Ticaret Hukuku</strong><span class="p-sub">LTD/AŞ kuruluş, ortaklık &amp; M&amp;A</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-        <button type="button" class="practice-row" data-practice="sozlesme">
-          <span class="p-num">03</span>
-          <span><strong class="p-name">Sözleşmeler &amp; Teknoloji (SaaS)</strong><span class="p-sub">Uluslararası lisans, NDA &amp; hizmet sözleşmeleri</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-        <button type="button" class="practice-row" data-practice="veri">
-          <span class="p-num">04</span>
-          <span><strong class="p-name">KVKK &amp; GDPR Veri Uyumu</strong><span class="p-sub">Çift taraflı Türkiye + AB veri aktarımı</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-        <button type="button" class="practice-row" data-practice="is">
-          <span class="p-num">05</span>
-          <span><strong class="p-name">İş Hukuku &amp; Yönetici Kontratları</strong><span class="p-sub">Uzaktan çalışma, hisse opsiyon &amp; uyum</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-        <button type="button" class="practice-row" data-practice="tahkim">
-          <span class="p-num">06</span>
-          <span><strong class="p-name">Ticari Uyuşmazlık &amp; Tahkim</strong><span class="p-sub">VIAC, ICC ve sınır ötesi alacak tahsili</span></span>
-          <span class="p-arrow">→</span>
-        </button>
-      </div>
-
-      <article class="dossier-panel" id="dossier-panel" aria-live="polite">
+    <section class="askband" aria-labelledby="ask-h">
+      <div class="wrap askgrid">
         <div>
-          <span class="brief-code" id="brief-code">MASA 01 · TR ↔ AT / EU</span>
-          <h3 id="brief-title">Avusturya &amp; AB Şirket Kuruluşu</h3>
-          <p class="brief-summary" id="brief-summary"></p>
-          <ul class="brief-list" id="brief-list"></ul>
+          <h2 id="ask-h" class="ask-title">Konunuzu <em>bir cümleyle</em> yazın.</h2>
+          <p>Asistan dosyanızı doğru masaya yönlendirir ve ön görüşme için gereken bilgileri sıralar. Kişisel veya dosyaya ait ayrıntı paylaşmayın.</p>
         </div>
-        <div style="display:grid;gap:16px">
-          <div class="brief-meta">
-            <div><span>Ortalama Ön Teslimat</span><strong id="brief-time"></strong></div>
-            <div><span>Yetkili Masa</span><strong id="brief-office"></strong></div>
+        <div data-demo-bar></div>
+      </div>
+    </section>
+
+    <section class="wrap section about" id="buro">
+      <img class="rv" src="./kutuphane.webp" alt="Tarihi hukuk kütüphanesinde mermer büstler ve kitap rafları" width="1400" height="933" loading="lazy">
+      <div class="rv">
+        <p class="eyebrow">Büromuz</p>
+        <h2>İki şehirde<br><em>tek bir ekip.</em></h2>
+        <p>Viyana’da bir şirket kurarken İstanbul’daki ortaklık yapınız da önem taşır. İki ofisimiz dosyanızı birlikte ele alır. Süreci başından sonuna kadar aynı avukatla takip edersiniz.</p>
+        <p>Görüşmelerimizi Türkçe, Almanca ve İngilizce yapıyor, sözleşmelerinizi bu üç dilde hazırlıyoruz.</p>
+        <a class="line-link" href="#avukatlar">Ekibimizle tanışın <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="wrap metrics" aria-label="Büro rakamlarla">
+      <div class="metric rv"><b data-count="460" data-suffix="+">460+</b><span>Avusturya ve AB şirket kuruluşu</span></div>
+      <div class="metric rv" style="--d:.08s"><b data-count="1200" data-suffix="">1.200</b><span>Yılda incelenen sözleşme</span></div>
+      <div class="metric rv" style="--d:.16s"><b data-count="85" data-suffix="">85</b><span>Tahkim ve sınır ötesi dava dosyası</span></div>
+      <div class="metric rv" style="--d:.24s"><b data-count="3" data-suffix="">3</b><span>Çalışma dili: Türkçe, Almanca, İngilizce</span></div>
+    </section>
+
+    <section class="wrap section practice" id="alanlar">
+      <div class="practice-intro rv">
+        <p class="eyebrow">Uzmanlıklarımız</p>
+        <h2>Çalışma <em>alanları</em></h2>
+        <p>Her alanda işin kapsamını baştan yazılı olarak netleştirir, ne yapacağımızı ve ne kadar süreceğini paylaşırız.</p>
+        <a class="line-link" href="#yonlendirme">Dosyanız için doğru masayı bulun <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="line-link plain" data-open-console>Asistana soru sorun <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="areas rv">
+        <details name="alan" id="sirketler" open>
+          <summary>Şirketler ve ticaret hukuku</summary>
+          <p>Şirket kuruluşundan yatırım turuna, pay devrinden birleşme ve satın almaya kadar her aşamada ortakları ve yöneticileri temsil ediyoruz.</p>
+          <ul class="scope">
+            <li>Ortaklık ve pay sahipleri sözleşmeleri</li>
+            <li>Yatırım turu, term sheet ve pay devri</li>
+            <li>Birleşme ve satın almalarda durum tespiti</li>
+            <li>Yönetim kurulu kararları ve kurumsal yönetim</li>
+          </ul>
+          <button data-open-booking="Şirketler &amp; Ticaret Hukuku">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details name="alan" id="kurulus">
+          <summary>Avusturya’da şirket kuruluşu</summary>
+          <p>Viyana ekibimizle şirket türlerini karşılaştırıyor, kuruluş belgelerinizi hazırlıyor ve ticaret sicili başvurularınızı takip ediyoruz.</p>
+          <ul class="scope">
+            <li>Einzelunternehmen, FlexCo ve GmbH karşılaştırması</li>
+            <li>UID (KDV) numarası ve Firmenbuch tescili</li>
+            <li>Gewerbe izinleri ve sektör ruhsatları</li>
+            <li>Türkiye’deki ana şirketle uyumlu yapı ve faturalama</li>
+          </ul>
+          <button data-open-booking="Avusturya / AB Şirket Kuruluşu">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details name="alan" id="sozlesmeler">
+          <summary>Uluslararası sözleşmeler</summary>
+          <p>Satış, dağıtım, lisans ve yazılım sözleşmelerini hazırlıyoruz. Karşı taraftan gelen taslaklardaki riskleri açıklıyor ve müzakerelerde sizi temsil ediyoruz.</p>
+          <ul class="scope">
+            <li>SaaS, abonelik ve SLA sözleşmeleri</li>
+            <li>Dağıtım, bayilik ve lisans sözleşmeleri</li>
+            <li>NDA ve çerçeve sözleşmeler</li>
+            <li>Uygulanacak hukuk ve yetki maddeleri</li>
+          </ul>
+          <button data-open-booking="Sözleşme Hazırlama &amp; İnceleme">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details name="alan" id="veri">
+          <summary>Kişisel verilerin korunması</summary>
+          <p>Verilerin nerede toplandığını, kimlerle paylaşıldığını ve hangi ülkelere aktarıldığını inceliyoruz. KVKK ve GDPR kapsamındaki yükümlülüklerinizi belirliyoruz.</p>
+          <ul class="scope">
+            <li>Aydınlatma metni, rıza ve çerez politikaları</li>
+            <li>Veri işleme sözleşmeleri (DPA) ve SCC’ler</li>
+            <li>Yurt dışına veri aktarımı ve VERBİS</li>
+            <li>Veri ihlali bildirimi ve 72 saatlik süre planı</li>
+          </ul>
+          <button data-open-booking="KVKK &amp; GDPR Uyumu">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details name="alan" id="istihdam">
+          <summary>İş hukuku</summary>
+          <p>Yönetici sözleşmeleri, uzaktan çalışma, rekabet yasağı ve fesih konularında danışmanlık veriyor, iş uyuşmazlıklarında arabuluculuk ve dava süreçlerini yürütüyoruz.</p>
+          <ul class="scope">
+            <li>Yönetici ve uzman iş sözleşmeleri</li>
+            <li>Sınır ötesi görevlendirme ve uzaktan çalışma</li>
+            <li>Rekabet yasağı ve gizlilik taahhütleri</li>
+            <li>Fesih, tazminat ve arabuluculuk</li>
+          </ul>
+          <button data-open-booking="İş Hukuku Danışmanlığı">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details name="alan" id="tahkim">
+          <summary>Uyuşmazlık çözümü ve tahkim</summary>
+          <p>Uluslararası alacak ve ortaklık uyuşmazlıklarında müzakere, dava ve tahkim seçeneklerini süre ve maliyet açısından değerlendiriyor, seçtiğiniz yolda sizi temsil ediyoruz.</p>
+          <ul class="scope">
+            <li>VIAC ve ICC tahkimi</li>
+            <li>Mahkeme ve tahkim karşılaştırması</li>
+            <li>Yabancı karar ve tahkim kararlarının tanınması</li>
+            <li>Alacak takibi ve ihtiyati tedbir</li>
+          </ul>
+          <button data-open-booking="Ticari Uyuşmazlık &amp; Tahkim">Görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+      </div>
+    </section>
+
+    <section class="navigator" id="yonlendirme" aria-labelledby="nav-h">
+      <div class="wrap section">
+        <div class="nav-head rv">
+          <div>
+            <p class="eyebrow">Dosya yönlendirici</p>
+            <h2 id="nav-h">Dosyanız hangi <em>masaya</em> gider?</h2>
           </div>
-          <div class="brief-actions">
-            <button type="button" class="btn-ink" id="brief-book">Bu Alanda Gizli Ön Görüşme →</button>
-            <button type="button" class="btn-line" id="brief-ask">Asistana Soru Sor</button>
+          <p>Üç soruyla konunuzu seçin. Size doğru avukatı, ilk yanıt süresini ve hazırlamanız gereken belgeleri gösterelim. Seçimleriniz hiçbir yere gönderilmez.</p>
+        </div>
+
+        <div class="wizard rv" id="wizard">
+          <div class="steps" role="group" aria-label="Dosya bilgileri">
+            <fieldset>
+              <legend><b>01</b> Konu nedir?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="issue" value="kurulus" checked><span>Şirket kuruluşu ve yatırım</span></label>
+                <label class="opt"><input type="radio" name="issue" value="sozlesme"><span>Sözleşme ve SaaS</span></label>
+                <label class="opt"><input type="radio" name="issue" value="veri"><span>KVKK ve GDPR</span></label>
+                <label class="opt"><input type="radio" name="issue" value="is"><span>İş hukuku</span></label>
+                <label class="opt"><input type="radio" name="issue" value="tahkim"><span>Uyuşmazlık ve tahkim</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><b>02</b> Hangi ülkeyi ilgilendiriyor?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="juris" value="tr"><span>Türkiye</span></label>
+                <label class="opt"><input type="radio" name="juris" value="at"><span>Avusturya / AB</span></label>
+                <label class="opt"><input type="radio" name="juris" value="both" checked><span>Her ikisi</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><b>03</b> Ne kadar acil?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="urgency" value="acil"><span>Süreli veya acil</span></label>
+                <label class="opt"><input type="radio" name="urgency" value="ay" checked><span>Bu ay içinde</span></label>
+                <label class="opt"><input type="radio" name="urgency" value="plan"><span>Planlama aşamasında</span></label>
+              </div>
+            </fieldset>
+            <p class="steps-note">Bu araç yalnızca yönlendirme içindir. Seçimleriniz kaydedilmez, hukuki görüş niteliği taşımaz.</p>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <p class="eyebrow">Önerilen masa</p>
+            <h3 id="r-desk"></h3>
+            <p class="r-office" id="r-office"></p>
+            <ul class="leads" id="r-leads"></ul>
+            <dl class="facts">
+              <div><dt>İlk yanıt</dt><dd id="r-time"></dd></div>
+              <div><dt>Çalışma dili</dt><dd id="r-lang"></dd></div>
+              <div class="wide"><dt>Masa durumu</dt><dd id="r-status"></dd></div>
+            </dl>
+            <div class="prep">
+              <p>İlk görüşmeye hazır bulundurun</p>
+              <ul id="r-prep"></ul>
+            </div>
+            <div class="r-actions">
+              <button class="action" id="r-book">Gizli başvuru bırakın <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button class="ask dark" id="r-ask"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg> Asistana sor</button>
+            </div>
           </div>
         </div>
-      </article>
-    </div>
-
-    <div class="legal-query-strip">
-      <div class="legal-query-label">
-        Hızlı Mevzuat &amp; Süreç Sorgusu
-        <span>7/24 Ön Bilgi Asistanı</span>
       </div>
-      <div data-demo-bar></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="sec" id="ofisler">
-  <div class="wrap">
-    <span class="kicker" style="margin-bottom:10px">İki Ofis, Tek Ortak Masa</span>
-    <h2>Yerel baro yetkisi, uluslararası koordinasyon.</h2>
-    <div class="office-grid" id="gizlilik">
-      <article class="office-card">
-        <span class="office-city">İstanbul Masası</span>
-        <h3>Levent · Türkiye Barolar Birliği</h3>
-        <p>Türk Ticaret Kanunu, şirket kuruluşları, yatırımcı sözleşmeleri, iş hukuku ve KVKK uyum projelerinin tüm yerel tescil ve temsil süreçleri.</p>
-        <p class="office-meta">Büyükdere Cad. Levent, İstanbul · +90 212 555 09 10</p>
-      </article>
-      <article class="office-card">
-        <span class="office-city">Viyana Masası</span>
-        <h3>1010 Wien · Avusturya &amp; AB Hukuku</h3>
-        <p>Avusturya ve Almanya şirket kuruluşu (Einzelunternehmen / GmbH), Gewerbe izinleri, UID-Nummer yapılandırması, GDPR ve VIAC tahkim temsili.</p>
-        <p class="office-meta">Kärntner Ring, 1010 Wien · +43 1 555 09 10</p>
-      </article>
-    </div>
-
-    <div class="legal-query-strip">
-      <div class="legal-query-label">
-        Hızlı Mevzuat &amp; Süreç Sorgusu
-        <span>7/24 Ön Bilgi Asistanı</span>
+    <section class="wrap section promise" id="gizlilik" aria-labelledby="gizli-h">
+      <div class="promise-lead rv">
+        <svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><use href="#lock"/></svg>
+        <p class="eyebrow">Gizlilik taahhüdü</p>
+        <h2 id="gizli-h">Söylediğiniz her şey <em>bu odada kalır.</em></h2>
+        <p>Avukat ile müvekkil arasındaki görüşmeler, yazışmalar ve belgeler hukuken sır kapsamındadır. Bunun ötesinde, büromuzun iç kuralı olarak dosyanızı yalnızca onu yürüten ekip görür.</p>
       </div>
-      <div data-demo-bar></div>
+      <ol class="vows">
+        <li class="rv"><b>01</b><div><h3>Avukatlık sırrı</h3><p>Görüşmenizin içeriği, başvurunuzun varlığı dahil, hiçbir koşulda üçüncü kişilerle paylaşılmaz. Sır saklama yükümlülüğü dosya kapandıktan sonra da sürer.</p></div></li>
+        <li class="rv" style="--d:.08s"><b>02</b><div><h3>Çıkar çatışması taraması</h3><p>Her yeni dosyadan önce iki ofisin müvekkil kayıtları taranır. Karşı tarafla bağı olan bir dosyayı kabul etmeyiz.</p></div></li>
+        <li class="rv" style="--d:.16s"><b>03</b><div><h3>Şifreli belge odası</h3><p>Belgeler uçtan uca şifreli bir veri odasında paylaşılır. Erişim yalnızca dosyanın avukatlarına ve size açıktır. Bu demoda gerçek veri yüklenmez.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="avukatlar" class="team">
+      <div class="wrap section">
+        <div class="rv">
+          <p class="eyebrow">Ekibimiz</p>
+          <h2>Avukatlarımız</h2>
+        </div>
+        <div class="portraits">
+          <article class="rv">
+            <img loading="lazy" src="/demos/assets/hukuk-avukat-1.webp" width="864" height="1152" alt="Av. Defne Aksoy’un portresi">
+            <h3>Av. Defne Aksoy</h3>
+            <p>Kurucu ortak · İstanbul</p>
+            <p>Şirketler hukuku ve ticari sözleşmeler</p>
+            <p class="langs">TR · EN · DE</p>
+          </article>
+          <article class="rv" style="--d:.1s">
+            <img loading="lazy" src="/demos/assets/hukuk-avukat-2.webp" width="864" height="1152" alt="Mag. Lukas Brandner’in portresi">
+            <h3>Mag. Lukas Brandner</h3>
+            <p>Ortak · Viyana</p>
+            <p>Uluslararası yatırımlar ve tahkim</p>
+            <p class="langs">DE · EN · TR</p>
+          </article>
+          <article class="rv" style="--d:.2s">
+            <img loading="lazy" src="/demos/assets/hukuk-avukat-3.webp" width="864" height="1152" alt="Av. Emre Tunalı’nın portresi">
+            <h3>Av. Emre Tunalı</h3>
+            <p>Avukat · İstanbul</p>
+            <p>Veri koruma ve iş hukuku</p>
+            <p class="langs">TR · EN</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section insights" id="brifingler" aria-labelledby="brif-h">
+      <div class="insights-head rv">
+        <div>
+          <p class="eyebrow">Kısa brifingler</p>
+          <h2 id="brif-h">Karar vermeden <em>önce okuyun.</em></h2>
+        </div>
+        <p>Müvekkillerimizin en sık sorduğu konuları üç dakikalık notlara döndürdük.</p>
+      </div>
+      <div class="briefs">
+        <article class="brief rv">
+          <p class="tag">Şirket kuruluşu <span>4 dk</span></p>
+          <h3>FlexCo mu, GmbH mı? Avusturya’da ilk şirketiniz için karar notu</h3>
+          <p>Yatırımcı alacaksanız, çalışanlara pay vermeyi düşünüyorsanız veya yalnızca tek başınıza satış yapacaksanız seçim değişir.</p>
+          <button class="toggle" aria-expanded="false" aria-controls="b1">Ana noktalar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="brief-more" id="b1" hidden>
+            <ul>
+              <li>Tek kişilik, düşük riskli faaliyette Einzelunternehmen hızlı ve ucuzdur. Ancak sorumluluk kişiye aittir.</li>
+              <li>Çalışan pay planı ve yatırımcı hedefi varsa FlexCo esnek pay yapısı sunar.</li>
+              <li>GmbH en yaygın ve bankalar ile iş ortakları tarafından en iyi tanınan yapıdır.</li>
+              <li>Türkiye’deki ana şirketle faturalama ve vergi yapısı kuruluştan önce çizilmelidir.</li>
+            </ul>
+            <button class="line-link plain" data-open-booking="Avusturya / AB Şirket Kuruluşu">Bu konuda görüşme <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+        <article class="brief rv" style="--d:.1s">
+          <p class="tag">Sözleşmeler <span>5 dk</span></p>
+          <h3>SaaS sözleşmelerinde sınır ötesi sorumluluk sınırı: beş madde</h3>
+          <p>Müşteri Avrupa’da, sunucular başka yerde, şirket Türkiye’de olduğunda hangi maddeler gerçekten önem taşır?</p>
+          <button class="toggle" aria-expanded="false" aria-controls="b2">Ana noktalar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="brief-more" id="b2" hidden>
+            <ul>
+              <li>Sorumluluk üst sınırı ve hangi zararların bu sınırın dışında kaldığı.</li>
+              <li>Hizmet seviyesi (SLA) ihlalinde tazminat ve fesih hakkı.</li>
+              <li>Uygulanacak hukuk ile yetkili mahkeme ya da tahkim yerinin uyumu.</li>
+              <li>Veri işleme eki ve alt yüklenici listesi.</li>
+              <li>Fikri mülkiyet ve çıktıların kullanımı.</li>
+            </ul>
+            <button class="line-link plain" data-open-booking="Sözleşme Hazırlama &amp; İnceleme">Sözleşmemi inceleyin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+        <article class="brief rv" style="--d:.2s">
+          <p class="tag">Veri koruma <span>3 dk</span></p>
+          <h3>KVKK ve GDPR: tek bir aydınlatma metni yeter mi?</h3>
+          <p>İki rejim birbirine benzer, ancak dayanaklar, saklama süreleri ve başvuru kanalları aynı değildir.</p>
+          <button class="toggle" aria-expanded="false" aria-controls="b3">Ana noktalar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="brief-more" id="b3" hidden>
+            <ul>
+              <li>Hukuki dayanaklar ve açık rıza koşulları iki düzende farklı kurgulanır.</li>
+              <li>Yurt dışına aktarımda Türkiye ve AB için ayrı güvenceler gerekir.</li>
+              <li>Veri ihlalinde iki düzende de kısa bildirim süreleri işler. Plan önceden hazır olmalıdır.</li>
+              <li>Çerez ve pazarlama izinleri ülkeye göre ayrışabilir.</li>
+            </ul>
+            <button class="line-link plain" data-open-booking="KVKK &amp; GDPR Uyumu">Uyum değerlendirmesi isteyin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="offices" id="ofisler">
+      <div class="wrap section">
+        <div class="contact rv">
+          <div>
+            <p class="eyebrow">Ofislerimiz</p>
+            <h2>Bizimle <em>iletişime geçin.</em></h2>
+          </div>
+          <button class="action" data-open-booking="Ön Görüşme">Ön görüşme talep edin <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="locations">
+          <article id="istanbul" class="office rv" data-office="istanbul">
+            <img src="./istanbul.webp" alt="Galata Kulesi ve İstanbul silüeti" loading="lazy" width="1280" height="853">
+            <div class="office-body">
+              <div class="office-top"><h3>İstanbul</h3><p class="badge" data-state-badge="istanbul"></p></div>
+              <address>Büyükdere Caddesi, Kat 14<br>Levent, 34394 Şişli / İstanbul</address>
+              <dl class="hours"><div><dt>Hafta içi</dt><dd>09:00 – 18:30 (TSİ)</dd></div><div><dt>Hafta sonu</dt><dd>Kapalı, nöbetçi avukat hattı</dd></div></dl>
+              <div class="office-links">
+                <a href="tel:+902125550910">+90 212 555 09 10</a>
+                <a href="mailto:istanbul@aksoypartners.example">istanbul@aksoypartners.example</a>
+                <button class="copy" data-copy="Büyükdere Caddesi, Kat 14, Levent, 34394 Şişli / İstanbul">Adresi kopyala</button>
+              </div>
+            </div>
+          </article>
+          <article id="viyana" class="office rv" data-office="viyana" style="--d:.1s">
+            <img src="./viyana.webp" alt="Gün batımında Viyana ve Aziz Stephan Katedrali" loading="lazy" width="1280" height="852">
+            <div class="office-body">
+              <div class="office-top"><h3>Viyana</h3><p class="badge" data-state-badge="viyana"></p></div>
+              <address>Kärntner Ring, 5. Stock<br>1010 Wien, Avusturya</address>
+              <dl class="hours"><div><dt>Hafta içi</dt><dd>09:00 – 17:30 (MEZ)</dd></div><div><dt>Hafta sonu</dt><dd>Kapalı, nöbetçi avukat hattı</dd></div></dl>
+              <div class="office-links">
+                <a href="tel:+4315550910">+43 1 555 09 10</a>
+                <a href="mailto:wien@aksoypartners.example">wien@aksoypartners.example</a>
+                <button class="copy" data-copy="Kärntner Ring, 5. Stock, 1010 Wien, Avusturya">Adresi kopyala</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#baslangic" class="brand"><svg aria-hidden="true"><use href="#ap"/></svg><span>Aksoy &amp; Partners<small>Hukuk Bürosu</small></span></a>
+      <p>Otomo Smart Web demosu. Büro ve avukatlar kurgusaldır.<br>Bu sayfadaki bilgiler hukuki görüş niteliği taşımaz.</p>
+      <a class="back" href="/demos/">Tüm demolar <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-in">
-    <span class="foot-firm">Aksoy &amp; Partners</span>
-    <span>Tüm ön görüşme talepleri avukat–müvekkil sır saklama yükümlülüğü kapsamında gizli tutulur.</span>
-    <span>İstanbul · Viyana</span>
-  </div>
-</footer>
-
-<script defer src="/demos/hukuk-burosu/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+  </footer>
+  <script defer src="/demos/hukuk-burosu/demo.js?v=3"></script>
+  <script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>

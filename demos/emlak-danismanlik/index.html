@@ -11,12 +11,17 @@
 <style>
   :root {
     --obs: #0A0C10;
+    --obs2: #10141B;
     --stone: #F5F2EC;
+    --ivory: #FBF9F4;
+    --sand: #ECE6D9;
     --brass: #C6A15B;
     --brass2: #E2C58A;
+    --bronze: #795625;
     --ink: #11141B;
-    --muted: #656C78;
-    --line: #E0DBD1;
+    --muted: #5F6672;
+    --line: #DDD6C8;
+    --header-h: 72px;
     --dc-bg: #0F131A;
     --dc-surface: #0A0D12;
     --dc-accent: #C6A15B;
@@ -24,10 +29,10 @@
     --dc-text: #F5F2EC;
     --dc-muted: #A9B1BF;
     --dc-border: rgba(198, 161, 91, 0.34);
-    /* Boxless Editorial Champagne Underline Query Bar inside Portfolio */
+    /* Boxless editorial champagne-underline query inside the portfolio */
     --dc-bar-bg: transparent;
     --dc-bar-text: #11141B;
-    --dc-bar-muted: #656C78;
+    --dc-bar-muted: #5F6672;
     --dc-bar-border: transparent;
     --dc-bar-radius: 0px;
     --dc-bar-btn-radius: 3px;
@@ -40,179 +45,405 @@
     --dc-dock-border: rgba(198, 161, 91, 0.45);
   }
   * { box-sizing: border-box; margin: 0; padding: 0 }
-  html { scroll-behavior: smooth; scroll-padding-top: 100px }
-  body { background: var(--stone); color: var(--ink); font: 16px/1.65 Jost, Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dc-demo-bar-h) + var(--header-h) - 6px) }
+  html.k-lock { overflow: hidden }
+  body { background: var(--stone); color: var(--ink); font: 16px/1.65 Jost, Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased; overflow-x: hidden }
   a { color: inherit; text-decoration: none }
+  img { display: block; max-width: 100% }
+  button { font-family: inherit }
   .wrap { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px) }
+  :focus-visible { outline: 3px solid #508ab9; outline-offset: 3px }
+  .dark :focus-visible, .cinema-hero :focus-visible, header.site-nav :focus-visible { outline-color: var(--brass2) }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 
-  /* Full-Screen 100vh Cinematic Hero */
-  .cinema-hero {
-    position: relative; min-height: calc(100vh - var(--dc-demo-bar-h));
-    background: var(--obs); color: #fff;
-    display: flex; flex-direction: column; justify-content: space-between;
-    overflow: hidden;
+  /* ---------- Buttons ---------- */
+  .btn-brass, .btn-ghost-gold, .btn-dark, .btn-line {
+    display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px;
+    padding: 12px 22px; border-radius: 2px; border: 1px solid transparent; cursor: pointer;
+    font: 600 .8rem/1.25 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+    transition: background .2s, color .2s, border-color .2s;
   }
-  .cinema-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .58 }
-  .cinema-hero::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(10,12,16,.72) 0%, rgba(10,12,16,.28) 42%, rgba(10,12,16,.9) 100%);
-  }
-  .cinema-hero > * { position: relative; z-index: 2 }
-  .cinema-hero > img { z-index: 0 }
-
-  header.site-nav { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.14) }
-  .nav-in { display: flex; justify-content: space-between; align-items: center; gap: 16px }
-  .logo { font: 600 1.45rem/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .18em; text-transform: uppercase }
-  .logo span { color: var(--brass2) }
-  nav.links { display: flex; gap: 30px; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: #d7dce5 }
-  nav.links a:hover { color: var(--brass2) }
-  .btn-brass {
-    padding: 11px 20px; border-radius: 3px; background: var(--brass); color: var(--obs);
-    font: 600 .8rem/1 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase;
-    border: none; cursor: pointer;
-  }
-  .btn-brass:hover { background: var(--brass2) }
-
-  .hero-center { text-align: center; padding: clamp(54px, 9vh, 110px) 0 32px }
-  .hero-kicker { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--brass2); margin-bottom: 18px }
-  h1 { font: 400 clamp(3rem, 6.8vw, 5.8rem)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.015em }
-  h1 em { font-style: italic; color: var(--brass2) }
-  .hero-sub { margin: 20px auto 0; max-width: 50ch; color: #dce1ea; font-size: 1.03rem }
-  .hero-cta-row { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px }
-  .btn-ghost-gold {
-    padding: 11px 22px; border-radius: 3px; border: 1px solid rgba(226, 197, 138, 0.5);
-    background: rgba(10, 12, 16, 0.42); backdrop-filter: blur(8px); color: #F5F2EC;
-    font: 600 .8rem/1 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
-  }
+  .btn-brass { background: var(--brass2); color: var(--obs) }
+  .btn-brass:hover { background: #f5dca9 }
+  .btn-ghost-gold { border-color: rgba(226, 197, 138, .65); background: rgba(10, 12, 16, .42); backdrop-filter: blur(8px); color: var(--stone) }
   .btn-ghost-gold:hover { border-color: var(--brass2); color: var(--brass2) }
+  .btn-dark { background: var(--obs); color: var(--brass2) }
+  .btn-dark:hover { background: #1b2230 }
+  .btn-line { border-color: var(--obs); background: transparent; color: var(--obs) }
+  .btn-line:hover { background: var(--obs); color: var(--brass2) }
+  .dark .btn-line { border-color: rgba(226,197,138,.6); color: var(--stone) }
+  .dark .btn-line:hover { background: var(--brass2); color: var(--obs) }
 
-  .hero-foot-strip {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(10, 12, 16, 0.56);
-    backdrop-filter: blur(10px);
-    padding: 18px 0 74px;
-  }
-  .hero-foot-in {
-    display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
-    font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #cfd5e0;
-  }
-  .hero-foot-in strong { color: var(--brass2); font-weight: 600 }
+  .kicker { font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze) }
+  .dark .kicker, .cinema-hero .kicker { color: var(--brass2) }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500 }
+  h2 { font-size: clamp(2.3rem, 4.2vw, 3.6rem); line-height: 1.06; letter-spacing: -.01em }
+  h2 em { font-style: italic; color: var(--bronze) }
+  .dark h2 em { color: var(--brass2) }
 
-  /* Boxless Champagne Underline Query inside Portfolio */
-  .portfolio-query {
-    padding: 22px 0 26px;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
+  /* ---------- Fixed header ---------- */
+  header.site-nav {
+    position: fixed; top: var(--dc-demo-bar-h); left: 0; right: 0; z-index: 100; height: var(--header-h);
+    border-bottom: 1px solid rgba(255,255,255,.14); color: #fff;
+    transition: background .3s, border-color .3s;
   }
-  .pq-label { padding-top: 12px; font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass) }
-  .portfolio-query .dc-bar-form { padding: 4px 0 8px; border-bottom: 1.5px solid var(--brass); backdrop-filter: none }
-  .portfolio-query .dc-bar-chip { border-radius: 3px; font-size: 12px }
+  header.site-nav.scrolled { background: rgba(10,12,16,.93); backdrop-filter: blur(14px); border-color: rgba(198,161,91,.3) }
+  .nav-in { height: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px }
+  .logo { font: 600 1.45rem/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .16em; white-space: nowrap }
+  .logo span { color: var(--brass2) }
+  nav.links { display: flex; gap: 30px; font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; color: #d7dce5 }
+  nav.links a { position: relative; padding-block: 8px }
+  nav.links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--brass2); transform: scaleX(0); transform-origin: left; transition: transform .3s }
+  nav.links a:hover, nav.links a.active { color: var(--brass2) }
+  nav.links a.active::after, nav.links a:hover::after { transform: scaleX(1) }
+  .nav-right { display: flex; align-items: center; gap: 12px }
+  .short-btn {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; border-radius: 2px; cursor: pointer;
+    background: transparent; color: var(--stone); border: 1px solid rgba(255,255,255,.35);
+    font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: border-color .2s, color .2s;
+  }
+  .short-btn:hover { border-color: var(--brass2); color: var(--brass2) }
+  .short-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+  .short-btn.has svg { fill: var(--brass2); stroke: var(--brass2) }
+  .short-n { min-width: 22px; height: 22px; padding-inline: 6px; border-radius: 11px; display: grid; place-items: center; background: var(--brass2); color: var(--obs); font-size: .72rem; letter-spacing: 0 }
+  .short-btn.bump { animation: bump .45s }
+  @keyframes bump { 40% { transform: scale(1.12) } }
 
-  /* Portfolio Toolbar with LIVE Currency Switcher */
-  .portfolio-sec { padding: clamp(64px, 7vw, 102px) 0 }
-  .toolbar {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
-    padding-bottom: 24px; border-bottom: 1px solid var(--ink);
+  /* ---------- Hero ---------- */
+  .cinema-hero {
+    position: relative; min-height: clamp(660px, calc(100svh - var(--dc-demo-bar-h)), 900px);
+    background: var(--obs); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+    padding-top: var(--header-h); padding-bottom: 84px;
   }
-  h2 { font: 500 clamp(2.1rem, 3.8vw, 3.2rem)/1.05 "Cormorant Garamond", Georgia, serif }
-  .toolbar-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
+  .cinema-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 44% center; z-index: 0; transform: scale(1.03); animation: heroZoom 14s ease-out forwards }
+  @keyframes heroZoom { to { transform: scale(1) } }
+  .cinema-hero::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, #080e19d9, #080e1970 45%, transparent 82%), linear-gradient(#080e19a8, transparent 28%, transparent 55%, #080e19e6);
+  }
+  .cinema-hero > .wrap { position: relative; z-index: 2 }
+  .hero-copy { padding-block: clamp(40px, 7vh, 96px) }
+  .hero-copy .kicker { margin-bottom: 18px }
+  .hero-copy .kicker::before { content: ""; display: inline-block; width: 36px; height: 1px; background: currentColor; margin-right: 14px; vertical-align: middle }
+  h1 { font: 500 clamp(4.4rem, min(8.8vw, 14vh), 8.25rem)/.93 "Cormorant Garamond", Georgia, serif; letter-spacing: -.03em }
+  h1 em { font-style: italic; color: var(--brass2) }
+  .hero-sub { margin-top: 24px; max-width: 42ch; color: var(--stone); font-size: 1.15rem; line-height: 1.5; text-wrap: pretty }
+  .hero-cta-row { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap }
+  .regions { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 4vw, 58px) }
+  .regions a { border-top: 1px solid #ffffff6b; padding-block: 20px 28px; display: grid; grid-template-columns: 1fr auto; align-items: center; font: 500 1.9rem/1.2 "Cormorant Garamond", Georgia, serif; transition: color .2s, border-color .2s }
+  .regions a:hover { color: var(--brass2); border-color: currentColor }
+  .regions a::after { content: "↓"; grid-area: 1 / 2 / 3; color: var(--brass2); font: 1.3rem Inter, sans-serif; transition: transform .25s }
+  .regions a:hover::after { transform: translateY(4px) }
+  .regions span { font: 400 .95rem/1.6 Jost, sans-serif; color: #e1e2e7 }
+
+  /* ---------- Stats strip ---------- */
+  .stats { background: var(--ivory); border-bottom: 1px solid var(--line) }
+  .stats-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .stat { padding: clamp(24px, 3.4vw, 42px) clamp(12px, 2vw, 30px); border-left: 1px solid var(--line) }
+  .stat:first-child { border-left: none; padding-left: 0 }
+  .stat b { display: block; font: 500 clamp(2.4rem, 4.4vw, 3.6rem)/1 "Cormorant Garamond", serif; letter-spacing: -.01em; color: var(--ink); font-weight: 500 }
+  .stat b i { font-style: normal; color: var(--bronze) }
+  .stat > span { display: block; margin-top: 8px; font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio-sec { padding: clamp(52px, 6vw, 96px) 0 clamp(36px, 4vw, 64px) }
+  .toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 22px; flex-wrap: wrap }
+  .toolbar-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center }
   .pill-group { display: inline-flex; border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 3px }
-  .pill-group button {
-    padding: 8px 13px; border: none; background: transparent; color: var(--muted);
-    font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 3px;
-  }
-  .pill-group button.is-active { background: var(--obs); color: var(--brass2) }
+  .pill-group button { min-height: 40px; padding: 8px 14px; border: none; background: transparent; color: var(--muted); font: 500 .92rem/1 Jost, sans-serif; cursor: pointer; border-radius: 3px; transition: background .2s, color .2s }
+  .pill-group button:hover { background: var(--stone) }
+  .pill-group button[aria-pressed="true"] { background: var(--obs); color: var(--brass2) }
+  .portfolio-query { margin-top: 26px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start }
+  .pq-label { padding-top: 12px; font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze) }
+  .portfolio-query .dc-bar-form { padding: 4px 0 8px; border-bottom: 1.5px solid var(--brass); backdrop-filter: none }
+  .portfolio-query .dc-bar-chip { border-radius: 3px; font-size: 13px; min-height: 38px }
+  .portfolio-query .dc-bar-input { font-size: 1rem }
+  .results { margin-top: 26px; padding-block: 10px; border-block: 1px solid var(--ink); color: var(--muted); font-size: .92rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+  .results button { background: none; border: none; color: var(--bronze); font: 600 .8rem/1 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
 
-  /* Editorial Full-Width Showcase Rows (NO generic boxes!) */
-  .listing-row {
-    display: grid; grid-template-columns: .4fr 1.6fr 1fr .9fr auto; gap: 24px; align-items: center;
-    padding: 32px 0; border-bottom: 1px solid var(--line); transition: background .15s;
-  }
-  .listing-row[hidden] { display: none !important }
-  .l-num { font: 500 1.4rem/1 "Cormorant Garamond", serif; color: var(--brass) }
-  .l-main .l-loc { font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass) }
-  .l-main h3 { font: 500 1.75rem/1.15 "Cormorant Garamond", serif; margin: 4px 0 6px }
-  .l-main p { font-size: .93rem; color: var(--muted); max-width: 48ch }
-  .l-specs { font-size: .88rem; color: var(--ink); display: grid; gap: 4px }
-  .l-specs span { color: var(--muted); font-size: .82rem }
-  .l-price strong { display: block; font: 600 1.75rem/1 "Cormorant Garamond", serif; color: var(--obs) }
-  .l-price small { font-size: .76rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
-  .btn-row {
-    padding: 11px 18px; border-radius: 3px; border: 1px solid var(--obs); background: transparent; color: var(--obs);
-    font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
-  }
-  .btn-row:hover { background: var(--obs); color: var(--brass2) }
+  .lst { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(26px, 5vw, 76px); align-items: center; padding-block: clamp(30px, 4.4vw, 64px); border-bottom: 1px solid var(--line) }
+  .lst[hidden] { display: none !important }
+  .lst.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
+  .lst.flip .lst-fig { order: 2 }
+  .lst-fig { position: relative; overflow: hidden; background: var(--sand); aspect-ratio: 4 / 3 }
+  .lst-media { display: block; width: 100%; height: 100%; padding: 0; border: none; background: none; cursor: pointer; position: relative }
+  .lst-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) }
+  .lst-fig:hover .lst-media img { transform: scale(1.045) }
+  .lst-media::after { content: "Detayları gör ↗"; position: absolute; left: 16px; bottom: 16px; padding: 10px 16px; background: rgba(10,12,16,.82); color: var(--brass2); font: 600 .74rem/1 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; backdrop-filter: blur(6px); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s }
+  .lst-fig:hover .lst-media::after, .lst-media:focus-visible::after { opacity: 1; transform: none }
+  .lst-tag { position: absolute; left: 16px; top: 16px; padding: 7px 12px; background: rgba(10,12,16,.82); color: var(--brass2); font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; backdrop-filter: blur(6px); pointer-events: none }
+  .heart { position: absolute; top: 12px; right: 12px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,.55); background: rgba(10,12,16,.5); backdrop-filter: blur(8px); color: #fff; transition: background .2s, border-color .2s }
+  .heart:hover { background: rgba(10,12,16,.8); border-color: var(--brass2) }
+  .heart svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: fill .2s, stroke .2s }
+  .heart[aria-pressed="true"] { background: var(--obs); border-color: var(--brass2) }
+  .heart[aria-pressed="true"] svg { fill: var(--brass2); stroke: var(--brass2); animation: pop .4s }
+  @keyframes pop { 40% { transform: scale(1.3) } }
+  .lst-body { min-width: 0; position: relative }
+  .lst-no { position: absolute; top: -.55em; right: 0; font: 500 clamp(4.5rem, 8vw, 7rem)/1 "Cormorant Garamond", serif; color: transparent; -webkit-text-stroke: 1px #cfc6b3; pointer-events: none; user-select: none }
+  .l-loc { display: block; position: relative; font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze) }
+  .lst-body h3 { font: 500 clamp(1.9rem, 3vw, 2.7rem)/1.08 "Cormorant Garamond", serif; margin: 10px 0 12px; position: relative }
+  .lst-body > p { color: var(--muted); max-width: 44ch; position: relative }
+  .lst-specs { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--line) }
+  .lst-specs div { display: flex; justify-content: space-between; gap: 10px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: .93rem }
+  .lst-specs dt { color: var(--muted) }
+  .lst-specs dd { font-weight: 600; text-align: right }
+  .lst-price { margin-top: 22px; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap }
+  .dyn-price { font: 600 clamp(1.9rem, 3vw, 2.5rem)/1 "Cormorant Garamond", serif; white-space: nowrap }
+  .lst-yield { font-size: .82rem; font-weight: 600; color: var(--bronze); letter-spacing: .04em }
+  .lst-cta { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap }
 
-  .offmarket {
-    background: var(--obs); color: #fff; padding: clamp(56px, 6.5vw, 90px) 0;
-  }
-  .offmarket-in { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap }
-  .offmarket p { color: #b5bcc8; max-width: 56ch; margin-top: 10px }
+  /* ---------- Calculator ---------- */
+  .dark { background: var(--obs); color: #fff }
+  .calc { padding: clamp(56px, 7vw, 110px) 0; position: relative; overflow: hidden }
+  .calc::before { content: ""; position: absolute; width: 720px; height: 720px; right: -240px; top: -260px; background: radial-gradient(circle, rgba(198,161,91,.16), transparent 66%); pointer-events: none }
+  .calc-in { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start }
+  .calc-intro p { margin-top: 18px; color: #c4cad6; max-width: 40ch }
+  .calc-intro .note { margin-top: 26px; font-size: .84rem; color: #97a0b0; border-left: 2px solid var(--brass); padding-left: 14px }
+  .calc-panel { border: 1px solid rgba(198,161,91,.3); background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); padding: clamp(20px, 3vw, 38px) }
+  .fld-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px }
+  .fld { min-width: 0 }
+  .fld.full { grid-column: 1 / -1 }
+  .fld label { display: flex; justify-content: space-between; gap: 10px; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #b9c0cc; margin-bottom: 8px }
+  .fld label output { color: var(--brass2); letter-spacing: .04em }
+  .inp, .sel { width: 100%; min-height: 48px; padding: 10px 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.2); border-radius: 2px; color: #fff; font: 500 1.05rem/1.2 Jost, sans-serif }
+  .sel option { color: #11141B; background: #fff }
+  .inp:focus, .sel:focus { border-color: var(--brass2) }
+  input[type=range] { width: 100%; height: 30px; accent-color: var(--brass2); background: transparent; cursor: pointer }
+  .price-wrap { position: relative }
+  .price-wrap .cur { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--brass2); font-weight: 600 }
+  .price-wrap .inp { padding-left: 34px }
+  .res-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(198,161,91,.28); border: 1px solid rgba(198,161,91,.28) }
+  .res { background: var(--obs2); padding: 18px 16px; min-width: 0 }
+  .res span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a5adbb }
+  .res strong { display: block; margin-top: 6px; font: 600 clamp(1.3rem, 2.2vw, 1.75rem)/1.1 "Cormorant Garamond", serif; color: #fff; overflow-wrap: anywhere }
+  .res.hi strong { color: var(--brass2) }
+  .chart { margin-top: 26px }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #b9c0cc }
+  .legend { display: inline-flex; gap: 16px; letter-spacing: .06em; text-transform: none; font-weight: 500; color: #c4cad6; font-size: .82rem }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px }
+  .bars { margin-top: 16px; height: 190px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 1.2vw, 12px); align-items: end; border-bottom: 1px solid rgba(255,255,255,.22) }
+  .bar { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0 }
+  .bar .gain { background: rgba(226,197,138,.32); transition: height .5s cubic-bezier(.2,.7,.2,1) }
+  .bar .rent { background: var(--brass2); transition: height .5s cubic-bezier(.2,.7,.2,1) }
+  .bar:hover .gain { background: rgba(226,197,138,.5) }
+  .bar-lbls { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 1.2vw, 12px); margin-top: 8px; text-align: center; font-size: .72rem; color: #a5adbb }
+  .calc-cta { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap }
 
-  footer { background: var(--obs); color: #9ea6b5; padding: 34px 0 92px; border-top: 1px solid rgba(255,255,255,.1); font-size: .88rem }
+  /* ---------- Advisor ---------- */
+  .advisor { padding: clamp(56px, 7vw, 110px) 0; background: var(--sand) }
+  .adv-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--ivory); box-shadow: 0 30px 70px -40px rgba(10,12,16,.5) }
+  .adv-photo { position: relative; background: var(--sand); min-height: 420px }
+  .adv-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20% }
+  .adv-body { padding: clamp(26px, 4.4vw, 68px); display: flex; flex-direction: column; justify-content: center; min-width: 0 }
+  .adv-body blockquote { margin: 20px 0 24px; font: italic 500 clamp(1.5rem, 2.4vw, 2.1rem)/1.3 "Cormorant Garamond", serif; text-wrap: balance }
+  .adv-name { font: 600 1.4rem/1.2 "Cormorant Garamond", serif }
+  .adv-role { color: var(--muted); font-size: .94rem }
+  .adv-meta { margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap }
+  .adv-meta span { padding: 7px 12px; border: 1px solid var(--line); background: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .08em }
+  .adv-cta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap }
+
+  /* ---------- Off-market NDA ---------- */
+  .offmarket { position: relative; padding: clamp(60px, 7.5vw, 120px) 0; overflow: hidden; isolation: isolate }
+  .offmarket > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; filter: grayscale(.4) }
+  .offmarket::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(10,12,16,.96) 20%, rgba(10,12,16,.75)) }
+  .om-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center }
+  .om-in p.lead { margin-top: 18px; color: #c9cfda; max-width: 52ch }
+  .om-in h2 { margin-top: 12px }
+  .steps { margin-top: 28px; display: grid; counter-reset: s; list-style: none }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; padding-block: 14px; border-top: 1px solid rgba(255,255,255,.16); color: #dfe3ea }
+  .steps li::before { content: "0" counter(s); font: 500 1.5rem/1 "Cormorant Garamond", serif; color: var(--brass2) }
+  .steps b { color: #fff; font-weight: 600 }
+  .om-cta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap }
+  .vault { border: 1px solid rgba(198,161,91,.4); background: rgba(10,12,16,.6); backdrop-filter: blur(8px); padding: clamp(18px, 2.6vw, 30px) }
+  .vault-head { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.16); font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brass2) }
+  .vault-head svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none }
+  .vrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding-block: 16px; border-bottom: 1px solid rgba(255,255,255,.12) }
+  .vrow b { font: 500 1.35rem/1.2 "Cormorant Garamond", serif }
+  .vrow > span:not(.redact) { font-size: .84rem; color: #a5adbb }
+  .redact { filter: blur(6px); user-select: none; color: var(--brass2); font: 600 1.25rem/1 "Cormorant Garamond", serif; align-self: center; grid-row: 1 / 3; grid-column: 2 }
+  .vault small { display: block; margin-top: 14px; color: #97a0b0; font-size: .78rem }
+
+  footer { background: var(--obs); color: #9ea6b5; padding: 34px 0 120px; border-top: 1px solid rgba(255,255,255,.1); font-size: .88rem }
   .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
+  .foot-in a:hover { color: var(--brass2) }
 
-  @media (max-width: 980px) {
+  /* ---------- Slide-over sheet ---------- */
+  .sheet-back { position: fixed; inset: 0; z-index: 130; background: rgba(4,8,16,.6); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity .3s }
+  .sheet-back.open { opacity: 1; pointer-events: auto }
+  .sheet { position: fixed; top: var(--dc-demo-bar-h); right: 0; bottom: 0; z-index: 131; width: min(620px, 100%); background: var(--ivory); color: var(--ink); transform: translateX(104%); transition: transform .45s cubic-bezier(.22,1,.36,1), visibility 0s .45s; display: flex; flex-direction: column; box-shadow: -30px 0 80px -30px rgba(0,0,0,.6); visibility: hidden }
+  .sheet.open { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.22,1,.36,1) }
+  .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px clamp(16px, 3vw, 28px); border-bottom: 1px solid var(--line); background: #fff }
+  .sheet-x { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 1.4rem; line-height: 1; color: var(--ink); transition: background .2s }
+  .sheet-x:hover { background: var(--stone) }
+  .sheet-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain }
+  .sheet-img { position: relative; aspect-ratio: 16 / 10; background: var(--sand); overflow: hidden }
+  .sheet-img img { width: 100%; height: 100%; object-fit: cover }
+  .sheet-pad { padding: clamp(18px, 3vw, 32px) clamp(16px, 3vw, 32px) 28px }
+  .sheet-pad h3 { font: 500 clamp(1.9rem, 4vw, 2.5rem)/1.08 "Cormorant Garamond", serif; margin: 8px 0 10px }
+  .sheet-price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap }
+  .sheet-price .dyn-price { font-size: 2.2rem }
+  .sheet-price small { color: var(--muted); font-size: .84rem }
+  .sheet .lead { color: var(--muted); margin-top: 12px }
+  .sh-h { margin: 26px 0 10px; font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze) }
+  .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line) }
+  .spec-grid div { background: #fff; padding: 12px 14px }
+  .spec-grid dt { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+  .spec-grid dd { font: 600 1.35rem/1.2 "Cormorant Garamond", serif; margin-top: 2px }
+  .feat { list-style: none; display: grid; gap: 8px }
+  .feat li { padding-left: 24px; position: relative }
+  .feat li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--brass) }
+  .near { list-style: none }
+  .near li { display: flex; justify-content: space-between; gap: 12px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: .95rem }
+  .near li span:last-child { font-weight: 600; text-align: right }
+  .yield-box { background: var(--obs); color: #fff; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px }
+  .yield-box.hl { outline: 1px solid var(--brass); outline-offset: 3px }
+  .yield-box span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a5adbb }
+  .yield-box strong { font: 600 1.6rem/1.2 "Cormorant Garamond", serif; color: var(--brass2) }
+  .yield-box .yn { grid-column: 1 / -1; font-size: .82rem; color: #b3bbc8; text-transform: none; letter-spacing: 0; font-weight: 400 }
+  .yield-box .btn-line { grid-column: 1 / -1; border-color: rgba(226,197,138,.6); color: var(--stone) }
+  .yield-box .btn-line:hover { background: var(--brass2); color: var(--obs) }
+  .sheet-foot { padding: 14px clamp(16px, 3vw, 28px) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; display: flex; gap: 10px; flex-wrap: wrap }
+  .sheet-foot .btn-dark { flex: 1 1 200px }
+  .sheet-foot .btn-line { flex: 1 1 150px }
+  .sheet-foot .btn-line[aria-pressed="true"] { background: var(--brass2); border-color: var(--brass2); color: var(--obs) }
+  .sl-item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line) }
+  .sl-item img { width: 92px; height: 72px; object-fit: cover }
+  .sl-item b { display: block; font: 600 1.2rem/1.2 "Cormorant Garamond", serif }
+  .sl-item span { font-size: .86rem; color: var(--muted) }
+  .sl-rm { width: 44px; height: 44px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 1.1rem; color: var(--muted) }
+  .sl-rm:hover { color: var(--ink); border-color: var(--ink) }
+  .sl-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; font-weight: 600 }
+  .sl-total strong { font: 600 1.7rem/1 "Cormorant Garamond", serif }
+  .sl-empty { padding: 40px 0; text-align: center; color: var(--muted) }
+  .sl-empty svg { width: 42px; height: 42px; fill: none; stroke: var(--brass); stroke-width: 1.4; margin-bottom: 12px }
+
+  .toast { position: fixed; right: 18px; top: calc(var(--dc-demo-bar-h) + var(--header-h) + 12px); z-index: 105; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 36px); padding: 8px 8px 8px 16px; background: var(--obs); color: #fff; border: 1px solid rgba(198,161,91,.6); box-shadow: 0 16px 40px -16px rgba(0,0,0,.6); font-size: .9rem; opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .25s, transform .25s }
+  .toast.show { opacity: 1; transform: none; pointer-events: auto }
+  .toast button { background: none; border: none; color: var(--brass2); font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; min-height: 44px; padding-inline: 8px; white-space: nowrap }
+
+  /* ---------- Reveal ---------- */
+  .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1) }
+  .js .rv.in { opacity: 1; transform: none }
+
+  @media (max-width: 1020px) {
     nav.links { display: none }
-    .portfolio-query { grid-template-columns: 1fr; gap: 8px }
-    .listing-row { grid-template-columns: 1fr; gap: 12px }
-    .btn-row { justify-self: start }
+    .calc-in, .om-in { grid-template-columns: 1fr }
+    .adv-card { grid-template-columns: 1fr }
+    .adv-photo { min-height: 0; aspect-ratio: 4 / 3 }
+    .adv-photo img { object-position: center 18% }
+    .portfolio-query { grid-template-columns: 1fr; gap: 6px }
+  }
+  @media (max-width: 760px) {
+    :root { --header-h: 62px }
+    .logo { font-size: 1.15rem; letter-spacing: .1em }
+    .nav-right { gap: 8px }
+    .short-btn { padding: 0 12px; gap: 7px }
+    .short-lbl { display: none }
+    .site-nav .btn-brass { padding-inline: 12px; font-size: .72rem; letter-spacing: .05em; background: transparent; color: var(--stone); border-color: #ffffff91 }
+    .cinema-hero > img { object-position: 31% center }
+    .cinema-hero::after { background: linear-gradient(#080e1991, #080e192b 22%, #080e198c 45%, #080e19ee 100%) }
+    h1 { font-size: clamp(3.8rem, 17vw, 5.8rem) }
+    .hero-copy { padding-block: 60px 40px }
+    .hero-sub { font-size: 1.04rem; max-width: 35ch; margin-top: 18px }
+    .hero-cta-row { gap: 8px }
+    .hero-cta-row > * { flex: auto; padding-inline: 8px }
+    .regions { gap: 14px }
+    .regions a { font-size: clamp(1.2rem, 5vw, 1.65rem); padding-block: 18px 26px }
+    .regions a::after { font-size: 1rem }
+    .regions span { display: none }
+    .stats-in { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .stat:nth-child(odd) { border-left: none; padding-left: 0 }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line) }
+    .toolbar-controls { width: 100%; gap: 8px }
+    .pill-group { width: 100% }
+    .pill-group button { flex: auto; padding-inline: 4px }
+    .lst, .lst.flip { grid-template-columns: 1fr; gap: 22px }
+    .lst.flip .lst-fig { order: 0 }
+    .lst-no { top: -.3em; font-size: 4.2rem }
+    .lst-media::after { display: none }
+    .lst-cta > * { flex: 1 1 140px }
+    .fld-grid { grid-template-columns: 1fr }
+    .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .bars { height: 150px }
+    .calc-cta > *, .om-cta > *, .adv-cta > * { flex: 1 1 100% }
+    .sl-item { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px }
+    .sl-item img { width: 72px; height: 60px }
+    .toast { left: 12px; right: 12px; max-width: none; justify-content: space-between }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    .cinema-hero > img { animation: none; transform: none }
+    .js .rv { opacity: 1; transform: none; transition: none }
+    .lst-media img, .sheet, .sheet-back, .bar .gain, .bar .rent { transition: none }
+    .heart[aria-pressed="true"] svg, .short-btn.bump { animation: none }
   }
 </style>
 </head>
 <body>
+
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Kora Prime Realty ana sayfa">KORA <span>PRIME</span></a>
+    <nav class="links" aria-label="Ana menü">
+      <a href="#portfoy" data-nav="portfoy">Portföy</a>
+      <a href="#hesap" data-nav="hesap">Getiri hesabı</a>
+      <a href="#danisman" data-nav="danisman">Danışman</a>
+      <a href="#gizli" data-nav="gizli">Off-market</a>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="short-btn" id="shortOpen" aria-label="Kısa listeyi aç">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg>
+        <span class="short-lbl">Kısa liste</span><b class="short-n" id="shortN">0</b>
+      </button>
+      <button type="button" class="btn-brass" data-open-booking="Özel gösterim">Gösterim iste</button>
+    </div>
+  </div>
+</header>
+
 <section class="cinema-hero" id="top">
-  <img src="/demos/assets/emlak-danismanlik.jpg" alt="Boğaziçi twilight lüks penthouse">
-  <header class="site-nav">
-    <div class="wrap nav-in">
-      <a class="logo" href="#top">KORA <span>PRIME</span></a>
-      <nav class="links">
-        <a href="#portfoy">Portföy</a>
-        <a href="#gizli">Off-Market</a>
-      </nav>
-      <button type="button" class="btn-brass" data-open-booking="Özel Gösterim &amp; Sunum">Özel Gösterim</button>
-    </div>
-  </header>
-
-  <div class="wrap hero-center">
-    <p class="hero-kicker">Boğaziçi · Bodrum · Viyana</p>
-    <h1>Nadir adresler, <em>özel</em> temsil.</h1>
-    <p class="hero-sub">Yalı daireleri, denize sıfır villalar ve Viyana 1. Bölge yatırım mülkleri. Kamuya kapalı off-market portföylerde birebir danışmanlık.</p>
+  <img src="/demos/assets/emlak-danismanlik.jpg" alt="Boğaz’a bakan geniş pencereli, şömineli salon" fetchpriority="high">
+  <div class="wrap hero-copy">
+    <p class="kicker">Kora Prime Realty</p>
+    <h1>Boğaz’dan<br><em>Viyana’ya.</em></h1>
+    <p class="hero-sub">Şehirde teraslı bir çatı katı mı, Bodrum’da denize açılan bir villa mı?</p>
     <div class="hero-cta-row">
-      <a class="btn-brass" href="#portfoy">Portföyü İncele ↓</a>
-      <button type="button" class="btn-ghost-gold" data-open-console="Boğaz manzaralı 4+1 veya Viyana yatırım mülklerini gösterir misin?">Özel Danışmana Sor ↗</button>
+      <a class="btn-brass" href="#portfoy" data-region="all">Portföyü incele ↓</a>
+      <button type="button" class="btn-ghost-gold" data-open-console>Asistana sor ↗</button>
     </div>
   </div>
-
-  <div class="hero-foot-strip">
-    <div class="wrap hero-foot-in">
-      <span><strong>34+</strong> Özel Yetkili Mülk</span>
-      <span><strong>%40</strong> Kamuya Kapalı Off-Market</span>
-      <span><strong>TR · AT · EN</strong> Uluslararası Hukuk &amp; Tapu Masası</span>
-    </div>
-  </div>
+  <nav class="wrap regions" aria-label="Portföyü bölgeye göre inceleyin">
+    <a href="#portfoy" data-region="istanbul">Boğaziçi<span>Bebek ve Kandilli</span></a>
+    <a href="#portfoy" data-region="bodrum">Bodrum<span>Yalıkavak</span></a>
+    <a href="#portfoy" data-region="viyana">Viyana<span>Innere Stadt</span></a>
+  </nav>
 </section>
 
 <main>
-  <section class="portfolio-sec" id="portfoy">
+  <section class="stats" aria-label="Kora Prime rakamlarla">
+    <div class="wrap stats-in">
+      <div class="stat rv"><b><span data-count="34">34</span><i>+</i></b><span>Özel yetkili mülk</span></div>
+      <div class="stat rv"><b><i>%</i><span data-count="40">40</span></b><span>Off-market portföy</span></div>
+      <div class="stat rv"><b>TR<i>·</i>AT<i>·</i>EN</b><span>Üç dilde hizmet</span></div>
+      <div class="stat rv"><b><span data-count="48">48</span><i> sa</i></b><span>Kısa liste süresi</span></div>
+    </div>
+  </section>
+
+  <section class="portfolio-sec" id="portfoy" aria-labelledby="portfoy-h">
     <div class="wrap">
       <div class="toolbar">
         <div>
-          <p class="hero-kicker" style="color:var(--brass);margin-bottom:8px">Seçilmiş Koleksiyon</p>
-          <h2>Aktif portföy dizini</h2>
+          <p class="kicker">Örnek portföy</p>
+          <h2 id="portfoy-h">Seçili <em>konutlar</em></h2>
         </div>
         <div class="toolbar-controls">
           <div class="pill-group" role="group" aria-label="Bölge">
-            <button type="button" class="r-tab is-active" data-region="all">Tümü</button>
+            <button type="button" class="r-tab" data-region="all">Tümü</button>
             <button type="button" class="r-tab" data-region="istanbul">Boğaziçi</button>
             <button type="button" class="r-tab" data-region="bodrum">Bodrum</button>
             <button type="button" class="r-tab" data-region="viyana">Viyana</button>
           </div>
-          <div class="pill-group" role="group" aria-label="Para Birimi">
-            <button type="button" class="cur-btn is-active" data-cur="EUR">EUR €</button>
+          <div class="pill-group" role="group" aria-label="Para birimi">
+            <button type="button" class="cur-btn" data-cur="EUR">EUR €</button>
             <button type="button" class="cur-btn" data-cur="USD">USD $</button>
             <button type="button" class="cur-btn" data-cur="TRY">TRY ₺</button>
           </div>
@@ -220,68 +451,232 @@
       </div>
 
       <div class="portfolio-query">
-        <span class="pq-label">Akıllı Portföy Sorgusu</span>
+        <span class="pq-label">Portföy asistanı</span>
         <div data-demo-bar></div>
       </div>
 
-      <article class="listing-row" data-region="istanbul" data-eur="3450000">
-        <span class="l-num">01</span>
-        <div class="l-main">
+      <div class="results"><span class="res-txt" role="status"></span><button type="button" id="shortOpen2">Kısa listem (<span id="shortN2">0</span>) →</button></div>
+
+      <article class="lst rv" data-id="bebek" data-region="istanbul" data-eur="3450000">
+        <div class="lst-fig">
+          <button type="button" class="lst-media" data-detail="bebek" aria-label="Boğaz manzaralı çatı dubleksi detaylarını aç"><img src="/demos/assets/emlak-danismanlik-bebek.jpg" alt="Bebek’te Boğaz’a bakan teraslı çatı dubleksinin salonu ve terası" width="1200" height="900" loading="lazy"></button>
+          <span class="lst-tag">Özel yetki</span>
+          <button type="button" class="heart" data-fav="bebek" aria-pressed="false" aria-label="Kısa listeye ekle: Bebek çatı dubleksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="lst-body">
+          <span class="lst-no" aria-hidden="true">01</span>
           <span class="l-loc">Bebek · Boğaziçi</span>
-          <h3>Panoramik Boğaz Çatı Dubleksi</h3>
-          <p>Özel asansör girişli, geniş teraslı, İtalyan traverten şömineli ve 3 kapalı otoparklı nadir yalı sırtı dubleksi.</p>
+          <h3>Boğaz manzaralı çatı dubleksi</h3>
+          <p>Geniş teras, traverten şömine ve daireye açılan özel asansör.</p>
+          <dl class="lst-specs">
+            <div><dt>Net alan</dt><dd>340 m²</dd></div>
+            <div><dt>Oda</dt><dd>4+1 dubleks</dd></div>
+            <div><dt>Teras</dt><dd>120 m²</dd></div>
+            <div><dt>Otopark</dt><dd>3 araçlık</dd></div>
+          </dl>
+          <div class="lst-price"><strong class="dyn-price"></strong><span class="lst-yield">Tahmini brüt getiri %3,4</span></div>
+          <div class="lst-cta">
+            <button type="button" class="btn-dark" data-detail="bebek">Detayları gör</button>
+            <button type="button" class="btn-line" data-open-booking="Bebek · Çatı dubleksi">Gösterim iste</button>
+          </div>
         </div>
-        <div class="l-specs"><strong>340 m² net · 4+1</strong><span>180° Kesintisiz Boğaz</span></div>
-        <div class="l-price"><strong class="dyn-price">€3.450.000</strong><small>Özel Yetkili</small></div>
-        <button type="button" class="btn-row" data-open-booking="Bebek Boğaz Dubleksi Özel Gösterim">Gösterim İste</button>
       </article>
 
-      <article class="listing-row" data-region="viyana" data-eur="1680000">
-        <span class="l-num">02</span>
-        <div class="l-main">
-          <span class="l-loc">Viyana · 1. Bölge (Innere Stadt)</span>
-          <h3>Restore Tarihi Binada Yatırımlık Penthouse</h3>
-          <p>Yüksek tavanlı klasik Viyana mimarisi, yerden ısıtma, teraslı çatı katı ve uzun dönem kurumsal kiracı potansiyeli.</p>
+      <article class="lst rv" data-id="viyana" data-region="viyana" data-eur="1680000">
+        <div class="lst-fig">
+          <button type="button" class="lst-media" data-detail="viyana" aria-label="Viyana çatı katı detaylarını aç"><img src="/demos/assets/emlak-danismanlik-viyana.jpg" alt="Viyana Innere Stadt’ta tarihi binadaki çatı katının yüksek tavanlı salonu" width="1200" height="900" loading="lazy"></button>
+          <span class="lst-tag">Yüksek getiri</span>
+          <button type="button" class="heart" data-fav="viyana" aria-pressed="false" aria-label="Kısa listeye ekle: Viyana çatı katı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="l-specs"><strong>148 m² net · 3+1</strong><span>~%4.6 Yıllık EUR Getiri</span></div>
-        <div class="l-price"><strong class="dyn-price">€1.680.000</strong><small>Avrupa Yatırım</small></div>
-        <button type="button" class="btn-row" data-open-booking="Viyana 1. Bölge Penthouse Sunumu">Dosya İste</button>
+        <div class="lst-body">
+          <span class="lst-no" aria-hidden="true">02</span>
+          <span class="l-loc">Viyana · Innere Stadt</span>
+          <h3>Tarihi binada teraslı çatı katı</h3>
+          <p>Viyana’nın merkezinde yüksek tavanlı, yerden ısıtmalı bir daire.</p>
+          <dl class="lst-specs">
+            <div><dt>Net alan</dt><dd>148 m²</dd></div>
+            <div><dt>Oda</dt><dd>3+1</dd></div>
+            <div><dt>Tavan</dt><dd>3,60 m</dd></div>
+            <div><dt>Bölge</dt><dd>1. bölge</dd></div>
+          </dl>
+          <div class="lst-price"><strong class="dyn-price"></strong><span class="lst-yield">Tahmini brüt getiri %3,6</span></div>
+          <div class="lst-cta">
+            <button type="button" class="btn-dark" data-detail="viyana">Detayları gör</button>
+            <button type="button" class="btn-line" data-open-booking="Viyana · Çatı katı dosyası">Dosya iste</button>
+          </div>
+        </div>
       </article>
 
-      <article class="listing-row" data-region="bodrum" data-eur="4200000">
-        <span class="l-num">03</span>
-        <div class="l-main">
+      <article class="lst rv" data-id="bodrum" data-region="bodrum" data-eur="4200000">
+        <div class="lst-fig">
+          <button type="button" class="lst-media" data-detail="bodrum" aria-label="Yalıkavak taş villa detaylarını aç"><img src="/demos/assets/emlak-danismanlik-bodrum.jpg" alt="Yalıkavak’ta alacakaranlıkta aydınlatılmış taş villa, sonsuzluk havuzu ve özel iskele" width="1200" height="900" loading="lazy"></button>
+          <span class="lst-tag">Denize sıfır</span>
+          <button type="button" class="heart" data-fav="bodrum" aria-pressed="false" aria-label="Kısa listeye ekle: Yalıkavak taş villa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="lst-body">
+          <span class="lst-no" aria-hidden="true">03</span>
           <span class="l-loc">Yalıkavak · Bodrum</span>
-          <h3>Özel İskeleli Modern Taş Villa</h3>
-          <p>1.400 m² müstakil bahçe, ısıtmalı sonsuzluk havuzu, misafir evi ve gün batımı cepheli tam mahremiyet.</p>
+          <h3>Özel iskeleli taş villa</h3>
+          <p>Denize sıfır bahçede ısıtmalı havuz ve ayrı bir misafir evi.</p>
+          <dl class="lst-specs">
+            <div><dt>Kapalı alan</dt><dd>480 m²</dd></div>
+            <div><dt>Oda</dt><dd>5+1</dd></div>
+            <div><dt>Arsa</dt><dd>1.400 m²</dd></div>
+            <div><dt>İskele</dt><dd>Özel, 24 m</dd></div>
+          </dl>
+          <div class="lst-price"><strong class="dyn-price"></strong><span class="lst-yield">Tahmini brüt getiri %5,2</span></div>
+          <div class="lst-cta">
+            <button type="button" class="btn-dark" data-detail="bodrum">Detayları gör</button>
+            <button type="button" class="btn-line" data-open-booking="Yalıkavak · Taş villa">Gösterim iste</button>
+          </div>
         </div>
-        <div class="l-specs"><strong>480 m² kapalı · 5+1</strong><span>Denize Sıfır · Özel İskele</span></div>
-        <div class="l-price"><strong class="dyn-price">€4.200.000</strong><small>Müstakil Kıyı</small></div>
-        <button type="button" class="btn-row" data-open-booking="Yalıkavak Özel İskeleli Villa">Gösterim İste</button>
       </article>
 
-      <article class="listing-row" data-region="istanbul" data-eur="2150000">
-        <span class="l-num">04</span>
-        <div class="l-main">
-          <span class="l-loc">Kandilli · Anadolu Yakası</span>
-          <h3>Tarihi Koruda Bahçe Katı Rezidans</h3>
-          <p>110 m² özel bahçe kullanımı, tekne bağlama imkânı ve kamuya kapalı off-market satış süreci.</p>
+      <article class="lst rv" data-id="kandilli" data-region="istanbul" data-eur="2150000">
+        <div class="lst-fig">
+          <button type="button" class="lst-media" data-detail="kandilli" aria-label="Kandilli bahçe katı detaylarını aç"><img src="/demos/assets/emlak-danismanlik-kandilli.jpg" alt="Kandilli’de Boğaz kıyısında ahşap yalı konağının ağaçlı özel bahçesi" width="1200" height="900" loading="lazy"></button>
+          <span class="lst-tag">Off-market önizleme</span>
+          <button type="button" class="heart" data-fav="kandilli" aria-pressed="false" aria-label="Kısa listeye ekle: Kandilli bahçe katı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="l-specs"><strong>265 m² net · 4+1</strong><span>Off-Market · Özel Bahçe</span></div>
-        <div class="l-price"><strong class="dyn-price">€2.150.000</strong><small>Gizli Portföy</small></div>
-        <button type="button" class="btn-row" data-open-booking="Kandilli Bahçe Katı Rezidans">Gösterim İste</button>
+        <div class="lst-body">
+          <span class="lst-no" aria-hidden="true">04</span>
+          <span class="l-loc">Kandilli · Boğaziçi</span>
+          <h3>Koru içinde bahçe katı</h3>
+          <p>Boğaz’ın Anadolu yakasında, salondan doğrudan bahçeye açılan bir daire.</p>
+          <dl class="lst-specs">
+            <div><dt>Net alan</dt><dd>265 m²</dd></div>
+            <div><dt>Oda</dt><dd>4+1</dd></div>
+            <div><dt>Özel bahçe</dt><dd>110 m²</dd></div>
+            <div><dt>Yapı</dt><dd>Restore ahşap konak</dd></div>
+          </dl>
+          <div class="lst-price"><strong class="dyn-price"></strong><span class="lst-yield">Tahmini brüt getiri %3,1</span></div>
+          <div class="lst-cta">
+            <button type="button" class="btn-dark" data-detail="kandilli">Detayları gör</button>
+            <button type="button" class="btn-line" data-open-booking="Kandilli · Bahçe katı">Gösterim iste</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="offmarket" id="gizli">
-    <div class="wrap offmarket-in">
-      <div>
-        <p class="hero-kicker" style="margin-bottom:10px">Özel Portföy Erişimi</p>
-        <h2 style="color:#fff">Portföyümüzün %40’ı ilanlarda yer almaz.</h2>
-        <p>Yalı, müstakil villa ve Avrupa ticari gayrimenkul fırsatlarını gizlilik sözleşmesiyle doğrudan alıcılara sunuyoruz.</p>
+  <section class="calc dark" id="hesap" aria-labelledby="hesap-h">
+    <div class="wrap calc-in">
+      <div class="calc-intro rv">
+        <p class="kicker">Getiri ve finansman</p>
+        <h2 id="hesap-h">On yılın <em>hesabını</em> şimdi yapın.</h2>
+        <p>Bir konut seçin ya da kendi tutarınızı yazın. Kira getirisi, değer artışı ve kredi taksiti seçtiğiniz para birimiyle anında güncellenir.</p>
+        <p class="note">Hesaplama örnek varsayımlara dayanır; yatırım tavsiyesi değildir. Kira getirisi oranı sabit kabul edilir ve değer artışıyla birlikte büyür.</p>
       </div>
-      <button type="button" class="btn-brass" data-open-booking="Yatırım Görüşmesi">Danışmanla Gizli Görüşme →</button>
+      <div class="calc-panel rv">
+        <div class="fld-grid">
+          <div class="fld full">
+            <label for="c-prop">Konut</label>
+            <select class="sel" id="c-prop">
+              <option value="bebek">Bebek · Çatı dubleksi</option>
+              <option value="viyana">Viyana · Çatı katı</option>
+              <option value="bodrum">Yalıkavak · Taş villa</option>
+              <option value="kandilli">Kandilli · Bahçe katı</option>
+              <option value="custom">Kendi tutarım</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="c-price">Satış fiyatı</label>
+            <div class="price-wrap"><span class="cur" id="c-cur">€</span><input class="inp" id="c-price" type="text" inputmode="numeric" autocomplete="off"></div>
+          </div>
+          <div class="fld">
+            <label for="c-down">Peşinat <output id="o-down">%40</output></label>
+            <input type="range" id="c-down" min="0" max="100" step="5" value="40">
+          </div>
+          <div class="fld">
+            <label for="c-yield">Yıllık kira getirisi <output id="o-yield">%3,4</output></label>
+            <input type="range" id="c-yield" min="0" max="9" step="0.1" value="3.4">
+          </div>
+          <div class="fld">
+            <label for="c-growth">Yıllık değer artışı <output id="o-growth">%5</output></label>
+            <input type="range" id="c-growth" min="0" max="15" step="0.5" value="5">
+          </div>
+          <div class="fld">
+            <label for="c-rate">Kredi faizi (yıllık) <output id="o-rate">%4,5</output></label>
+            <input type="range" id="c-rate" min="0" max="12" step="0.25" value="4.5">
+          </div>
+          <div class="fld">
+            <label for="c-term">Vade</label>
+            <select class="sel" id="c-term">
+              <option value="10">10 yıl</option>
+              <option value="15" selected>15 yıl</option>
+              <option value="20">20 yıl</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="res-grid" aria-live="polite">
+          <div class="res"><span>Yıllık kira</span><strong id="r-year">—</strong></div>
+          <div class="res"><span>Aylık kira</span><strong id="r-month">—</strong></div>
+          <div class="res"><span>Aylık kredi taksiti</span><strong id="r-pmt">—</strong></div>
+          <div class="res"><span>10 yıl toplam kira</span><strong id="r-rent10">—</strong></div>
+          <div class="res"><span>10. yıl konut değeri</span><strong id="r-val10">—</strong></div>
+          <div class="res hi"><span>10 yıl toplam getiri</span><strong id="r-total">—</strong></div>
+        </div>
+
+        <div class="chart">
+          <div class="chart-head"><span>Birikimli getiri · 10 yıl</span>
+            <span class="legend"><span><i style="background:var(--brass2)"></i>Kira</span><span><i style="background:rgba(226,197,138,.4)"></i>Değer artışı</span></span></div>
+          <div class="bars" id="bars" role="img" aria-label="On yıllık birikimli kira ve değer artışı grafiği"></div>
+          <div class="bar-lbls" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        </div>
+
+        <div class="calc-cta">
+          <button type="button" class="btn-brass" id="calcSend">Senaryoyu danışmana gönder</button>
+          <button type="button" class="btn-line" data-open-console="Viyana’daki çatı katı için 10 yıllık kira getirisini yorumlar mısın?">Asistana yorumlat ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="advisor" id="danisman" aria-labelledby="adv-h">
+    <div class="wrap">
+      <div class="adv-card rv">
+        <div class="adv-photo"><img src="/demos/assets/emlak-danismanlik-danisman.jpg" alt="Kora Prime kıdemli portföy danışmanı Defne Aksoy" width="900" height="1200" loading="lazy"></div>
+        <div class="adv-body">
+          <p class="kicker">Kişisel danışman</p>
+          <h2 id="adv-h" class="sr-only">Danışmanınız</h2>
+          <blockquote>“Her müşterim için önce evi değil, yaşamak istediği hayatı dinlerim. Sonra üç şehirdeki portföyden doğru yere götürürüm.”</blockquote>
+          <p class="adv-name">Defne Aksoy</p>
+          <p class="adv-role">Kıdemli Portföy Danışmanı · İstanbul &amp; Viyana</p>
+          <div class="adv-meta"><span>Türkçe</span><span>Deutsch</span><span>English</span><span>14 yıl deneyim</span></div>
+          <div class="adv-cta">
+            <button type="button" class="btn-dark" data-open-booking="Özel gösterim">Özel gösterim planla</button>
+            <button type="button" class="btn-line" data-open-console="Defne Hanım ile nasıl görüşebilirim?">Asistana sor ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offmarket dark" id="gizli" aria-labelledby="gizli-h">
+    <img src="/demos/assets/emlak-danismanlik.jpg" alt="" loading="lazy" width="1600" height="900">
+    <div class="wrap om-in">
+      <div class="rv">
+        <p class="kicker">Portföyün %40’ı ilan edilmez</p>
+        <h2 id="gizli-h">İlanlarda olmayan evler için <em>gizlilik sözleşmesi.</em></h2>
+        <p class="lead">Mal sahibinin adının ya da adresinin duyulmasını istemediği konutlar yalnızca gizlilik sözleşmesi imzalayan alıcılara açılır.</p>
+        <ol class="steps">
+          <li><span><b>Gizlilik sözleşmesi.</b> Karşılıklı, dijital ve birkaç dakikada tamamlanır.</span></li>
+          <li><span><b>Arama profili.</b> Bölge, bütçe ve aradığınız yaşam tarzı.</span></li>
+          <li><span><b>Özel liste.</b> 48 saat içinde danışmanınızdan kapalı portföy sunumu.</span></li>
+        </ol>
+        <div class="om-cta">
+          <button type="button" class="btn-brass" data-open-booking="Off-market gizlilik sözleşmesi">Sözleşmeyle listeyi aç →</button>
+          <button type="button" class="btn-line" data-open-console="İlanlarda olmayan evler için özel arama talebi nasıl oluşturulur?">Asistana sor ↗</button>
+        </div>
+      </div>
+      <div class="vault rv" role="group" aria-label="Kapalı portföyden örnekler">
+        <div class="vault-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Kapalı portföy · 3 örnek</div>
+        <div class="vrow"><b>Tarabya · Yalı dairesi</b><span class="redact" aria-hidden="true">€ 5.900.000</span><span>620 m² · 6+2 · özel iskele</span></div>
+        <div class="vrow"><b>Viyana · Palais katı</b><span class="redact" aria-hidden="true">€ 3.250.000</span><span>260 m² · 5+1 · 1. bölge</span></div>
+        <div class="vrow"><b>Göcek · Koy içi villa</b><span class="redact" aria-hidden="true">€ 6.800.000</span><span>540 m² · 6+1 · 2.300 m² arsa</span></div>
+        <small>Fiyat ve adresler sözleşme sonrası açılır.</small>
+      </div>
     </div>
   </section>
 </main>
@@ -289,11 +684,19 @@
 <footer>
   <div class="wrap foot-in">
     <span>© Kora Prime Realty · İstanbul · Bodrum · Viyana</span>
-    <a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a>
+    <a href="/demos/">← Tüm demolar</a>
   </div>
 </footer>
 
-<script defer src="/demos/emlak-danismanlik/demo.js"></script>
-<script defer src="/demos/demo-console.js"></script>
+<div class="sheet-back" id="sheetBack"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetKicker" aria-hidden="true">
+  <div class="sheet-top"><p class="kicker" id="sheetKicker">Konut detayı</p><button type="button" class="sheet-x" id="sheetX" aria-label="Paneli kapat">×</button></div>
+  <div class="sheet-scroll" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button type="button" id="toastBtn">Listeyi aç</button></div>
+
+<script defer src="/demos/emlak-danismanlik/demo.js?v=3"></script>
+<script defer src="/demos/demo-console.js?v=2"></script>
 </body>
 </html>
