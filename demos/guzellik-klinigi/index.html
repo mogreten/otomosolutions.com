@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Atelier Lumina — Bebek Cilt &amp; Medikal Estetik Lookbook</title>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --ivory: #F7F3EE;
+    --cream: #EFE7DC;
+    --espresso: #201A17;
+    --terra: #B57B63;
+    --muted: #706258;
+    --line: #E0D6C9;
+    /* Light Warm Parchment Console Theme! */
+    --dc-bg: #FFFFFF;
+    --dc-surface: #FAF6F1;
+    --dc-accent: #B57B63;
+    --dc-accent-ink: #FFFFFF;
+    --dc-text: #201A17;
+    --dc-muted: #786A60;
+    --dc-border: #E0D6C9;
+    --dc-chip-bg: #F7F3EE;
+    --dc-bubble-ai: #F7F3EE;
+    --dc-input-bg: #FFFFFF;
+    --dc-bar-bg: #FFFFFF;
+    --dc-bar-text: #201A17;
+    --dc-bar-muted: #786A60;
+    --dc-bar-border: #D5C8B8;
+    --dc-bar-radius: 14px;
+    --dc-bar-btn-radius: 10px;
+    --dc-bar-shadow: 0 18px 40px -24px rgba(32, 26, 23, 0.22);
+    --dc-bar-chip-bg: #FFFFFF;
+    --dc-bar-chip-text: #201A17;
+    --dc-bar-chip-border: #DFD5C8;
+    --dc-dock-bg: rgba(255, 253, 250, 0.96);
+    --dc-dock-text: #201A17;
+    --dc-dock-border: rgba(181, 123, 99, 0.42);
+    --dc-dock-kbd-bg: rgba(32, 26, 23, 0.07);
+    --dc-dock-shadow: 0 20px 50px -16px rgba(32, 26, 23, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth }
+  body { background: var(--ivory); color: var(--espresso); font: 16px/1.65 "DM Sans", Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+
+  /* 50 / 50 Sticky Vogue Split-Screen Layout */
+  .split-layout { display: grid; grid-template-columns: 46% 54%; min-height: calc(100vh - var(--dc-demo-bar-h)) }
+  .left-visual {
+    position: sticky; top: var(--dc-demo-bar-h); height: calc(100vh - var(--dc-demo-bar-h));
+    overflow: hidden; background: #261e1a;
+  }
+  .left-visual img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.96) }
+  .left-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(24,18,15,.44) 0%, rgba(24,18,15,.04) 36%, rgba(18,13,11,.84) 100%);
+  }
+  .left-top {
+    position: absolute; top: 28px; left: 30px; right: 30px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center; color: #fff;
+  }
+  .left-logo { font: 500 1.45rem/1 "Bodoni Moda", Georgia, serif; letter-spacing: .12em; text-transform: uppercase }
+  .left-est { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .88 }
+  .left-caption {
+    position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 2; color: #fff;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    text-shadow: 0 2px 14px rgba(14, 10, 8, 0.55);
+  }
+  .left-caption p { font: italic 400 1.35rem/1.25 "Bodoni Moda", serif; max-width: 24ch }
+  .left-caption span { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; opacity: .85; white-space: nowrap }
+
+  .right-editorial { padding: clamp(32px, 4.5vw, 68px) clamp(22px, 4.5vw, 64px) 110px; display: flex; flex-direction: column; gap: 56px }
+  .ed-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+  .ed-nav-links { display: flex; gap: 22px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+  .ed-nav-links a:hover { color: var(--espresso) }
+  .btn-ed {
+    padding: 11px 20px; border-radius: 99px; background: var(--espresso); color: var(--ivory);
+    font: 600 .8rem/1 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background .16s;
+  }
+  .btn-ed:hover { background: var(--terra) }
+
+  .ed-hero .kicker { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); margin-bottom: 14px }
+  .ed-hero h1 { font: 400 clamp(2.5rem, 4.5vw, 4rem)/1.03 "Bodoni Moda", Georgia, serif; letter-spacing: -.01em }
+  .ed-hero h1 em { font-style: italic; color: var(--terra) }
+  .ed-hero p.lede { margin: 18px 0 26px; color: var(--muted); font-size: 1rem; max-width: 48ch }
+  .ed-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px }
+  .ed-ask-link {
+    background: none; border: none; padding: 6px 0;
+    border-bottom: 1px solid var(--terra); color: var(--espresso);
+    font: 600 .86rem/1.2 "DM Sans", sans-serif; cursor: pointer;
+    transition: color .15s;
+  }
+  .ed-ask-link:hover { color: var(--terra) }
+  .mood-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px }
+
+  /* Interactive Skin Mood Selector */
+  .mood-box { padding: 28px; border-radius: 22px; background: #fff; border: 1px solid var(--line) }
+  .mood-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px }
+  .mood-box h2 { font: 400 1.75rem/1.15 "Bodoni Moda", serif; margin-bottom: 18px }
+  .mood-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px }
+  .mood-pill {
+    padding: 9px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--ivory);
+    font: 600 .82rem/1 "DM Sans", sans-serif; color: var(--muted); cursor: pointer; transition: all .15s;
+  }
+  .mood-pill.is-active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso) }
+  .mood-result {
+    padding: 22px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line);
+    display: grid; gap: 10px;
+  }
+  .mood-result-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
+  .mood-result h3 { font: 500 1.4rem/1.2 "Bodoni Moda", serif }
+  .mood-result .m-time { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--terra) }
+  .mood-result p { font-size: .94rem; color: var(--muted) }
+
+  /* Editorial Hairline Menu */
+  .menu-sec h2 { font: 400 1.95rem/1.15 "Bodoni Moda", serif; margin-bottom: 18px }
+  .ed-list { border-top: 1px solid var(--espresso) }
+  .ed-item {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+    padding: 18px 0; border-bottom: 1px solid var(--line);
+  }
+  .ed-item strong { font: 500 1.15rem/1.2 "Bodoni Moda", serif; display: block }
+  .ed-item small { font-size: .88rem; color: var(--muted) }
+  .ed-item button {
+    flex: none; background: none; border: none; color: var(--terra);
+    font: 700 .78rem/1 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  .ed-foot {
+    padding-top: 24px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: .86rem; color: var(--muted);
+  }
+
+  @media (max-width: 980px) {
+    .split-layout { grid-template-columns: 1fr }
+    .left-visual { position: relative; top: 0; height: 52vh; min-height: 340px }
+    .ed-nav-links { display: none }
+  }
+</style>
+</head>
+<body>
+<div class="split-layout">
+  <aside class="left-visual">
+    <img src="/demos/assets/guzellik-klinigi.jpg" alt="Atelier Lumina Bebek stüdyo">
+    <div class="left-top">
+      <a class="left-logo" href="#top">Atelier Lumina</a>
+      <span class="left-est">Bebek · Salı–Pazar</span>
+    </div>
+    <div class="left-caption">
+      <p>“En iyi dokunuş, kimsenin ne yaptırdığınızı anlamadığı ama dinlenmiş göründüğünüzü söylediği dokunuştur.”</p>
+      <span>3D Cilt Analizi Ücretsiz</span>
+    </div>
+  </aside>
+
+  <main class="right-editorial" id="top">
+    <header class="ed-nav">
+      <nav class="ed-nav-links">
+        <a href="#secici">Cilt Rehberi</a>
+        <a href="#rituel">Protokoller</a>
+      </nav>
+      <button type="button" class="btn-ed" data-open-booking="Ücretsiz Cilt Analizi">Ücretsiz Analiz Al</button>
+    </header>
+
+    <section class="ed-hero">
+      <p class="kicker">Medikal Estetik &amp; Cilt Ritüelleri</p>
+      <h1>Abartısız, <em>ışıldayan</em> doğal güzellik.</h1>
+      <p class="lede">Bebek’te mahrem, sakin ve hekim kontrolünde bir cilt stüdyosu. Kişiye özel cilt analiziyle cildinizin gerçek ihtiyacına odaklanan doğal protokoller.</p>
+      <div class="ed-cta-row">
+        <button type="button" class="btn-ed" data-open-booking="Ücretsiz Cilt Analizi">Ücretsiz 3D Cilt Analizi →</button>
+        <button type="button" class="ed-ask-link" data-open-console="Cilt analizi ücretsiz mi ve bana en uygun bakım nasıl belirleniyor?">Uzman asistana sor ↗</button>
+      </div>
+    </section>
+
+    <section class="mood-box" id="secici">
+      <p class="mood-kicker">İnteraktif Protokol Seçici</p>
+      <h2>Cildiniz bugün neye ihtiyaç duyuyor?</h2>
+      <div class="mood-pills" role="tablist">
+        <button type="button" class="mood-pill is-active" data-mood="glow">Işıltı &amp; Nem</button>
+        <button type="button" class="mood-pill" data-mood="leke">Leke &amp; Ton Eşitleme</button>
+        <button type="button" class="mood-pill" data-mood="lazer">Acısız Lazer</button>
+        <button type="button" class="mood-pill" data-mood="siki">Doğal Sıkılaşma</button>
+      </div>
+      <div class="mood-result" id="mood-card">
+        <div class="mood-result-top">
+          <h3 id="mood-title">Lumina Hydra-Glow Bakım</h3>
+          <span class="m-time" id="mood-time">60 dk · Sosyal hayata anında dönüş</span>
+        </div>
+        <p id="mood-desc">Derin gözenek arındırma, antioksidan serum infüzyonu ve LED ışık terapisiyle tek seansta fark edilen canlılık ve dolgun nem dengesi.</p>
+        <div class="mood-actions">
+          <button type="button" class="btn-ed" id="mood-cta" data-open-booking="Lumina Hydra-Glow Bakım">Bu Bakım İçin Randevu Al →</button>
+          <button type="button" class="ed-ask-link" data-open-console="Lazer epilasyon, leke tedavisi ve cilt bakımı seansları hakkında bilgi verir misin?">Seans detayını sor ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-sec" id="rituel">
+      <p class="mood-kicker">Tüm Protokoller</p>
+      <h2>Seçilmiş seans listesi</h2>
+      <div class="ed-list">
+        <div class="ed-item">
+          <div><strong>Lumina Hydra-Glow &amp; LED</strong><small>60 dk · Gözenek, nem ve anında parlaklık</small></div>
+          <button type="button" data-open-booking="Lumina Hydra-Glow Bakım">Ayırt →</button>
+        </div>
+        <div class="ed-item">
+          <div><strong>BBL Leke &amp; Kızarıklık Protokolü</strong><small>35 dk · İyileşme süresiz ışık tedavisi</small></div>
+          <button type="button" data-open-booking="BBL Leke Protokolü">Ayırt →</button>
+        </div>
+        <div class="ed-item">
+          <div><strong>Buz Başlıklı Lazer Epilasyon</strong><small>20–45 dk · 4 mevsim konforlu uygulama</small></div>
+          <button type="button" data-open-booking="Lazer Epilasyon Ön Görüşme">Ayırt →</button>
+        </div>
+        <div class="ed-item">
+          <div><strong>Gençlik Aşısı &amp; Kolajen Biyostimülasyon</strong><small>30 dk · Hekim uygulaması · Doğal tazelenme</small></div>
+          <button type="button" data-open-booking="Gençlik Aşısı &amp; Hekim Görüşmesi">Ayırt →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ed-foot">
+      <span>© Atelier Lumina Bebek · Salı–Pazar 10:00–20:00</span>
+      <a href="/demos/">← Tüm 8 Smart Web Demosu</a>
+    </footer>
+  </main>
+</div>
+
+<script defer src="/demos/guzellik-klinigi/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

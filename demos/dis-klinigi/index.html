@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Nura Dental Studio — İsviçre Standartlarında Estetik Diş Hekimliği</title>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --alabaster: #FAF9F6;
+    --teal: #0E3A3B;
+    --gold: #B8955A;
+    --ink: #162424;
+    --muted: #5C6D6D;
+    --line: #E4E0D6;
+    --dc-bg: #0E3A3B;
+    --dc-surface: #0A2D2E;
+    --dc-accent: #C5A46D;
+    --dc-accent-ink: #0E2424;
+    --dc-text: #F6F4EE;
+    --dc-muted: #B6CBCB;
+    --dc-border: rgba(197, 164, 109, 0.3);
+    --dc-bar-bg: rgba(250, 249, 246, 0.96);
+    --dc-bar-text: #0E3A3B;
+    --dc-bar-muted: #5E7070;
+    --dc-bar-border: rgba(14, 58, 59, 0.16);
+    --dc-bar-chip-bg: rgba(250, 249, 246, 0.92);
+    --dc-bar-chip-text: #0E3A3B;
+    --dc-bar-chip-border: rgba(14, 58, 59, 0.16);
+    --dc-bar-align: center;
+    --dc-dock-bg: rgba(14, 58, 59, 0.95);
+    --dc-dock-border: rgba(197, 164, 109, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth; scroll-padding-top: 112px }
+  body { background: var(--alabaster); color: var(--ink); font: 16px/1.65 Manrope, Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px) }
+
+  header.site-nav {
+    position: sticky; top: var(--dc-demo-bar-h); z-index: 50;
+    background: rgba(250, 249, 246, 0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 74px; gap: 16px }
+  .nav-left { display: flex; gap: 26px; font-size: .88rem; font-weight: 600; color: var(--muted) }
+  .nav-left a:hover { color: var(--teal) }
+  .logo { text-align: center; font: 600 1.48rem/1 "Playfair Display", Georgia, serif; color: var(--teal); letter-spacing: .04em }
+  .logo small { display: block; font: 600 .62rem/1 Manrope, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-top: 4px }
+  .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 14px }
+  .nav-tel { font-size: .86rem; font-weight: 600; color: var(--muted) }
+  .pill-btn {
+    padding: 11px 22px; border-radius: 99px; background: var(--teal); color: #fff;
+    font: 600 .86rem/1 Manrope, sans-serif; border: none; cursor: pointer; transition: background .16s;
+  }
+  .pill-btn:hover { background: #155153 }
+
+  /* Centered Swiss Editorial Hero */
+  .hero { padding: clamp(46px, 6vw, 82px) 0 40px; text-align: center }
+  .hero-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px }
+  h1 { font: 400 clamp(2.8rem, 6vw, 5rem)/1.02 "Playfair Display", Georgia, serif; color: var(--teal); letter-spacing: -.025em; max-width: 15ch; margin-inline: auto }
+  h1 em { font-style: italic; color: #7c6137 }
+  .hero-sub { margin: 20px auto 0; max-width: 54ch; color: var(--muted); font-size: 1.05rem }
+
+  /* Cinema Photo Frame + Floating Centered AI Bar */
+  .cinema-wrap { position: relative; margin-top: clamp(34px, 4.5vw, 54px); padding-bottom: 46px }
+  .cinema-frame {
+    border-radius: 30px; overflow: hidden; aspect-ratio: 16 / 7.8;
+    box-shadow: 0 34px 80px -36px rgba(14, 58, 59, 0.4);
+    border: 1px solid var(--line); background: var(--teal);
+  }
+  .cinema-frame img { width: 100%; height: 100%; object-fit: cover; display: block }
+  .floating-console {
+    position: relative; z-index: 5; max-width: 720px; margin: -42px auto 0; padding-inline: 16px;
+  }
+
+  /* 3-Step Horizontal Clinical Journey */
+  .journey { padding: clamp(44px, 5vw, 72px) 0; border-top: 1px solid var(--line) }
+  .journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px }
+  .j-step { border-top: 2px solid var(--teal); padding-top: 20px }
+  .j-step span { font: 600 .78rem/1 Manrope, sans-serif; letter-spacing: .16em; color: var(--gold) }
+  .j-step h3 { font: 500 1.45rem/1.2 "Playfair Display", serif; color: var(--teal); margin: 10px 0 8px }
+  .j-step p { font-size: .94rem; color: var(--muted) }
+
+  /* Minimal Swiss Dossier Accordion (NO boxy grid!) */
+  .dossier { padding: clamp(54px, 6.5vw, 90px) 0; border-top: 1px solid var(--line) }
+  .dossier-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(28px, 5vw, 68px); align-items: start }
+  .dossier-left { position: sticky; top: 140px }
+  h2 { font: 400 clamp(2rem, 3.5vw, 2.95rem)/1.1 "Playfair Display", Georgia, serif; color: var(--teal) }
+  .dossier-left p { margin: 16px 0 24px; color: var(--muted) }
+
+  .acc-list { border-top: 1px solid var(--teal) }
+  .acc-list details { border-bottom: 1px solid var(--line); padding: 22px 0 }
+  .acc-list summary {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    list-style: none; cursor: pointer;
+  }
+  .acc-list summary::-webkit-details-marker { display: none }
+  .acc-title { font: 500 1.38rem/1.2 "Playfair Display", serif; color: var(--teal) }
+  .acc-tag { font-size: .8rem; font-weight: 700; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin-left: auto }
+  .acc-plus { font-size: 1.4rem; color: var(--teal); font-weight: 300; transition: transform .2s }
+  details[open] .acc-plus { transform: rotate(45deg) }
+  .acc-body { padding: 14px 0 4px; color: var(--muted); font-size: .95rem; display: grid; gap: 14px }
+  .acc-facts { display: flex; flex-wrap: wrap; gap: 18px; font-size: .85rem; color: var(--ink) }
+  .acc-facts strong { color: var(--teal) }
+
+  /* Founder Quiet Editorial Quote Band */
+  .quote-band {
+    background: var(--teal); color: #f6f4ee; padding: clamp(56px, 6.5vw, 92px) 0;
+  }
+  .quote-in { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center }
+  .quote-in blockquote { font: 400 italic clamp(1.55rem, 2.8vw, 2.3rem)/1.32 "Playfair Display", Georgia, serif; color: #faf6ee }
+  .quote-author { margin-top: 20px; font-size: .9rem; color: #c7d9d9 }
+  .quote-author strong { color: var(--gold); font-weight: 600 }
+  .clinic-card {
+    padding: 26px; border-radius: 20px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(197, 164, 109, 0.3); font-size: .92rem; display: grid; gap: 10px;
+  }
+  .clinic-card strong { color: var(--gold); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase }
+
+  footer { padding: 36px 0 92px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted) }
+  .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
+
+  @media (max-width: 920px) {
+    .nav-in { grid-template-columns: auto 1fr }
+    .nav-left, .nav-tel { display: none }
+    .logo { text-align: left }
+    .cinema-frame { aspect-ratio: 16 / 10 }
+    .floating-console { margin-top: 16px; padding-inline: 0 }
+    .journey-grid, .dossier-grid, .quote-in { grid-template-columns: 1fr }
+    .dossier-left { position: static }
+    .acc-tag { display: none }
+  }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <nav class="nav-left">
+      <a href="#yolculuk">Süreç</a>
+      <a href="#tedaviler">Tedaviler</a>
+      <a href="#klinik">Nişantaşı</a>
+    </nav>
+    <a class="logo" href="#top">Nura Dental<small>Nişantaşı · İstanbul</small></a>
+    <div class="nav-right">
+      <span class="nav-tel">+90 212 000 42 10</span>
+      <button type="button" class="pill-btn" data-open-booking="İlk Muayene &amp; Dijital Tarama">Randevu Al</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">İsviçre Protokolleri · 3D Dijital Tarama</p>
+      <h1>Ağrısız. Dijital. <em>Doğal gülüşler.</em></h1>
+      <p class="hero-sub">Klasik klinik telaşı olmadan, tek seansta dijital planlama ve sakin bir mimari atmosfer. Merak ettiğiniz tedaviyi veya Cumartesi müsaitliğini aşağıdaki akıllı çubuğa yazın.</p>
+
+      <div class="cinema-wrap">
+        <div class="cinema-frame">
+          <img src="/demos/assets/dis-klinigi.jpg" alt="Nura Dental Studio Nişantaşı kliniği">
+        </div>
+        <div class="floating-console" data-demo-bar></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey" id="yolculuk">
+    <div class="wrap">
+      <div class="journey-grid">
+        <article class="j-step">
+          <span>01 · İLK ZİYARET</span>
+          <h3>Ölçüsüz 3D Tarama</h3>
+          <p>Klasik macun ölçüleri olmadan 3 dakikada ağız içi dijital modeliniz çıkarılır; tüm seçenekleri ekranda birlikte görürsünüz.</p>
+        </article>
+        <article class="j-step">
+          <span>02 · ÖN İZLEME</span>
+          <h3>Aynada Gülüş Provası</h3>
+          <p>Dişlerinize tek bir işlem yapılmadan önce yeni gülüşünüzün geçici provasını kendi yüzünüzde canlı deneyimlersiniz.</p>
+        </article>
+        <article class="j-step">
+          <span>03 · TESLİM</span>
+          <h3>5–7 Günde Kalıcı Sonuç</h3>
+          <p>Kendi dijital laboratuvarımız sayesinde hem İstanbul’dan hem Avrupa’dan gelen hastalar için öngörülebilir net takvim.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dossier" id="tedaviler">
+    <div class="wrap dossier-grid">
+      <div class="dossier-left">
+        <p class="hero-kicker" style="text-align:left">Klinik Uzmanlıkları</p>
+        <h2>Tedaviyi seçin, süreyi ve detayları anında görün</h2>
+        <p>Her tedavide başlamadan önce sabit plan ve yazılı garanti belgesi paylaşıyoruz.</p>
+        <button type="button" class="pill-btn" data-open-booking="İlk Muayene &amp; Dijital Tarama">30 Dk Ön Muayene Planla →</button>
+      </div>
+      <div class="acc-list">
+        <details open>
+          <summary><span class="acc-title">İsviçre İmplant &amp; Dikişsiz Cerrahi</span><span class="acc-tag">20–30 dk</span><span class="acc-plus">+</span></summary>
+          <div class="acc-body">
+            <p>3 boyutlu tomografi rehberliğinde minimal invaziv yerleştirme; aynı gün sosyal hayata dönüş ve uluslararası sertifikalı ömür boyu parça garantisi.</p>
+            <div class="acc-facts"><span><strong>Konfor:</strong> Lokal anestezi · Ağrısız</span><span><strong>Kontrol:</strong> 3D Tomografi dahil</span></div>
+            <div><button type="button" class="pill-btn" data-open-booking="İsviçre İmplant Değerlendirmesi">İmplant Randevusu Al</button></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Porselen Lamina &amp; Gülüş Tasarımı</span><span class="acc-tag">5–7 gün</span><span class="acc-plus">+</span></summary>
+          <div class="acc-body">
+            <p>Doğal mine geçirgenliğinde ince yaprak porselenler. İşlem öncesi 3D mock-up provasıyla sonucu önceden onaylarsınız.</p>
+            <div class="acc-facts"><span><strong>Süre:</strong> 2–3 ziyaret</span><span><strong>Prova:</strong> Aynada canlı onay</span></div>
+            <div><button type="button" class="pill-btn" data-open-booking="Gülüş Tasarımı &amp; Lamina">Gülüş Tasarımı Planla</button></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Şeffaf Plak (Telsiz Ortodonti)</span><span class="acc-tag">6–14 ay</span><span class="acc-plus">+</span></summary>
+          <div class="acc-body">
+            <p>Konuşurken görünmeyen, yemek yerken çıkarılabilen dijital ortodonti. İlk muayenede tedavi sonu simülasyonunu anında görürsünüz.</p>
+            <div><button type="button" class="pill-btn" data-open-booking="Şeffaf Plak Muayenesi">3D Simülasyon Al</button></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Klinik Diş Beyazlatma &amp; Airflow</span><span class="acc-tag">45 dk</span><span class="acc-plus">+</span></summary>
+          <div class="acc-body">
+            <p>Hassasiyet önleyici jel protokolü ve İsviçre ılık su Airflow temizliğiyle tek seansta 3–4 tona kadar güvenli aydınlatma.</p>
+            <div><button type="button" class="pill-btn" data-open-booking="Klinik Diş Beyazlatma">Tek Seans Ayırt</button></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-title">Avrupa &amp; Yurt Dışı Hasta Koordinasyonu</span><span class="acc-tag">TR · EN · DE</span><span class="acc-plus">+</span></summary>
+          <div class="acc-body">
+            <p>Viyana, Almanya ve Avrupa’dan gelen hastalar için seyahat öncesi online planlama, havalimanı transferi ve 5 günlük yoğunlaştırılmış takvim.</p>
+            <div><button type="button" class="pill-btn" data-open-booking="Yurt Dışı Hasta Planlaması">Online Plan Oluştur</button></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band" id="klinik">
+    <div class="wrap quote-in">
+      <div>
+        <blockquote>“Bir diş kliniğine girdiğinizde kendinizi hastanede değil, huzurlu bir mimari stüdyoda hissetmelisiniz. Doğru planlama ve sakin bir hekim iletişimi her şeyi değiştirir.”</blockquote>
+        <p class="quote-author"><strong>Dt. Selin Demirtaş</strong> · Kurucu · Estetik Diş Hekimi · Dr. Kerem Alkan &amp; Uzm. Dt. Ece Yalçın ile</p>
+      </div>
+      <div class="clinic-card">
+        <strong>Teşvikiye · Nişantaşı</strong>
+        <p>Teşvikiye Cad. No: 42, Kat 3, Şişli / İstanbul</p>
+        <p>Pzt–Cum 09:30–19:00 · Cumartesi 10:00–17:00</p>
+        <button type="button" class="pill-btn" style="background:var(--gold);color:#0e2424;margin-top:6px" data-open-console="Cumartesi günü boş randevu saatiniz var mı?">Cumartesi Boş Saatleri Sor →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© Nura Dental Studio · Otomo Smart Web Sektör Demosu</span>
+    <a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a>
+  </div>
+</footer>
+
+<script defer src="/demos/dis-klinigi/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

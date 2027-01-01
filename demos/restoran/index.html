@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mera — Odun Ateşi &amp; Modern Anadolu Şef Mutfağı | Karaköy</title>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --char: #11100E;
+    --paper: #191714;
+    --cream: #F3ECE1;
+    --copper: #C96A3B;
+    --copper2: #E79266;
+    --muted: #B4A89B;
+    --line: rgba(243, 236, 225, 0.16);
+    --dc-bg: #1A1713;
+    --dc-surface: #13110E;
+    --dc-accent: #C96A3B;
+    --dc-accent-ink: #FFF7F0;
+    --dc-text: #F4EDE3;
+    --dc-muted: #B9ADA0;
+    --dc-border: rgba(201, 106, 59, 0.36);
+    --dc-bar-bg: rgba(25, 23, 20, 0.94);
+    --dc-bar-text: #F3ECE1;
+    --dc-bar-muted: #B6A99C;
+    --dc-bar-border: rgba(201, 106, 59, 0.42);
+    --dc-bar-align: center;
+    --dc-dock-bg: rgba(17, 16, 14, 0.95);
+    --dc-dock-border: rgba(201, 106, 59, 0.48);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px }
+  body { background: var(--char); color: var(--cream); font: 16px/1.65 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { max-width: 960px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 36px) }
+
+  /* Centered Michelin Engraved Masthead */
+  header.crest-head { text-align: center; padding: 24px 0 20px; border-bottom: 1px solid var(--line) }
+  .crest-sub { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--copper2); margin-bottom: 8px }
+  .crest-title { font: 500 clamp(2rem, 4.2vw, 3rem)/1 "Playfair Display", Georgia, serif; letter-spacing: .28em; text-transform: uppercase }
+  .crest-nav { margin-top: 14px; display: flex; justify-content: center; gap: 28px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted) }
+  .crest-nav a:hover { color: var(--copper2) }
+
+  /* Framed Candlelight Hero + Live Tonight Table Slots */
+  .hero { padding: 24px 0 46px; text-align: center }
+  .frame-outer {
+    padding: 8px; border: 1px solid rgba(201, 106, 59, 0.36); border-radius: 6px;
+    background: var(--paper);
+  }
+  .frame-inner { position: relative; aspect-ratio: 16 / 6.8; overflow: hidden; border-radius: 3px }
+  .frame-inner img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.84) }
+  .frame-caption {
+    position: absolute; inset: auto 0 0; padding: 34px 24px 24px;
+    background: linear-gradient(180deg, transparent, rgba(14,12,10,.92));
+  }
+  .frame-caption h1 { font: 400 italic clamp(1.85rem, 3.8vw, 3.1rem)/1.12 "Playfair Display", Georgia, serif }
+
+  /* Interactive Tonight's Available Table Slots */
+  .tonight-bar {
+    margin-top: 18px; padding: 18px 22px; border-radius: 10px;
+    background: var(--paper); border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .tonight-label { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--copper2) }
+  .slot-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px }
+  .slot-pill {
+    padding: 10px 18px; border-radius: 99px; border: 1px solid rgba(201, 106, 59, 0.45);
+    background: rgba(201, 106, 59, 0.1); color: var(--cream); font: 600 .88rem/1 Inter, sans-serif;
+    cursor: pointer; transition: all .16s;
+  }
+  .slot-pill:hover { background: var(--copper); border-color: var(--copper); color: #fff; transform: translateY(-1px) }
+  .slot-pill small { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); margin-top: 3px }
+  .slot-pill:hover small { color: #ffe7d9 }
+
+  /* Authentic Michelin Printed Dotted-Leader Menu */
+  .print-menu {
+    margin: 24px 0 56px; padding: clamp(28px, 5vw, 56px);
+    background: var(--paper); border: 1px double rgba(201, 106, 59, 0.38); border-radius: 6px;
+  }
+  .menu-head { text-align: center; margin-bottom: 28px }
+  .menu-head h2 { font: 500 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 "Playfair Display", Georgia, serif }
+  .diet-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+  .d-btn {
+    padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font: 600 .78rem/1 Inter, sans-serif; cursor: pointer;
+  }
+  .d-btn.is-active { background: var(--copper); border-color: var(--copper); color: #fff }
+
+  .course-title {
+    margin: 30px 0 14px; text-align: center; font: 600 .76rem/1 Inter, sans-serif;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--copper2);
+  }
+  .menu-item { padding: 14px 0; border-bottom: 1px dotted rgba(243, 236, 225, 0.2) }
+  .menu-item[hidden] { display: none !important }
+  .mi-line { display: flex; align-items: baseline; gap: 10px }
+  .mi-name { font: 500 1.2rem/1.25 "Playfair Display", serif; color: var(--cream) }
+  .mi-dots { flex: 1; border-bottom: 1px dotted rgba(243, 236, 225, 0.25) }
+  .mi-price { font: 500 1.12rem/1 "Playfair Display", serif; color: var(--copper2) }
+  .mi-desc { font-size: .88rem; color: var(--muted); margin-top: 5px }
+  .mi-badge { font-size: .7rem; color: var(--copper2); letter-spacing: .08em; text-transform: uppercase; margin-left: 8px }
+
+  .sommelier-box { text-align: center; padding: 28px 0 64px }
+  .sommelier-box h2 { font: 400 italic 1.8rem/1.2 "Playfair Display", serif; margin-bottom: 10px }
+  .sommelier-sub { font-size: .92rem; color: var(--muted); max-width: 50ch; margin: 0 auto 24px }
+  .sommelier-prompts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .s-prompt {
+    padding: 16px 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(201, 106, 59, 0.32);
+    background: var(--paper);
+    color: var(--cream);
+    font: italic 400 1.05rem/1.3 "Playfair Display", Georgia, serif;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .16s, background .16s;
+  }
+  .s-prompt span { font: 600 .78rem/1 Inter, sans-serif; color: var(--copper2); font-style: normal }
+  .s-prompt:hover { border-color: var(--copper2); background: rgba(201, 106, 59, 0.12) }
+
+  footer { padding: 34px 0 112px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); text-align: center }
+  footer p + p { margin-top: 8px }
+
+  @media (max-width: 640px) {
+    .crest-nav { gap: 14px; flex-wrap: wrap }
+    .mi-dots { display: none }
+    .mi-line { justify-content: space-between }
+    .sommelier-prompts { grid-template-columns: 1fr }
+  }
+</style>
+</head>
+<body>
+<header class="crest-head" id="top">
+  <div class="wrap">
+    <p class="crest-sub">Karaköy · İstanbul · Salı–Pazar 18:00–00:00</p>
+    <div class="crest-title">M E R A</div>
+    <nav class="crest-nav">
+      <a href="#masalar">Bu Akşamki Masalar</a>
+      <a href="#menu">Tadım &amp; Menü</a>
+      <a href="#sommelier">Menü Asistanı</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="frame-outer">
+      <div class="frame-inner">
+        <img src="/demos/assets/restoran.jpg" alt="Mera Karaköy mum ışığı akşam servisi">
+        <div class="frame-caption">
+          <h1>Meşe ateşinde pişen mevsimsel Anadolu sofrası.</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="tonight-bar" id="masalar">
+      <span class="tonight-label">Bu Akşam Anında Ayırtabileceğiniz Masalar</span>
+      <div class="slot-pills">
+        <button type="button" class="slot-pill" data-slot="19:00">19:00<small>Ana Salon</small></button>
+        <button type="button" class="slot-pill" data-slot="19:30">19:30<small>Ana Salon</small></button>
+        <button type="button" class="slot-pill" data-slot="20:00">20:00<small>Şef Tezgâhı</small></button>
+        <button type="button" class="slot-pill" data-slot="21:00">21:00<small>Ana Salon</small></button>
+        <button type="button" class="slot-pill" data-slot="21:30">21:30<small>Teras</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="print-menu" id="menu">
+    <div class="menu-head">
+      <p class="crest-sub">Şefin Mevsimsel Seçkisi</p>
+      <h2>Akşam Menüsü</h2>
+      <div class="diet-filters" role="group" aria-label="Beslenme filtresi">
+        <button type="button" class="d-btn is-active" data-diet="all">Tümü</button>
+        <button type="button" class="d-btn" data-diet="gf">Glütensiz</button>
+        <button type="button" class="d-btn" data-diet="veg">Vegan / Vejetaryen</button>
+        <button type="button" class="d-btn" data-diet="sig">Şefin İmzası</button>
+      </div>
+    </div>
+
+    <p class="course-title">Başlangıçlar &amp; Soğuklar</p>
+    <div class="menu-item" data-tags="gf sig">
+      <div class="mi-line"><span class="mi-name">Ege Levrek Crudo <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺680</span></div>
+      <p class="mi-desc">Fermente turunç suyu, taze rezene, soğuk sıkım Ayvalık zeytinyağı ve deniz tuzu.</p>
+    </div>
+    <div class="menu-item" data-tags="veg gf">
+      <div class="mi-line"><span class="mi-name">İsli Yoğurt &amp; Közlenmiş Kök Sebzeler <span class="mi-badge">Vejetaryen</span></span><span class="mi-dots"></span><span class="mi-price">₺490</span></div>
+      <p class="mi-desc">Karamelize yer elması, dağ kekiği yağı ve isteğe bağlı glütensiz kıtır.</p>
+    </div>
+
+    <p class="course-title">Meşe Odunu Ateşinden</p>
+    <div class="menu-item" data-tags="gf sig">
+      <div class="mi-line"><span class="mi-name">14 Saat Meşe Ateşinde Kuzu İncik <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺1.290</span></div>
+      <p class="mi-desc">Karamelize arpacık soğan, isli kereviz püresi ve nar ekşisi sosu.</p>
+    </div>
+    <div class="menu-item" data-tags="gf">
+      <div class="mi-line"><span class="mi-name">Kömürde Ahtapot &amp; Bakla Fava <span class="mi-badge">GF</span></span><span class="mi-dots"></span><span class="mi-price">₺1.180</span></div>
+      <p class="mi-desc">Izgara deniz börülcesi, kapari çiçeği ve sarımsaklı zeytinyağı emülsiyonu.</p>
+    </div>
+    <div class="menu-item" data-tags="veg gf">
+      <div class="mi-line"><span class="mi-name">Odun Fırınında Karnabahar Steak <span class="mi-badge">Vegan · GF</span></span><span class="mi-dots"></span><span class="mi-price">₺740</span></div>
+      <p class="mi-desc">Kavrulmuş tahin kreması, çıtır nohut, sumak ve taze nar taneleri.</p>
+    </div>
+
+    <p class="course-title">Tatlı &amp; Tadım</p>
+    <div class="menu-item" data-tags="gf sig veg">
+      <div class="mi-line"><span class="mi-name">Yanık Bakır Sütlaç &amp; Giresun Fındık <span class="mi-badge">GF · İmza</span></span><span class="mi-dots"></span><span class="mi-price">₺420</span></div>
+      <p class="mi-desc">Fırınlanmış üst yüzey, kavrulmuş fındık pralin ve mandalina sorbe.</p>
+    </div>
+    <div class="menu-item" data-tags="sig">
+      <div class="mi-line"><span class="mi-name">6 Aşamalı Şefin Tadım Menüsü <span class="mi-badge">Kişi Başı</span></span><span class="mi-dots"></span><span class="mi-price">₺2.850</span></div>
+      <p class="mi-desc">İsteğe bağlı 4 kadeh yerli butik bağ şarap eşleşmesi (+₺1.450).</p>
+    </div>
+  </section>
+
+  <section class="sommelier-box" id="sommelier">
+    <p class="crest-sub">7/24 Sommelier &amp; Menü Rehberi</p>
+    <h2>Şef mutfağına dair merak ettikleriniz</h2>
+    <p class="sommelier-sub">Aşağıdaki konulardan birine dokunun veya ekranın altındaki konsoldan dilediğiniz soruyu doğrudan yazın.</p>
+    <div class="sommelier-prompts">
+      <button type="button" class="s-prompt" data-open-console="Glütensiz veya vegan tadım menüsü seçeneğiniz var mı?">“Glütensiz veya vegan tadım menüsü var mı?” <span>Sor →</span></button>
+      <button type="button" class="s-prompt" data-open-console="Tadım menüsü ve yerli şarap eşleşmesi hakkında bilgi verir misin?">“Kuzu incikle hangi yerli bağ şarabı eşleşir?” <span>Sor →</span></button>
+      <button type="button" class="s-prompt" data-open-console="10 kişilik özel akşam yemeği veya kutlama için ayrı alanınız var mı?">“10 kişilik özel yemek odası müsait mi?” <span>Sor →</span></button>
+      <button type="button" class="s-prompt" data-open-console="Bu akşam saat 20:00 civarı 2 kişilik masa müsait mi?">“Bu akşam 20:00 için masa durumu nedir?” <span>Sor →</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Kemankeş Cad. No: 18, Karaköy · Vale Hizmeti · 8–16 Kişilik Özel Yemek Odası</p>
+    <p><a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a></p>
+  </div>
+</footer>
+
+<script defer src="/demos/restoran/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

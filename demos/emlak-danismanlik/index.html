@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Kora Prime Realty — Boğaziçi, Bodrum &amp; Viyana</title>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --obs: #0A0C10;
+    --stone: #F5F2EC;
+    --brass: #C6A15B;
+    --brass2: #E2C58A;
+    --ink: #11141B;
+    --muted: #656C78;
+    --line: #E0DBD1;
+    --dc-bg: #0F131A;
+    --dc-surface: #0A0D12;
+    --dc-accent: #C6A15B;
+    --dc-accent-ink: #0A0C10;
+    --dc-text: #F5F2EC;
+    --dc-muted: #A9B1BF;
+    --dc-border: rgba(198, 161, 91, 0.34);
+    /* Boxless Editorial Champagne Underline Query Bar inside Portfolio */
+    --dc-bar-bg: transparent;
+    --dc-bar-text: #11141B;
+    --dc-bar-muted: #656C78;
+    --dc-bar-border: transparent;
+    --dc-bar-radius: 0px;
+    --dc-bar-btn-radius: 3px;
+    --dc-bar-shadow: none;
+    --dc-bar-chip-bg: #FFFFFF;
+    --dc-bar-chip-text: #11141B;
+    --dc-bar-chip-border: #D9D2C5;
+    --dc-bar-align: flex-start;
+    --dc-dock-bg: rgba(10, 12, 16, 0.94);
+    --dc-dock-border: rgba(198, 161, 91, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px }
+  body { background: var(--stone); color: var(--ink); font: 16px/1.65 Jost, Inter, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px) }
+
+  /* Full-Screen 100vh Cinematic Hero */
+  .cinema-hero {
+    position: relative; min-height: calc(100vh - var(--dc-demo-bar-h));
+    background: var(--obs); color: #fff;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .cinema-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .58 }
+  .cinema-hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,12,16,.72) 0%, rgba(10,12,16,.28) 42%, rgba(10,12,16,.9) 100%);
+  }
+  .cinema-hero > * { position: relative; z-index: 2 }
+  .cinema-hero > img { z-index: 0 }
+
+  header.site-nav { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.14) }
+  .nav-in { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+  .logo { font: 600 1.45rem/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .18em; text-transform: uppercase }
+  .logo span { color: var(--brass2) }
+  nav.links { display: flex; gap: 30px; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: #d7dce5 }
+  nav.links a:hover { color: var(--brass2) }
+  .btn-brass {
+    padding: 11px 20px; border-radius: 3px; background: var(--brass); color: var(--obs);
+    font: 600 .8rem/1 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    border: none; cursor: pointer;
+  }
+  .btn-brass:hover { background: var(--brass2) }
+
+  .hero-center { text-align: center; padding: clamp(54px, 9vh, 110px) 0 32px }
+  .hero-kicker { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--brass2); margin-bottom: 18px }
+  h1 { font: 400 clamp(3rem, 6.8vw, 5.8rem)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.015em }
+  h1 em { font-style: italic; color: var(--brass2) }
+  .hero-sub { margin: 20px auto 0; max-width: 50ch; color: #dce1ea; font-size: 1.03rem }
+  .hero-cta-row { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px }
+  .btn-ghost-gold {
+    padding: 11px 22px; border-radius: 3px; border: 1px solid rgba(226, 197, 138, 0.5);
+    background: rgba(10, 12, 16, 0.42); backdrop-filter: blur(8px); color: #F5F2EC;
+    font: 600 .8rem/1 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-ghost-gold:hover { border-color: var(--brass2); color: var(--brass2) }
+
+  .hero-foot-strip {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(10, 12, 16, 0.56);
+    backdrop-filter: blur(10px);
+    padding: 18px 0 74px;
+  }
+  .hero-foot-in {
+    display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #cfd5e0;
+  }
+  .hero-foot-in strong { color: var(--brass2); font-weight: 600 }
+
+  /* Boxless Champagne Underline Query inside Portfolio */
+  .portfolio-query {
+    padding: 22px 0 26px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .pq-label { padding-top: 12px; font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass) }
+  .portfolio-query .dc-bar-form { padding: 4px 0 8px; border-bottom: 1.5px solid var(--brass); backdrop-filter: none }
+  .portfolio-query .dc-bar-chip { border-radius: 3px; font-size: 12px }
+
+  /* Portfolio Toolbar with LIVE Currency Switcher */
+  .portfolio-sec { padding: clamp(64px, 7vw, 102px) 0 }
+  .toolbar {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    padding-bottom: 24px; border-bottom: 1px solid var(--ink);
+  }
+  h2 { font: 500 clamp(2.1rem, 3.8vw, 3.2rem)/1.05 "Cormorant Garamond", Georgia, serif }
+  .toolbar-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
+  .pill-group { display: inline-flex; border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 3px }
+  .pill-group button {
+    padding: 8px 13px; border: none; background: transparent; color: var(--muted);
+    font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 3px;
+  }
+  .pill-group button.is-active { background: var(--obs); color: var(--brass2) }
+
+  /* Editorial Full-Width Showcase Rows (NO generic boxes!) */
+  .listing-row {
+    display: grid; grid-template-columns: .4fr 1.6fr 1fr .9fr auto; gap: 24px; align-items: center;
+    padding: 32px 0; border-bottom: 1px solid var(--line); transition: background .15s;
+  }
+  .listing-row[hidden] { display: none !important }
+  .l-num { font: 500 1.4rem/1 "Cormorant Garamond", serif; color: var(--brass) }
+  .l-main .l-loc { font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass) }
+  .l-main h3 { font: 500 1.75rem/1.15 "Cormorant Garamond", serif; margin: 4px 0 6px }
+  .l-main p { font-size: .93rem; color: var(--muted); max-width: 48ch }
+  .l-specs { font-size: .88rem; color: var(--ink); display: grid; gap: 4px }
+  .l-specs span { color: var(--muted); font-size: .82rem }
+  .l-price strong { display: block; font: 600 1.75rem/1 "Cormorant Garamond", serif; color: var(--obs) }
+  .l-price small { font-size: .76rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase }
+  .btn-row {
+    padding: 11px 18px; border-radius: 3px; border: 1px solid var(--obs); background: transparent; color: var(--obs);
+    font: 600 .78rem/1 Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  }
+  .btn-row:hover { background: var(--obs); color: var(--brass2) }
+
+  .offmarket {
+    background: var(--obs); color: #fff; padding: clamp(56px, 6.5vw, 90px) 0;
+  }
+  .offmarket-in { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap }
+  .offmarket p { color: #b5bcc8; max-width: 56ch; margin-top: 10px }
+
+  footer { background: var(--obs); color: #9ea6b5; padding: 34px 0 92px; border-top: 1px solid rgba(255,255,255,.1); font-size: .88rem }
+  .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
+
+  @media (max-width: 980px) {
+    nav.links { display: none }
+    .portfolio-query { grid-template-columns: 1fr; gap: 8px }
+    .listing-row { grid-template-columns: 1fr; gap: 12px }
+    .btn-row { justify-self: start }
+  }
+</style>
+</head>
+<body>
+<section class="cinema-hero" id="top">
+  <img src="/demos/assets/emlak-danismanlik.jpg" alt="Boğaziçi twilight lüks penthouse">
+  <header class="site-nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top">KORA <span>PRIME</span></a>
+      <nav class="links">
+        <a href="#portfoy">Portföy</a>
+        <a href="#gizli">Off-Market</a>
+      </nav>
+      <button type="button" class="btn-brass" data-open-booking="Özel Gösterim &amp; Sunum">Özel Gösterim</button>
+    </div>
+  </header>
+
+  <div class="wrap hero-center">
+    <p class="hero-kicker">Boğaziçi · Bodrum · Viyana</p>
+    <h1>Nadir adresler, <em>özel</em> temsil.</h1>
+    <p class="hero-sub">Yalı daireleri, denize sıfır villalar ve Viyana 1. Bölge yatırım mülkleri. Kamuya kapalı off-market portföylerde birebir danışmanlık.</p>
+    <div class="hero-cta-row">
+      <a class="btn-brass" href="#portfoy">Portföyü İncele ↓</a>
+      <button type="button" class="btn-ghost-gold" data-open-console="Boğaz manzaralı 4+1 veya Viyana yatırım mülklerini gösterir misin?">Özel Danışmana Sor ↗</button>
+    </div>
+  </div>
+
+  <div class="hero-foot-strip">
+    <div class="wrap hero-foot-in">
+      <span><strong>34+</strong> Özel Yetkili Mülk</span>
+      <span><strong>%40</strong> Kamuya Kapalı Off-Market</span>
+      <span><strong>TR · AT · EN</strong> Uluslararası Hukuk &amp; Tapu Masası</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="portfolio-sec" id="portfoy">
+    <div class="wrap">
+      <div class="toolbar">
+        <div>
+          <p class="hero-kicker" style="color:var(--brass);margin-bottom:8px">Seçilmiş Koleksiyon</p>
+          <h2>Aktif portföy dizini</h2>
+        </div>
+        <div class="toolbar-controls">
+          <div class="pill-group" role="group" aria-label="Bölge">
+            <button type="button" class="r-tab is-active" data-region="all">Tümü</button>
+            <button type="button" class="r-tab" data-region="istanbul">Boğaziçi</button>
+            <button type="button" class="r-tab" data-region="bodrum">Bodrum</button>
+            <button type="button" class="r-tab" data-region="viyana">Viyana</button>
+          </div>
+          <div class="pill-group" role="group" aria-label="Para Birimi">
+            <button type="button" class="cur-btn is-active" data-cur="EUR">EUR €</button>
+            <button type="button" class="cur-btn" data-cur="USD">USD $</button>
+            <button type="button" class="cur-btn" data-cur="TRY">TRY ₺</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-query">
+        <span class="pq-label">Akıllı Portföy Sorgusu</span>
+        <div data-demo-bar></div>
+      </div>
+
+      <article class="listing-row" data-region="istanbul" data-eur="3450000">
+        <span class="l-num">01</span>
+        <div class="l-main">
+          <span class="l-loc">Bebek · Boğaziçi</span>
+          <h3>Panoramik Boğaz Çatı Dubleksi</h3>
+          <p>Özel asansör girişli, geniş teraslı, İtalyan traverten şömineli ve 3 kapalı otoparklı nadir yalı sırtı dubleksi.</p>
+        </div>
+        <div class="l-specs"><strong>340 m² net · 4+1</strong><span>180° Kesintisiz Boğaz</span></div>
+        <div class="l-price"><strong class="dyn-price">€3.450.000</strong><small>Özel Yetkili</small></div>
+        <button type="button" class="btn-row" data-open-booking="Bebek Boğaz Dubleksi Özel Gösterim">Gösterim İste</button>
+      </article>
+
+      <article class="listing-row" data-region="viyana" data-eur="1680000">
+        <span class="l-num">02</span>
+        <div class="l-main">
+          <span class="l-loc">Viyana · 1. Bölge (Innere Stadt)</span>
+          <h3>Restore Tarihi Binada Yatırımlık Penthouse</h3>
+          <p>Yüksek tavanlı klasik Viyana mimarisi, yerden ısıtma, teraslı çatı katı ve uzun dönem kurumsal kiracı potansiyeli.</p>
+        </div>
+        <div class="l-specs"><strong>148 m² net · 3+1</strong><span>~%4.6 Yıllık EUR Getiri</span></div>
+        <div class="l-price"><strong class="dyn-price">€1.680.000</strong><small>Avrupa Yatırım</small></div>
+        <button type="button" class="btn-row" data-open-booking="Viyana 1. Bölge Penthouse Sunumu">Dosya İste</button>
+      </article>
+
+      <article class="listing-row" data-region="bodrum" data-eur="4200000">
+        <span class="l-num">03</span>
+        <div class="l-main">
+          <span class="l-loc">Yalıkavak · Bodrum</span>
+          <h3>Özel İskeleli Modern Taş Villa</h3>
+          <p>1.400 m² müstakil bahçe, ısıtmalı sonsuzluk havuzu, misafir evi ve gün batımı cepheli tam mahremiyet.</p>
+        </div>
+        <div class="l-specs"><strong>480 m² kapalı · 5+1</strong><span>Denize Sıfır · Özel İskele</span></div>
+        <div class="l-price"><strong class="dyn-price">€4.200.000</strong><small>Müstakil Kıyı</small></div>
+        <button type="button" class="btn-row" data-open-booking="Yalıkavak Özel İskeleli Villa">Gösterim İste</button>
+      </article>
+
+      <article class="listing-row" data-region="istanbul" data-eur="2150000">
+        <span class="l-num">04</span>
+        <div class="l-main">
+          <span class="l-loc">Kandilli · Anadolu Yakası</span>
+          <h3>Tarihi Koruda Bahçe Katı Rezidans</h3>
+          <p>110 m² özel bahçe kullanımı, tekne bağlama imkânı ve kamuya kapalı off-market satış süreci.</p>
+        </div>
+        <div class="l-specs"><strong>265 m² net · 4+1</strong><span>Off-Market · Özel Bahçe</span></div>
+        <div class="l-price"><strong class="dyn-price">€2.150.000</strong><small>Gizli Portföy</small></div>
+        <button type="button" class="btn-row" data-open-booking="Kandilli Bahçe Katı Rezidans">Gösterim İste</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="offmarket" id="gizli">
+    <div class="wrap offmarket-in">
+      <div>
+        <p class="hero-kicker" style="margin-bottom:10px">Özel Portföy Erişimi</p>
+        <h2 style="color:#fff">Portföyümüzün %40’ı ilanlarda yer almaz.</h2>
+        <p>Yalı, müstakil villa ve Avrupa ticari gayrimenkul fırsatlarını gizlilik sözleşmesiyle doğrudan alıcılara sunuyoruz.</p>
+      </div>
+      <button type="button" class="btn-brass" data-open-booking="Yatırım Görüşmesi">Danışmanla Gizli Görüşme →</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© Kora Prime Realty · İstanbul · Bodrum · Viyana</span>
+    <a href="/demos/">← Tüm 8 Smart Web Demosunu Gör</a>
+  </div>
+</footer>
+
+<script defer src="/demos/emlak-danismanlik/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

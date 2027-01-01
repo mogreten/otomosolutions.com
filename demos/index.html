@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otomo Smart Web — 8 Sektör Canlı Demo Galerisi</title>
+<meta name="description" content="Diş kliniğinden butik otele, lüks emlaktan şef restoranına 8 farklı sektör için hazırlanmış, dahili yapay zekâ konsollu Otomo Smart Web canlı demolarını inceleyin.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<style>
+  :root {
+    --navy: #06132f;
+    --navy2: #0b1f4c;
+    --blue: #1855cb;
+    --sky: #83dcff;
+    --ink: #0c1d3c;
+    --muted: #50617b;
+    --line: #dde5f2;
+    --bg: #f6f8fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { background: #fff; color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px) }
+
+  .top {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(6, 19, 47, 0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.1); color: #fff;
+  }
+  .top-in { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 16px }
+  .brand { display: flex; align-items: center; gap: 8px }
+  .brand img { display: block; filter: brightness(0) invert(1) }
+  .top-actions { display: flex; align-items: center; gap: 12px }
+  .top-link { font-size: .9rem; color: #c7d7f0; font-weight: 500 }
+  .top-link:hover { color: #fff }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: .9rem;
+    transition: background .16s, transform .16s;
+  }
+  .btn-primary { background: #2461e6; color: #fff }
+  .btn-primary:hover { background: #174ec7; transform: translateY(-1px) }
+  .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.24); color: #fff }
+  .btn-ghost:hover { background: rgba(255,255,255,.16) }
+
+  .hero {
+    background: radial-gradient(ellipse 50% 70% at 75% 20%, #193e91, transparent),
+                linear-gradient(165deg, #06132f 20%, #091d47 92%);
+    color: #fff; padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 76px);
+  }
+  .kicker { color: var(--sky); font: 600 .88rem/1.3 Sora, Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px }
+  h1 { font: 600 clamp(2.1rem, 4.4vw, 3.45rem)/1.12 Sora, Inter, sans-serif; letter-spacing: -.04em; max-width: 22ch; text-wrap: balance }
+  h1 em { font-style: normal; color: var(--sky) }
+  .lede { margin-top: 18px; max-width: 62ch; color: #c8d8f0; font-size: 1.06rem }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px }
+  .filter-btn {
+    padding: 9px 15px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.06); color: #d7e5fb; font: 600 .86rem/1 Inter, sans-serif;
+    cursor: pointer; transition: all .15s;
+  }
+  .filter-btn:hover { background: rgba(255,255,255,.14); color: #fff }
+  .filter-btn.is-active { background: #fff; color: var(--navy); border-color: #fff }
+
+  .gallery-sec { padding: clamp(44px, 5vw, 72px) 0 clamp(72px, 8vw, 108px); background: var(--bg) }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px }
+  .card {
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 44px -30px rgba(6, 19, 47, 0.22);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 28px 60px -28px rgba(6, 19, 47, 0.3); border-color: #b8cceb }
+  .card[hidden] { display: none !important }
+  .thumb { position: relative; aspect-ratio: 16 / 9.5; overflow: hidden; background: #0c1830 }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease }
+  .card:hover .thumb img { transform: scale(1.035) }
+  .thumb-overlay {
+    position: absolute; inset: auto 14px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .sector-tag {
+    padding: 5px 11px; border-radius: 99px; font-size: .76rem; font-weight: 700;
+    background: rgba(6, 19, 47, 0.82); backdrop-filter: blur(8px); color: #fff;
+    border: 1px solid rgba(255,255,255,.22);
+  }
+  .palette { display: flex; gap: 4px; padding: 4px 6px; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px) }
+  .palette i { width: 12px; height: 12px; border-radius: 99px; display: block; border: 1px solid rgba(0,0,0,.12) }
+
+  .card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+  .card-body h2 { font: 600 1.32rem/1.25 Sora, Inter, sans-serif; letter-spacing: -.025em; color: var(--ink) }
+  .card-sub { font-size: .88rem; color: var(--blue); font-weight: 600 }
+  .card-body p { font-size: .95rem; color: var(--muted) }
+  .card-ai {
+    margin-top: 6px; padding: 11px 14px; border-radius: 12px;
+    background: #f2f6fd; border: 1px solid #dce6f7; font-size: .85rem; color: #2b3f63;
+  }
+  .card-ai strong { color: var(--navy) }
+  .card-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
+  .open-demo {
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .93rem; color: var(--blue);
+  }
+  .open-demo:hover { text-decoration: underline }
+  .want-this { font-size: .84rem; font-weight: 600; color: var(--muted) }
+  .want-this:hover { color: var(--ink); text-decoration: underline }
+
+  .cta-banner {
+    margin-top: 52px; padding: clamp(28px, 4vw, 44px); border-radius: 24px;
+    background: linear-gradient(145deg, #091d47, #06132f); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .cta-banner h2 { font: 600 clamp(1.45rem, 2.6vw, 2rem)/1.2 Sora, Inter, sans-serif; letter-spacing: -.03em }
+  .cta-banner p { margin-top: 8px; color: #c4d6f0; max-width: 56ch }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr }
+    .top-link { display: none }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/tr/">
+      <img src="/assets/logo.svg?v=3" alt="" width="38" height="38">
+      <img src="/assets/wordmark.svg?v=3" alt="Otomo Solutions" width="104" height="30">
+    </a>
+    <div class="top-actions">
+      <a class="top-link" href="/tr/">← Ana Sayfaya Dön</a>
+      <a class="btn btn-primary" href="/tr/?topic=Web#contact">Kendi Siteniz İçin Teklif Alın →</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Otomo Smart Web · Canlı Örnekler</p>
+    <h1>8 farklı sektör, 8 <em>akıllı web sitesi</em> deneyimi.</h1>
+    <p class="lede">Her demo kendi sektörünün estetiğine göre tasarlandı. Üstelik yapay zekâ asistanı tek tip bir kutu olmak zorunda değil: bazı sitelerde yalnızca zarif bir alt konsol çubuğu, bazılarında sayfa içi çizgili bir arama satırı, bazılarında ise tıklanabilir rehber soruları olarak tasarımla bütünleşir.</p>
+    <div class="filters" role="group" aria-label="Sektör filtresi">
+      <button type="button" class="filter-btn is-active" data-filter="all">Tümü (8)</button>
+      <button type="button" class="filter-btn" data-filter="saglik">Sağlık &amp; Güzellik</button>
+      <button type="button" class="filter-btn" data-filter="turizm">Turizm &amp; Gastronomi</button>
+      <button type="button" class="filter-btn" data-filter="emlak">Emlak &amp; Mimarlık</button>
+      <button type="button" class="filter-btn" data-filter="kurumsal">Kurumsal &amp; Otomotiv</button>
+    </div>
+  </div>
+</section>
+
+<main class="gallery-sec">
+  <div class="wrap">
+    <div class="grid">
+      <article class="card" data-cat="saglik">
+        <a class="thumb" href="/demos/dis-klinigi/">
+          <img src="/demos/assets/dis-klinigi.jpg" alt="Nura Dental Studio iç mekan" loading="eager">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Sağlık · Diş Kliniği</span>
+            <span class="palette"><i style="background:#FAF9F6"></i><i style="background:#0E3A3B"></i><i style="background:#C5A46D"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Nişantaşı, İstanbul · İsviçre Klinik Editorial</span>
+          <h2>Nura Dental Studio</h2>
+          <p>Geniş sinematik klinik fotoğrafı üzerine yüzen buzlu cam AI arama çubuğu, 3 adımlı hasta yolculuğu ve açılır tıbbi tedavi akordeonu.</p>
+          <div class="card-ai"><strong>Öne Çıkan Özellik:</strong> Yüzen Spotlight AI çubuğu + interaktif tedavi dosyası ve Cumartesi randevu çekmecesi.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/dis-klinigi/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Nura%20Dental%20Studio%20(Di%C5%9F%20Klini%C4%9Fi)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="saglik">
+        <a class="thumb" href="/demos/guzellik-klinigi/">
+          <img src="/demos/assets/guzellik-klinigi.jpg" alt="Atelier Lumina estetik ve bakım kliniği" loading="eager">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Güzellik &amp; Medikal Estetik</span>
+            <span class="palette"><i style="background:#F7F3EE"></i><i style="background:#1F1A17"></i><i style="background:#B57B63"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Bebek, İstanbul · 50/50 Sabit Dergi Lookbook</span>
+          <h2>Atelier Lumina</h2>
+          <p>Hero’da hiçbir arama kutusu olmadan saf dergi estetiği. Sol yarı sabit fotoğraf, sağ yarı fildişi lookbook ve cilt protokolü seçici.</p>
+          <div class="card-ai"><strong>AI Yerleşimi:</strong> Yalnızca açık fildişi alt konsol çubuğu + protokol içi bağlamsal soru linkleri.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/guzellik-klinigi/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Atelier%20Lumina%20(G%C3%BCzellik%20%26%20Estetik)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="emlak">
+        <a class="thumb" href="/demos/emlak-danismanlik/">
+          <img src="/demos/assets/emlak-danismanlik.jpg" alt="Kora Prime Realty lüks penthouse manzarası" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Lüks Gayrimenkul &amp; Yatırım</span>
+            <span class="palette"><i style="background:#0C0E12"></i><i style="background:#F4F1EC"></i><i style="background:#C6A15B"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Boğaziçi · Bodrum · Viyana · Tam Ekran Sinema</span>
+          <h2>Kora Prime Realty</h2>
+          <p>Kesintisiz 100vh alacakaranlık Boğaz sinema açılışı, kutusuz yatay lüks portföy satırları ve canlı EUR / USD / TRY kur dönüştürücü.</p>
+          <div class="card-ai"><strong>AI Yerleşimi:</strong> Hero tamamen temiz; portföy dizini içinde kutusuz altın çizgili sorgu satırı + obsidyen alt konsol.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/emlak-danismanlik/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Kora%20Prime%20Realty%20(L%C3%BCks%20Gayrimenkul)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="turizm">
+        <a class="thumb" href="/demos/restoran/">
+          <img src="/demos/assets/restoran.jpg" alt="Mera Şef Mutfağı akşam servisi" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Fine Dining &amp; Şef Mutfağı</span>
+            <span class="palette"><i style="background:#12110F"></i><i style="background:#F3ECE1"></i><i style="background:#C96A3B"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Karaköy, İstanbul · Michelin Basılı Menü</span>
+          <h2>Mera · Odun Ateşi &amp; Şef Mutfağı</h2>
+          <p>Hiçbir arama kutusu barındırmayan saf restoran estetiği; canlı akşam masa saatleri (19:00–21:30) ve noktalı basılı tadım menüsü.</p>
+          <div class="card-ai"><strong>AI Yerleşimi:</strong> Tıklanabilir Sommelier soru kartları + sıcak bakır alt konsol çubuğu.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/restoran/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Mera%20(Fine%20Dining%20Restoran)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="turizm">
+        <a class="thumb" href="/demos/butik-otel/">
+          <img src="/demos/assets/butik-otel.jpg" alt="Casa Solis Ege butik otel havuzu" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Butik Otel &amp; Resort</span>
+            <span class="palette"><i style="background:#F9F6F0"></i><i style="background:#1B3B5A"></i><i style="background:#5A6B4C"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Urla · Alaçatı · Güneşli Ege Resort</span>
+          <h2>Casa Solis · Taş Süitler &amp; Bağ Oteli</h2>
+          <p>Kutusuz 92vh güneşli Ege ufku, büyük numaralı dergi süit açılımları ve canlı %12 Doğrudan Rezervasyon Euro Tasarruf Hesaplayıcısı.</p>
+          <div class="card-ai"><strong>AI Yerleşimi:</strong> Sayfada sıfır kutu; tüm deneyim beyaz kireçtaşı alt concierge çubuğunda.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/butik-otel/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Casa%20Solis%20(Butik%20Otel)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kurumsal">
+        <a class="thumb" href="/demos/hukuk-burosu/">
+          <img src="/demos/assets/hukuk-burosu.jpg" alt="Aksoy ve Partners hukuk bürosu toplantı odası" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Hukuk &amp; Danışmanlık</span>
+            <span class="palette"><i style="background:#0D1B2A"></i><i style="background:#F8F9FA"></i><i style="background:#9A7B4F"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">İstanbul · Viyana · Beyaz İsviçre Gazete Izgarası</span>
+          <h2>Aksoy &amp; Partners Hukuk</h2>
+          <p>Saf beyaz 12 sütunlu kurumsal ızgara, 6 uzmanlık masalı İnteraktif Hukuk Dosyası değiştiricisi ve TR ↔ AT ofis rehberi.</p>
+          <div class="card-ai"><strong>AI Yerleşimi:</strong> Hero’da ⌘K butonu, dosya altında kutusuz ince çizgili mevzuat satırı + keskin 2px alt konsol.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/hukuk-burosu/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Aksoy%20%26%20Partners%20(Hukuk%20B%C3%BCrosu)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="emlak">
+        <a class="thumb" href="/demos/ic-mimarlik/">
+          <img src="/demos/assets/ic-mimarlik.jpg" alt="Vela Studio minimalist iç mekan projesi" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Mimarlık &amp; İç Mimarlık</span>
+            <span class="palette"><i style="background:#F2F1EE"></i><i style="background:#141414"></i><i style="background:#8B5E3C"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Etiler, İstanbul · Galeri Poster Mimarisi</span>
+          <h2>Vela Studio · Mimarlık &amp; İç Mekân</h2>
+          <p>Ham beton zemin üzerinde devasa geometrik tipografi, 0px keskin teknik çizim arama çubuğu ve sergi kalitesinde proje arşivi.</p>
+          <div class="card-ai"><strong>Öne Çıkan Özellik:</strong> Proje değiştirdikçe anında güncellenen canlı Fiziksel Malzeme &amp; Doku Paleti kartelası.</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/ic-mimarlik/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Vela%20Studio%20(Mimarl%C4%B1k%20%26%20%C4%B0%C3%A7%20Mekan)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kurumsal">
+        <a class="thumb" href="/demos/oto-detailing/">
+          <img src="/demos/assets/oto-detailing.jpg" alt="Apex Auto Atelier lüks araç PPF ve seramik kaplama stüdyosu" loading="lazy">
+          <div class="thumb-overlay">
+            <span class="sector-tag">Otomotiv · PPF &amp; Detailing</span>
+            <span class="palette"><i style="background:#090B0E"></i><i style="background:#E5E9F0"></i><i style="background:#E11D48"></i></span>
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="card-sub">Maslak, İstanbul · Karanlık Süper Spor Sahnesi</span>
+          <h2>Apex Auto Atelier</h2>
+          <p>Aracı kesintisiz merkeze alan 90vh karanlık stüdyo sahnesi, alt kenar telemetri şeridi ve karbon kokpit AI komut barı.</p>
+          <div class="card-ai"><strong>Öne Çıkan Özellik:</strong> Canlı Araç Sınıfı × PPF / Seramik Koruma Konfigüratörü (süre, mikron, garanti ve bütçe bandı).</div>
+          <div class="card-foot">
+            <a class="open-demo" href="/demos/oto-detailing/">Canlı Demoyu Aç →</a>
+            <a class="want-this" href="/tr/?topic=Web&amp;prefill=Apex%20Auto%20Atelier%20(Otomotiv%20PPF%20%26%20Detailing)%20demosu%20gibi%20bir%20Smart%20Web%20istiyoruz.#contact">Benzerini istiyorum</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="cta-banner">
+      <div>
+        <h2>Kendi işletmeniz için de böyle bir Smart Web ister misiniz?</h2>
+        <p>Sektörünüz bu 8 örnekten biri olsun ya da olmasın; markanıza, bütçenize ve müşterilerinize özel akıllı web sitenizi birlikte planlayalım.</p>
+      </div>
+      <a class="btn btn-primary" href="/tr/?topic=Web#contact">Ücretsiz Ön Görüşme Planla →</a>
+    </section>
+  </div>
+</main>
+
+<script defer src="/demos/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aksoy &amp; Partners Hukuk — İstanbul · Viyana · Otomo Smart Web Demo</title>
+<meta name="description" content="Şirketler hukuku, Avusturya ve AB şirket kuruluşu, ticari sözleşmeler ve KVKK/GDPR uyumu. İnteraktif çalışma alanı dosyası ve gizli ön bilgi asistanı.">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --slate: #F5F6F8;
+    --ink: #0D1B2A;
+    --muted: #536070;
+    --brass: #9A7B4F;
+    --rule: #0D1B2A;
+    --hair: #D7DEE6;
+
+    /* Shared Console Theme (Modal + Dock + Light Broadsheet Legal Brief Bar) */
+    --dc-bg: #0D1B2A;
+    --dc-surface: #09131F;
+    --dc-border: rgba(255, 255, 255, 0.16);
+    --dc-text: #F8F9FA;
+    --dc-muted: #A9B8C8;
+    --dc-accent: #9A7B4F;
+    --dc-accent-ink: #FFFFFF;
+    --dc-chip-bg: rgba(255, 255, 255, 0.08);
+    --dc-user-bg: #9A7B4F;
+    --dc-user-ink: #FFFFFF;
+    --dc-ai-bg: rgba(255, 255, 255, 0.06);
+    --dc-dock-bg: rgba(13, 27, 42, 0.96);
+    --dc-dock-border: rgba(154, 123, 79, 0.5);
+    --dc-dock-text: #F8F9FA;
+    --dc-dock-radius: 2px;
+    --dc-dock-go-radius: 2px;
+
+    /* Boxless Swiss Hairline Legal Query Line inside Practice Dossier */
+    --dc-bar-bg: transparent;
+    --dc-bar-border: transparent;
+    --dc-bar-text: #0D1B2A;
+    --dc-bar-muted: #5E6A78;
+    --dc-bar-radius: 0px;
+    --dc-bar-btn-radius: 2px;
+    --dc-bar-shadow: none;
+    --dc-bar-chip-bg: #FFFFFF;
+    --dc-bar-chip-border: #CBD4DF;
+    --dc-bar-chip-text: #0D1B2A;
+    --dc-bar-align: flex-start;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth }
+  body { background: var(--paper); color: var(--ink); font: 15.5px/1.68 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px) }
+
+  /* Swiss Jurisdiction Ledger Strip */
+  .ticker {
+    border-bottom: 1px solid var(--hair);
+    background: var(--slate);
+    font: 600 .72rem/1 Inter, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ticker-in {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .ticker strong { color: var(--ink) }
+
+  /* Broadsheet Masthead Nav */
+  .masthead { border-bottom: 2px solid var(--rule); background: var(--paper) }
+  .mast-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 20px;
+  }
+  .firm-name {
+    font: 600 1.4rem/1 'Playfair Display', Georgia, serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .firm-name span {
+    display: block;
+    font: 600 .64rem/1 Inter, sans-serif;
+    letter-spacing: .24em;
+    color: var(--brass);
+    margin-top: 5px;
+  }
+  .mast-nav { display: flex; gap: 28px; font-size: .88rem; font-weight: 500; color: var(--muted) }
+  .mast-nav a:hover { color: var(--ink) }
+  .btn-ink {
+    padding: 11px 20px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font: 600 .84rem/1 Inter, sans-serif;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .16s, color .16s;
+  }
+  .btn-ink:hover { background: var(--brass); border-color: var(--brass) }
+  .btn-line {
+    padding: 11px 18px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 600 .84rem/1 Inter, sans-serif;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .16s, color .16s;
+  }
+  .btn-line:hover { background: var(--ink); color: #fff }
+
+  /* 12-Column Swiss Broadsheet Hero */
+  .broadsheet-hero {
+    border-bottom: 1px solid var(--hair);
+    padding: clamp(44px, 6vw, 76px) 0;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(22px, 3vw, 44px);
+    align-items: start;
+  }
+  .hero-left { grid-column: span 6; display: grid; gap: 22px }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 .72rem/1 Inter, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .kicker::before { content: ''; width: 26px; height: 1.5px; background: var(--brass) }
+  h1 {
+    font: 500 clamp(2.35rem, 4.4vw, 3.85rem)/1.08 'Playfair Display', Georgia, serif;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .hero-lede { color: var(--muted); font-size: 1.02rem; max-width: 48ch }
+  .hero-cta-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 6px }
+  .hero-footnote {
+    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--hair);
+    font-size: .82rem; color: var(--muted);
+  }
+  .legal-query-strip {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .legal-query-label {
+    padding-top: 10px;
+    font: 700 .72rem/1.4 Inter, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .legal-query-label span { display: block; color: var(--brass); margin-top: 4px }
+  .legal-query-strip .dc-bar-form { padding: 4px 0 8px; border-bottom: 1.5px solid var(--ink); backdrop-filter: none }
+  .legal-query-strip .dc-bar-chip { border-radius: 2px }
+
+  .hero-right { grid-column: span 6; display: grid; gap: 18px }
+  .photo-frame {
+    border: 1px solid var(--hair);
+    padding: 10px;
+    background: var(--slate);
+  }
+  .photo-frame img {
+    width: 100%;
+    aspect-ratio: 16 / 10.2;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  .stats-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--hair);
+  }
+  .stat-cell {
+    padding: 16px 14px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat-cell:last-child { border-right: none }
+  .stat-cell strong {
+    display: block;
+    font: 600 1.6rem/1.1 'Playfair Display', Georgia, serif;
+    color: var(--ink);
+  }
+  .stat-cell span { display: block; margin-top: 4px; font-size: .76rem; color: var(--muted) }
+
+  /* Signature Interactive Widget: Practice Area Dossier Switcher */
+  .sec { padding: clamp(64px, 7.5vw, 104px) 0 }
+  .sec-alt { background: var(--slate); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair) }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  h2 {
+    font: 500 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 'Playfair Display', Georgia, serif;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    border: 1px solid var(--ink);
+    background: #fff;
+  }
+  .dossier-index {
+    border-right: 1px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .practice-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border: none;
+    border-bottom: 1px solid var(--hair);
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: background .15s;
+  }
+  .practice-row:last-child { border-bottom: none }
+  .practice-row:hover { background: var(--slate) }
+  .practice-row.is-active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .p-num { font: 600 .8rem/1 Inter, sans-serif; color: var(--brass); letter-spacing: .08em }
+  .practice-row.is-active .p-num { color: #D7B98A }
+  .p-name { font: 600 .96rem/1.3 Inter, sans-serif }
+  .p-sub { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px }
+  .practice-row.is-active .p-sub { color: #B4C2D1 }
+  .p-arrow { font-size: 1rem; opacity: .5 }
+  .practice-row.is-active .p-arrow { opacity: 1; color: #D7B98A }
+
+  .dossier-panel {
+    padding: clamp(26px, 3.8vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    background: #fff;
+  }
+  .brief-code {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--brass);
+    color: var(--brass);
+    font: 700 .7rem/1 Inter, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .dossier-panel h3 {
+    margin-top: 14px;
+    font: 600 clamp(1.55rem, 2.5vw, 2.05rem)/1.18 'Playfair Display', Georgia, serif;
+    color: var(--ink);
+  }
+  .brief-summary { margin-top: 10px; color: var(--muted); font-size: .96rem }
+  .brief-list {
+    margin-top: 18px;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hair);
+  }
+  .brief-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: .92rem;
+    color: var(--ink);
+  }
+  .brief-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .65em;
+    width: 7px;
+    height: 1.5px;
+    background: var(--brass);
+  }
+  .brief-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--slate);
+    border-left: 3px solid var(--brass);
+  }
+  .brief-meta span { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted) }
+  .brief-meta strong { display: block; margin-top: 3px; font-size: .92rem; color: var(--ink) }
+  .brief-actions { display: flex; flex-wrap: wrap; gap: 10px }
+
+  /* Two-Office Institutional Ledger */
+  .office-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 36px;
+  }
+  .office-card {
+    border-top: 2.5px solid var(--ink);
+    padding: 26px 0 10px;
+    display: grid;
+    gap: 10px;
+  }
+  .office-city { font: 700 .72rem/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--brass) }
+  .office-card h3 { font: 600 1.5rem/1.2 'Playfair Display', Georgia, serif; color: var(--ink) }
+  .office-card p { font-size: .93rem; color: var(--muted) }
+  .office-meta { font-size: .84rem; color: var(--ink); font-weight: 600; padding-top: 6px }
+
+  footer {
+    background: var(--ink);
+    color: #B4C2D1;
+    padding: 44px 0 88px;
+    border-top: 3px solid var(--brass);
+  }
+  .foot-in { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: .85rem }
+  .foot-firm { font: 600 1.05rem/1 'Playfair Display', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: #fff }
+
+  @media (max-width: 960px) {
+    .mast-nav { display: none }
+    .hero-left, .hero-right { grid-column: span 12 }
+    .dossier-grid { grid-template-columns: 1fr }
+    .dossier-index { border-right: none; border-bottom: 1px solid var(--ink) }
+    .legal-query-strip { grid-template-columns: 1fr; gap: 8px }
+    .office-grid { grid-template-columns: 1fr }
+    .brief-meta { grid-template-columns: 1fr }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="wrap ticker-in">
+    <span><strong>İSTANBUL · VİYANA · FRANKFURT</strong> — SINIR ÖTESİ TİCARET &amp; ŞİRKETLER HUKUKU</span>
+    <span>ÇALIŞMA DİLLERİ: <strong>TR · DE · EN</strong></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-in">
+    <a class="firm-name" href="#">Aksoy &amp; Partners<span>Attorneys at Law · Rechtsanwälte</span></a>
+    <nav class="mast-nav">
+      <a href="#alanlar">Çalışma Alanları</a>
+      <a href="#ofisler">İstanbul &amp; Viyana</a>
+      <a href="#gizlilik">Süreç &amp; Gizlilik</a>
+    </nav>
+    <button type="button" class="btn-ink" data-open-booking="Gizli Ön Görüşme Talebi">Gizli Ön Görüşme</button>
+  </div>
+</header>
+
+<section class="broadsheet-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="kicker">Türkiye &amp; Avrupa Birliği Masaları</span>
+      <h1>Sınır ötesi ticarette hukuki kesinlik.</h1>
+      <p class="hero-lede">Türkiye ile Avusturya ve Almanya arasında şirket kuruluşu, yatırım sözleşmeleri, KVKK/GDPR uyumu ve ticari temsil tek bir ortak masa altında yürütülür.</p>
+      <div class="hero-cta-pair">
+        <button type="button" class="btn-ink" data-open-booking="Gizli Ön Görüşme Talebi">Gizli Ön Görüşme Planla →</button>
+        <button type="button" class="btn-line" data-open-console="Avusturya’da şirket kuruluşu süreci nasıl ilerliyor?">Ön Bilgi Asistanı (⌘K)</button>
+      </div>
+      <p class="hero-footnote">İstanbul Barosu &amp; Rechtsanwaltskammer Wien iş birliğiyle · Tüm ön başvurular avukat–müvekkil sır saklama yükümlülüğü altındadır.</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-frame">
+        <img src="/demos/assets/hukuk-burosu.jpg" alt="Aksoy ve Partners Viyana ve İstanbul toplantı salonu">
+        <div class="photo-cap">
+          <span>Innere Stadt, Viyana &amp; Levent, İstanbul</span>
+          <span>2011’den beri kurumsal temsil</span>
+        </div>
+      </div>
+      <div class="stats-ledger">
+        <div class="stat-cell">
+          <strong>14+ Yıl</strong>
+          <span>TR–AT–DE ticaret deneyimi</span>
+        </div>
+        <div class="stat-cell">
+          <strong>1 İş Günü</strong>
+          <span>Ortak avukat ön dönüşü</span>
+        </div>
+        <div class="stat-cell">
+          <strong>3 Dil</strong>
+          <span>Türkçe, Almanca, İngilizce</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="alanlar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker" style="margin-bottom:10px">Çalışma Alanları Dosyası</span>
+        <h2>İlgilendiğiniz hukuki masayı seçin.</h2>
+      </div>
+      <p style="max-width:44ch;color:var(--muted);font-size:.94rem">Soldan bir uzmanlık alanı seçerek kapsamı, ortalama teslim süresini ve ilgili ofisleri anında inceleyin.</p>
+    </div>
+
+    <div class="dossier-grid">
+      <div class="dossier-index" role="tablist" aria-label="Hukuki çalışma alanları">
+        <button type="button" class="practice-row is-active" data-practice="ab">
+          <span class="p-num">01</span>
+          <span><strong class="p-name">Avusturya &amp; AB Şirket Kuruluşu</strong><span class="p-sub">Einzelunternehmen, GmbH, Gewerbe &amp; UID</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+        <button type="button" class="practice-row" data-practice="sirket">
+          <span class="p-num">02</span>
+          <span><strong class="p-name">Şirketler &amp; Ticaret Hukuku</strong><span class="p-sub">LTD/AŞ kuruluş, ortaklık &amp; M&amp;A</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+        <button type="button" class="practice-row" data-practice="sozlesme">
+          <span class="p-num">03</span>
+          <span><strong class="p-name">Sözleşmeler &amp; Teknoloji (SaaS)</strong><span class="p-sub">Uluslararası lisans, NDA &amp; hizmet sözleşmeleri</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+        <button type="button" class="practice-row" data-practice="veri">
+          <span class="p-num">04</span>
+          <span><strong class="p-name">KVKK &amp; GDPR Veri Uyumu</strong><span class="p-sub">Çift taraflı Türkiye + AB veri aktarımı</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+        <button type="button" class="practice-row" data-practice="is">
+          <span class="p-num">05</span>
+          <span><strong class="p-name">İş Hukuku &amp; Yönetici Kontratları</strong><span class="p-sub">Uzaktan çalışma, hisse opsiyon &amp; uyum</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+        <button type="button" class="practice-row" data-practice="tahkim">
+          <span class="p-num">06</span>
+          <span><strong class="p-name">Ticari Uyuşmazlık &amp; Tahkim</strong><span class="p-sub">VIAC, ICC ve sınır ötesi alacak tahsili</span></span>
+          <span class="p-arrow">→</span>
+        </button>
+      </div>
+
+      <article class="dossier-panel" id="dossier-panel" aria-live="polite">
+        <div>
+          <span class="brief-code" id="brief-code">MASA 01 · TR ↔ AT / EU</span>
+          <h3 id="brief-title">Avusturya &amp; AB Şirket Kuruluşu</h3>
+          <p class="brief-summary" id="brief-summary"></p>
+          <ul class="brief-list" id="brief-list"></ul>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="brief-meta">
+            <div><span>Ortalama Ön Teslimat</span><strong id="brief-time"></strong></div>
+            <div><span>Yetkili Masa</span><strong id="brief-office"></strong></div>
+          </div>
+          <div class="brief-actions">
+            <button type="button" class="btn-ink" id="brief-book">Bu Alanda Gizli Ön Görüşme →</button>
+            <button type="button" class="btn-line" id="brief-ask">Asistana Soru Sor</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="legal-query-strip">
+      <div class="legal-query-label">
+        Hızlı Mevzuat &amp; Süreç Sorgusu
+        <span>7/24 Ön Bilgi Asistanı</span>
+      </div>
+      <div data-demo-bar></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ofisler">
+  <div class="wrap">
+    <span class="kicker" style="margin-bottom:10px">İki Ofis, Tek Ortak Masa</span>
+    <h2>Yerel baro yetkisi, uluslararası koordinasyon.</h2>
+    <div class="office-grid" id="gizlilik">
+      <article class="office-card">
+        <span class="office-city">İstanbul Masası</span>
+        <h3>Levent · Türkiye Barolar Birliği</h3>
+        <p>Türk Ticaret Kanunu, şirket kuruluşları, yatırımcı sözleşmeleri, iş hukuku ve KVKK uyum projelerinin tüm yerel tescil ve temsil süreçleri.</p>
+        <p class="office-meta">Büyükdere Cad. Levent, İstanbul · +90 212 555 09 10</p>
+      </article>
+      <article class="office-card">
+        <span class="office-city">Viyana Masası</span>
+        <h3>1010 Wien · Avusturya &amp; AB Hukuku</h3>
+        <p>Avusturya ve Almanya şirket kuruluşu (Einzelunternehmen / GmbH), Gewerbe izinleri, UID-Nummer yapılandırması, GDPR ve VIAC tahkim temsili.</p>
+        <p class="office-meta">Kärntner Ring, 1010 Wien · +43 1 555 09 10</p>
+      </article>
+    </div>
+
+    <div class="legal-query-strip">
+      <div class="legal-query-label">
+        Hızlı Mevzuat &amp; Süreç Sorgusu
+        <span>7/24 Ön Bilgi Asistanı</span>
+      </div>
+      <div data-demo-bar></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-firm">Aksoy &amp; Partners</span>
+    <span>Tüm ön görüşme talepleri avukat–müvekkil sır saklama yükümlülüğü kapsamında gizli tutulur.</span>
+    <span>İstanbul · Viyana</span>
+  </div>
+</footer>
+
+<script defer src="/demos/hukuk-burosu/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vela Studio — Mimarlık &amp; İç Mekân · Otomo Smart Web Demo</title>
+<meta name="description" content="Etiler ve Bodrum merkezli mimarlık ve iç mekân stüdyosu. İnteraktif malzeme paleti arşivi, anahtar teslim şantiye süreci ve dahili proje asistanı.">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/demos/fonts.css">
+<link rel="stylesheet" href="/demos/demo-console.css">
+<style>
+  :root {
+    --concrete: #F2F1EE;
+    --plaster: #E8E5DF;
+    --ink: #141414;
+    --muted: #62605B;
+    --walnut: #8B5E3C;
+    --line: #141414;
+    --hair: rgba(20, 20, 20, 0.16);
+
+    /* Shared Smart Console Theme (Modal + Dock + Zero-Radius Drafting Bar) */
+    --dc-bg: #141414;
+    --dc-surface: #0D0D0D;
+    --dc-border: rgba(242, 241, 238, 0.16);
+    --dc-text: #F2F1EE;
+    --dc-muted: #A5A29B;
+    --dc-accent: #8B5E3C;
+    --dc-accent-ink: #FFFFFF;
+    --dc-chip-bg: rgba(242, 241, 238, 0.08);
+    --dc-user-bg: #8B5E3C;
+    --dc-user-ink: #FFFFFF;
+    --dc-ai-bg: rgba(242, 241, 238, 0.06);
+    --dc-dock-bg: rgba(20, 20, 20, 0.95);
+    --dc-dock-border: rgba(139, 94, 60, 0.52);
+    --dc-dock-text: #F2F1EE;
+    --dc-dock-radius: 0px;
+    --dc-dock-go-radius: 0px;
+
+    /* Sharp Architectural Drafting Bar (0px radius, raw concrete look) */
+    --dc-bar-bg: transparent;
+    --dc-bar-border: transparent;
+    --dc-bar-text: #141414;
+    --dc-bar-muted: #66635D;
+    --dc-bar-radius: 0px;
+    --dc-bar-btn-radius: 0px;
+    --dc-bar-shadow: none;
+    --dc-bar-chip-bg: transparent;
+    --dc-bar-chip-border: rgba(20, 20, 20, 0.28);
+    --dc-bar-chip-text: #141414;
+    --dc-bar-align: flex-start;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth }
+  body { background: var(--concrete); color: var(--ink); font: 15.5px/1.66 Inter, system-ui, sans-serif; padding-top: var(--dc-demo-bar-h); -webkit-font-smoothing: antialiased }
+  a { color: inherit; text-decoration: none }
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 52px) }
+
+  /* Minimalist Gallery Header */
+  .arch-nav {
+    border-bottom: 1px solid var(--hair);
+    background: var(--concrete);
+  }
+  .arch-nav-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px;
+    gap: 16px;
+  }
+  .studio-mark {
+    font: 600 1.05rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+  }
+  .studio-meta {
+    font: 500 .74rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-right { display: flex; align-items: center; gap: 24px }
+  .nav-right a {
+    font: 500 .78rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-right a:hover { color: var(--ink) }
+  .btn-sharp {
+    padding: 11px 20px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--concrete);
+    font: 600 .76rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .16s, border-color .16s;
+  }
+  .btn-sharp:hover { background: var(--walnut); border-color: var(--walnut) }
+
+  /* Monumental Exhibition Poster Hero */
+  .poster-hero { padding: clamp(44px, 6.5vw, 88px) 0 0 }
+  .poster-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 56px);
+    padding-bottom: clamp(32px, 4.5vw, 54px);
+  }
+  .index-tag {
+    font: 500 .74rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--walnut);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font: 500 clamp(2.65rem, 6.8vw, 6.1rem)/1.12 'Jost', Inter, sans-serif;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .poster-side {
+    display: grid;
+    gap: 16px;
+    padding-bottom: 6px;
+    border-left: 1px solid var(--hair);
+    padding-left: clamp(18px, 2.6vw, 32px);
+  }
+  .poster-side p { font-size: .95rem; color: var(--muted) }
+  .poster-coords {
+    font: 600 .72rem/1.4 'Jost', Inter, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Full-Width Architectural Drafting Command Bar */
+  .drafting-strip {
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 18px 0 20px;
+    background: var(--plaster);
+  }
+  .drafting-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  .drafting-label {
+    padding-top: 12px;
+    font: 600 .72rem/1.35 'Jost', Inter, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .drafting-label span { display: block; color: var(--walnut); margin-top: 4px }
+  .drafting-strip .dc-bar-form {
+    padding: 4px 0 10px;
+    border-bottom: 1px solid var(--ink);
+    backdrop-filter: none;
+  }
+  .drafting-strip .dc-bar-btn {
+    padding: 11px 20px;
+    background: var(--ink);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font: 600 .74rem/1 'Jost', Inter, sans-serif;
+  }
+  .drafting-strip .dc-bar-btn:hover { background: var(--walnut) }
+  .drafting-strip .dc-bar-chip {
+    border-radius: 0px;
+    font: 500 .76rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .04em;
+  }
+
+  /* Interactive Exhibition & Material Palette Dossier */
+  .exhibition-sec { padding: clamp(64px, 7.5vw, 108px) 0 }
+  .exh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+    gap: clamp(28px, 4.5vw, 60px);
+    align-items: start;
+  }
+  .gallery-stage { display: grid; gap: 18px }
+  .photo-plate {
+    position: relative;
+    background: #141414;
+    overflow: hidden;
+  }
+  .photo-plate img {
+    width: 100%;
+    aspect-ratio: 16 / 10.6;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease, filter .35s ease;
+  }
+  .plate-scale {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 7px 12px;
+    background: rgba(20, 20, 20, 0.84);
+    color: #F2F1EE;
+    font: 500 .72rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  /* Live Material Swatch Strip */
+  .swatch-box {
+    border-top: 1px solid var(--ink);
+    padding-top: 16px;
+  }
+  .swatch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font: 600 .72rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .swatch-head strong { color: var(--ink) }
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .swatch-card { display: grid; gap: 8px }
+  .swatch-chip {
+    height: 54px;
+    border: 1px solid rgba(20, 20, 20, 0.16);
+    transition: background .35s ease;
+  }
+  .swatch-card strong { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.25 }
+  .swatch-card span { font-size: .72rem; color: var(--muted); line-height: 1.2 }
+
+  /* Right: Clickable Architectural Index + Active Sheet */
+  .index-col { display: grid; gap: 28px }
+  .index-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .index-head h2 {
+    font: 500 1.45rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .index-head span { font: 500 .74rem/1 'Jost', Inter, sans-serif; letter-spacing: .18em; color: var(--muted) }
+
+  .proj-list { display: grid }
+  .proj-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 18px 10px;
+    border: none;
+    border-bottom: 1px solid var(--hair);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: background .16s, padding-left .16s;
+  }
+  .proj-row:hover { background: var(--plaster) }
+  .proj-row.is-active {
+    background: var(--ink);
+    color: var(--concrete);
+    padding-left: 16px;
+  }
+  .proj-no { font: 500 .8rem/1 'Jost', Inter, sans-serif; letter-spacing: .14em; color: var(--walnut) }
+  .proj-row.is-active .proj-no { color: #D4A986 }
+  .proj-name { font: 500 1.06rem/1.25 'Jost', Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase }
+  .proj-meta { font-size: .78rem; color: var(--muted); white-space: nowrap }
+  .proj-row.is-active .proj-meta { color: #B9B6AF }
+
+  .proj-sheet {
+    padding: 24px;
+    background: var(--plaster);
+    border-left: 3px solid var(--walnut);
+    display: grid;
+    gap: 14px;
+  }
+  .proj-sheet-kicker {
+    font: 600 .72rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--walnut);
+  }
+  .proj-sheet h3 {
+    font: 500 1.48rem/1.15 'Jost', Inter, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .proj-sheet p { font-size: .92rem; color: var(--muted) }
+  .sheet-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hair);
+  }
+  .sheet-specs span { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+  .sheet-specs strong { display: block; margin-top: 3px; font-size: .88rem; color: var(--ink) }
+
+  /* 4-Phase Architectural Drafting Timeline */
+  .phase-sec {
+    padding: clamp(64px, 7.5vw, 104px) 0;
+    border-top: 1.5px solid var(--ink);
+    background: #FFFFFF;
+  }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 38px;
+    border-top: 1px solid var(--hair);
+    border-left: 1px solid var(--hair);
+  }
+  .phase-cell {
+    padding: 28px 24px;
+    border-right: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .phase-num {
+    font: 600 .76rem/1 'Jost', Inter, sans-serif;
+    letter-spacing: .22em;
+    color: var(--walnut);
+  }
+  .phase-cell h3 {
+    font: 500 1.24rem/1.2 'Jost', Inter, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .phase-cell p { font-size: .9rem; color: var(--muted) }
+
+  footer {
+    background: var(--ink);
+    color: #A8A59E;
+    padding: 46px 0 88px;
+  }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .84rem }
+  .foot-mark { font: 600 .98rem/1 'Jost', Inter, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #F2F1EE }
+
+  @media (max-width: 980px) {
+    .studio-meta, .nav-right a { display: none }
+    .poster-top { grid-template-columns: 1fr }
+    .poster-side { border-left: none; padding-left: 0; border-top: 1px solid var(--hair); padding-top: 16px }
+    .drafting-grid { grid-template-columns: 1fr; gap: 8px }
+    .exh-grid { grid-template-columns: 1fr }
+    .swatch-row { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  }
+  @media (max-width: 580px) {
+    .phase-grid { grid-template-columns: 1fr }
+    .sheet-specs { grid-template-columns: 1fr }
+  }
+</style>
+</head>
+<body>
+
+<header class="arch-nav">
+  <div class="wrap arch-nav-in">
+    <a class="studio-mark" href="#">Vela Studio</a>
+    <span class="studio-meta">Etiler · Bodrum · Zürih</span>
+    <div class="nav-right">
+      <a href="#projeler">Arşiv</a>
+      <a href="#surec">Disiplin</a>
+      <button type="button" class="btn-sharp" data-open-booking="Proje Keşif Görüşmesi">Keşif Talebi</button>
+    </div>
+  </div>
+</header>
+
+<section class="poster-hero">
+  <div class="wrap">
+    <div class="poster-top">
+      <div>
+        <p class="index-tag">Mimarlık &amp; Anahtar Teslim İç Mekân · Est. 2016</p>
+        <h1>Işık, taş ve sessiz mekânlar.</h1>
+      </div>
+      <div class="poster-side">
+        <p>Konut, kurumsal ofis ve galeri projelerinde 3D konseptten sabit bütçeli anahtar teslim şantiye uygulamasına kadar tek ekip sorumluluğu.</p>
+        <span class="poster-coords">41°04'N 29°02'E · İSTANBUL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="drafting-strip">
+    <div class="wrap drafting-grid">
+      <div class="drafting-label">
+        Proje &amp; Süreç İndeksi
+        <span>Soru Sor / Ara</span>
+      </div>
+      <div data-demo-bar></div>
+    </div>
+  </div>
+</section>
+
+<section class="exhibition-sec" id="projeler">
+  <div class="wrap exh-grid">
+    <div class="gallery-stage">
+      <figure class="photo-plate">
+        <img id="exh-img" src="/demos/assets/ic-mimarlik.jpg" alt="Vela Studio minimalist traverten iç mekân tasarımı">
+        <figcaption class="plate-scale" id="exh-scale">SCALE 1:50 · 310 M² · 14 HAFTA</figcaption>
+      </figure>
+
+      <div class="swatch-box">
+        <div class="swatch-head">
+          <span>Seçili Proje Malzeme Paleti</span>
+          <strong id="swatch-project">01 / Tarabya Traverten</strong>
+        </div>
+        <div class="swatch-row" id="swatch-row"></div>
+      </div>
+    </div>
+
+    <div class="index-col">
+      <div class="index-head">
+        <h2>Seçilmiş Arşiv</h2>
+        <span>04 PROJE · TIKLA &amp; İNCELE</span>
+      </div>
+
+      <div class="proj-list" role="tablist" aria-label="Mimari proje arşivi">
+        <button type="button" class="proj-row is-active" data-project="tarabya">
+          <span class="proj-no">01</span>
+          <span class="proj-name">Tarabya Traverten Konut</span>
+          <span class="proj-meta">310 m² · Konut</span>
+        </button>
+        <button type="button" class="proj-row" data-project="levent">
+          <span class="proj-no">02</span>
+          <span class="proj-name">Levent Yatırım Ofisi</span>
+          <span class="proj-meta">540 m² · Ofis</span>
+        </button>
+        <button type="button" class="proj-row" data-project="bodrum">
+          <span class="proj-no">03</span>
+          <span class="proj-name">Bodrum Kireçtaşı Villa</span>
+          <span class="proj-meta">420 m² · Villa</span>
+        </button>
+        <button type="button" class="proj-row" data-project="nisantasi">
+          <span class="proj-no">04</span>
+          <span class="proj-name">Nişantaşı Sanat Galerisi</span>
+          <span class="proj-meta">260 m² · Ticari</span>
+        </button>
+      </div>
+
+      <article class="proj-sheet" aria-live="polite">
+        <span class="proj-sheet-kicker" id="sheet-kicker"></span>
+        <h3 id="sheet-title"></h3>
+        <p id="sheet-desc"></p>
+        <div class="sheet-specs">
+          <div><span>Alan</span><strong id="sheet-area"></strong></div>
+          <div><span>Teslim Süresi</span><strong id="sheet-time"></strong></div>
+          <div><span>Kapsam</span><strong id="sheet-scope"></strong></div>
+        </div>
+        <div>
+          <button type="button" class="btn-sharp" id="sheet-cta">Benzer Proje İçin Keşif Al →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="phase-sec" id="surec">
+  <div class="wrap">
+    <p class="index-tag">Mimari Disiplin</p>
+    <h2 style="font:500 clamp(2rem,3.6vw,3.1rem)/1.05 'Jost',sans-serif;text-transform:uppercase;letter-spacing:-.01em">Sürpriz maliyet yok. 4 net faz.</h2>
+
+    <div class="phase-grid">
+      <article class="phase-cell">
+        <span class="phase-num">FAZ 01 · HAFTA 1</span>
+        <h3>Keşif &amp; Ön Bütçe</h3>
+        <p>Mekân rölevesi, ışık analizi ve ilk görüşmede şeffaf m² bütçe bandının belirlenmesi.</p>
+      </article>
+      <article class="phase-cell">
+        <span class="phase-num">FAZ 02 · HAFTA 2–4</span>
+        <h3>3D Konsept &amp; Malzeme</h3>
+        <p>Gerçek taş, ahşap ve tekstil numune kutusuyla birlikte fotorealistik 3D görsellerin onayı.</p>
+      </article>
+      <article class="phase-cell">
+        <span class="phase-num">FAZ 03 · HAFTA 5</span>
+        <h3>Sabit Bütçe &amp; Takvim</h3>
+        <p>Tüm uygulama, aydınlatma ve özel mobilya kalemlerini kilitleyen sabit sözleşme takvimi.</p>
+      </article>
+      <article class="phase-cell">
+        <span class="phase-num">FAZ 04 · HAFTA 6–14</span>
+        <h3>Anahtar Teslim</h3>
+        <p>Haftalık şantiye fotoğraf raporları ve tek elden kalite kontrol ile eksiksiz anahtar teslimi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-mark">Vela Studio</span>
+    <span>Nispetiye Cad. Etiler, İstanbul · Türkiye &amp; Avrupa Uzaktan 3D Proje Desteği</span>
+    <span>+90 212 555 24 08</span>
+  </div>
+</footer>
+
+<script defer src="/demos/ic-mimarlik/demo.js"></script>
+<script defer src="/demos/demo-console.js"></script>
+</body>
+</html>

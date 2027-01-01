@@ -15,6 +15,7 @@ deployment:
     - /bin/cp favicon.ico $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R demo $DEPLOYPATH
+    - /bin/cp -R demos $DEPLOYPATH
     - /bin/cp -R tr $DEPLOYPATH
     - /bin/cp -R de $DEPLOYPATH
     - /bin/cp -R privacy $DEPLOYPATH
